@@ -1,6 +1,9 @@
-.claude/
+node_modules/
+*.log
 .DS_Store
-*.swp
-*.swo
 Thumbs.db
-latex/
+# never commit credentials
+*key*.txt
+.env
+# bulky run outputs are regenerated from seeds
+results/raw/
