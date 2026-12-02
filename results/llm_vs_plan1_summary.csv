@@ -1,0 +1,13 @@
+plan,asset,cells,inside,share
+II,constantPerpetual,34,21,0.6176
+II,cyclicalSine,34,21,0.6176
+II,jumpCrash,34,31,0.9118
+II,linearDeclining,34,26,0.7647
+II,linearGrowth,34,21,0.6176
+II,randomWalk,34,30,0.8824
+III,constantPerpetual,33,27,0.8182
+III,cyclicalSine,34,30,0.8824
+III,jumpCrash,34,29,0.8529
+III,linearDeclining,34,31,0.9118
+III,linearGrowth,34,28,0.8235
+III,randomWalk,34,29,0.8529

@@ -1,0 +1,17 @@
+test_asset,weight,training_assets,n_assets,mean_of_means,spread,max_pairwise_z,max_pairwise_z_independent
+linearDeclining,0,CP+RW,2,12.999,0.038683,0.37434,0.36579
+linearDeclining,0.377,CY,1,10.676,0,0,0
+linearDeclining,1,LD+LG+JC,3,8.0518,0.16877,2.088,2.075
+constantPerpetual,0,LD+LG+CY+RW+JC,5,0.31049,0.014503,0.71673,0.69894
+constantPerpetual,1,CP,1,0.24784,0,0,0
+linearGrowth,0,CP+RW,2,-3.4201,0.048129,2.1262,1.9698
+linearGrowth,0.377,CY,1,-2.5296,0,0,0
+linearGrowth,1,LD+LG+JC,3,-0.9934,0.029565,2.4793,2.3583
+cyclicalSine,0,CP+RW,2,3.0766,0.014994,0.72252,0.68762
+cyclicalSine,0.377,LD+LG+JC,3,2.8693,0.0076946,0.42136,0.39812
+cyclicalSine,1,CY,1,3.6091,0,0,0
+randomWalk,0,LD+CP+LG+CY+JC,5,2.2652,0.046143,2.4937,0.033511
+randomWalk,1,RW,1,2.2117,0,0,0
+jumpCrash,0,CP+RW,2,26.067,0.048862,1.3079,0.0050801
+jumpCrash,0.377,CY,1,26.275,0,0,0
+jumpCrash,1,LD+LG+JC,3,26.597,0.013563,0.55046,0.0014026

@@ -1,0 +1,2860 @@
+{
+ "name": "g4a_transfer_weight",
+ "seeds": {
+  "from": 1,
+  "to": 200
+ },
+ "base": {},
+ "cells": [
+  {
+   "name": "CP-LD__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CP-LD__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CP-LD__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CP-LD__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CP-LD__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LG-LD__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LG-LD__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LG-LD__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LG-LD__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LG-LD__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CY-LD__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CY-LD__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CY-LD__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CY-LD__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CY-LD__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "RW-LD__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "RW-LD__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "RW-LD__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "RW-LD__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "RW-LD__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "JC-LD__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "JC-LD__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "JC-LD__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "JC-LD__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "JC-LD__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LD-CP__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LD-CP__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LD-CP__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LD-CP__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LD-CP__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LG-CP__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LG-CP__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LG-CP__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LG-CP__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LG-CP__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CY-CP__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CY-CP__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CY-CP__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CY-CP__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CY-CP__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "RW-CP__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "RW-CP__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "RW-CP__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "RW-CP__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "RW-CP__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "JC-CP__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "JC-CP__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "JC-CP__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "JC-CP__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "JC-CP__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LD-LG__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LD-LG__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LD-LG__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LD-LG__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LD-LG__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CP-LG__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CP-LG__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CP-LG__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CP-LG__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CP-LG__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CY-LG__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CY-LG__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CY-LG__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CY-LG__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CY-LG__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "RW-LG__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "RW-LG__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "RW-LG__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "RW-LG__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "RW-LG__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "JC-LG__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "JC-LG__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "JC-LG__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "JC-LG__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "JC-LG__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LD-CY__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LD-CY__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LD-CY__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LD-CY__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LD-CY__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CP-CY__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CP-CY__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CP-CY__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CP-CY__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CP-CY__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LG-CY__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LG-CY__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LG-CY__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LG-CY__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LG-CY__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "RW-CY__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "RW-CY__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "RW-CY__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "RW-CY__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "RW-CY__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "JC-CY__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "JC-CY__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "JC-CY__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "JC-CY__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "JC-CY__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LD-RW__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LD-RW__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LD-RW__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LD-RW__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LD-RW__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CP-RW__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CP-RW__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CP-RW__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CP-RW__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CP-RW__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LG-RW__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LG-RW__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LG-RW__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LG-RW__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LG-RW__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CY-RW__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CY-RW__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CY-RW__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CY-RW__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CY-RW__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "JC-RW__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "JC-RW__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "JC-RW__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "JC-RW__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "JC-RW__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LD-JC__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LD-JC__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LD-JC__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LD-JC__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LD-JC__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CP-JC__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CP-JC__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CP-JC__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CP-JC__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CP-JC__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "LG-JC__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "LG-JC__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "LG-JC__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "LG-JC__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "LG-JC__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "CY-JC__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "CY-JC__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "CY-JC__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "CY-JC__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "CY-JC__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash",
+    "transferWeight": 1.0
+   }
+  },
+  {
+   "name": "RW-JC__tw000",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.0
+   }
+  },
+  {
+   "name": "RW-JC__tw025",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.25
+   }
+  },
+  {
+   "name": "RW-JC__tw050",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.5
+   }
+  },
+  {
+   "name": "RW-JC__tw075",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash",
+    "transferWeight": 0.75
+   }
+  },
+  {
+   "name": "RW-JC__tw100",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash",
+    "transferWeight": 1.0
+   }
+  }
+ ]
+}

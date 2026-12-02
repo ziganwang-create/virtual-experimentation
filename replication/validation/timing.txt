@@ -1,0 +1,8 @@
+node v22.22.3 platform load 23 ms
+N=10  LD baseline x10: 617 484 483 495 515 591 558 537 513 512 ms; mean 530 ms
+N=10  JC baseline x5 : 629 562 516 569 612 ms; mean 578 ms
+N=100 LD baseline x3 : 6991 7361 6588 ms; mean 6980 ms
+N=100 LD lean=false x1: 13737 ms; mean 13737 ms
+second run 2026-12-01T17:45:05.803Z
+N=10  LD baseline x10: mean 594 ms (min 487)
+N=100 LD baseline x2 : mean 6789 ms (min 6586)

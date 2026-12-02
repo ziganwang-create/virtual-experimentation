@@ -1,0 +1,25 @@
+cell,round,n,tick,se,rd,belief_gap,p_minus_b,price_position,trades,neg_inv,neg_cash,asset,key,label
+LD-LD__base,4,200,7.955,0.058547,3.9875,5.8776,2.0187,0.80351,1339.1,0.0084875,5e-05,linearDeclining,base,"Baseline: five new, five experienced"
+LD-LD__mixed_sigoff,4,200,8.8781,0.076807,4.4265,6.1799,2.7982,0.94479,1452.7,0.0067639,2.9167e-05,linearDeclining,mixed_sigoff,"Same, with equal noise for all"
+LD-LD__homog075_sigoff,4,200,7.4469,0.070495,3.7847,6.1731,1.3878,1.0635,1519.2,0.0057431,1.3889e-05,linearDeclining,homog075_sigoff,"Common self-weight 0.75, equal noise"
+LD-LD__inv10,4,200,7.2909,0.054111,3.5043,5.9439,1.3589,0.65801,1428.9,0.0049306,0.00044722,linearDeclining,inv10,Ten shares per trader
+LD-LD__inv30,4,200,6.8693,0.055606,3.1065,5.9313,0.92092,0.54502,1495.6,0.0023375,0.00065556,linearDeclining,inv30,Thirty shares per trader
+LD-LD__cashlow,4,200,7.3338,0.054863,3.1652,5.9544,1.3884,0.55648,1362.5,0.0057347,0.0037722,linearDeclining,cashlow,Cash of 100 to 300 cents per trader
+CP-CP__base,4,200,0.24784,0.0080285,0.25424,-0.0016252,0.25587,0.90285,1398.8,0.0093236,8.4722e-05,constantPerpetual,base,"Baseline: five new, five experienced"
+CP-CP__mixed_sigoff,4,200,0.3887,0.011886,0.40202,-0.0015889,0.40361,1.0081,1479,0.0071583,6.8056e-05,constantPerpetual,mixed_sigoff,"Same, with equal noise for all"
+CP-CP__homog075_sigoff,4,200,0.38564,0.013071,0.3923,-0.010832,0.40313,1.0419,1479,0.0067944,7.2222e-05,constantPerpetual,homog075_sigoff,"Common self-weight 0.75, equal noise"
+CP-CP__inv10,4,200,0.045038,0.0078747,0.043627,0.0079278,0.035699,0.55072,1486,0.0018931,0.00039722,constantPerpetual,inv10,Ten shares per trader
+CP-CP__inv30,4,200,-0.015747,0.0079139,-0.0069941,-0.0026192,-0.0043749,0.48975,1508.8,0.0001375,0.00011389,constantPerpetual,inv30,Thirty shares per trader
+CP-CP__cashlow,4,200,-0.048216,0.0078948,-0.061635,-0.0059991,-0.055636,0.41306,1378,0.0049139,0.0055597,constantPerpetual,cashlow,Cash of 100 to 300 cents per trader
+LG-LG__base,4,200,-0.98383,0.0083402,-0.90728,-1.9174,0.94652,0.91039,1140.7,0.012351,0.00013333,linearGrowth,base,"Baseline: five new, five experienced"
+LG-LG__mixed_sigoff,4,200,-1.1592,0.017782,-1.0877,-1.9125,0.75313,0.84046,1356.8,0.0095569,0.00012083,linearGrowth,mixed_sigoff,"Same, with equal noise for all"
+LG-LG__homog075_sigoff,4,200,-1.5317,0.016284,-1.4263,-1.9407,0.44438,1.0415,1474.7,0.0068806,0.00010972,linearGrowth,homog075_sigoff,"Common self-weight 0.75, equal noise"
+LG-LG__inv10,4,200,-1.2154,0.0090739,-1.0748,-1.9116,0.69829,0.82591,1212.7,0.00895,0.00032222,linearGrowth,inv10,Ten shares per trader
+LG-LG__inv30,4,200,-1.5205,0.0099587,-1.304,-1.9276,0.41659,0.72491,1286.3,0.0065653,0.00073889,linearGrowth,inv30,Thirty shares per trader
+LG-LG__cashlow,4,200,-1.3738,0.010939,-1.2305,-1.9253,0.56275,0.75847,1167.4,0.0099083,0.0049306,linearGrowth,cashlow,Cash of 100 to 300 cents per trader
+CY-CY__base,4,200,3.6091,0.011712,2.5588,1.228,2.3174,0.8839,982.21,0.0082528,0.0008125,cyclicalSine,base,"Baseline: five new, five experienced"
+CY-CY__mixed_sigoff,4,200,3.3779,0.018267,2.312,1.2166,2.0826,0.86417,1176.7,0.0070556,0.0004375,cyclicalSine,mixed_sigoff,"Same, with equal noise for all"
+CY-CY__homog075_sigoff,4,200,1.6802,0.014078,0.84776,1.2531,0.44346,1.0314,1475.5,0.0071125,0.00015278,cyclicalSine,homog075_sigoff,"Common self-weight 0.75, equal noise"
+CY-CY__inv10,4,200,1.9785,0.016094,1.043,1.2136,0.73716,0.63365,1260,0.0028389,0.0020611,cyclicalSine,inv10,Ten shares per trader
+CY-CY__inv30,4,200,1.0824,0.013919,0.30426,1.2278,-0.14174,0.46767,1496.7,0.00016667,0.0011056,cyclicalSine,inv30,Thirty shares per trader
+CY-CY__cashlow,4,200,0.28722,0.016473,-0.22118,1.221,-0.8987,0.37941,907.99,0.0076542,0.0089625,cyclicalSine,cashlow,Cash of 100 to 300 cents per trader

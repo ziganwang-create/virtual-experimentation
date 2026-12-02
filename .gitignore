@@ -7,3 +7,8 @@ Thumbs.db
 .env
 # bulky run outputs are regenerated from seeds
 results/raw/
+# session-level decompositions (60 MB): rebuilt by analysis/build_all.sh from the raw output
+results/*_decomp.csv
+# python caches
+__pycache__/
+*.pyc

@@ -1,0 +1,7 @@
+test_asset,contrast,mean_diff,se_paired,lo,hi,z,n_seeds
+linearDeclining,weight 1 minus weight 0,-4.8457,0.040686,-4.9254,-4.7659,-119.1,200
+constantPerpetual,weight 1 minus weight 0,-0.05632,0.0072615,-0.070553,-0.042088,-7.756,200
+linearGrowth,weight 1 minus weight 0,2.4274,0.0087674,2.4102,2.4446,276.86,200
+cyclicalSine,weight 1 minus weight 0,0.51283,0.0089478,0.49529,0.53037,57.313,200
+randomWalk,weight 1 minus weight 0,-0.048891,0.0065219,-0.061674,-0.036108,-7.4964,200
+jumpCrash,weight 1 minus weight 0,0.53684,0.035609,0.46704,0.60663,15.076,200

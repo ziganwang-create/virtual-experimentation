@@ -1,0 +1,14 @@
+{
+  "name": "vtp-replication",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless Plan I replication runner for the Virtual Trading Platform (original engine files loaded unmodified).",
+  "scripts": {
+    "smoke": "node batch.js grids/smoke.json",
+    "validate:browser": "node validate_browser.js"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

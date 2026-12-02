@@ -1,0 +1,5 @@
+asset,all_novice,all_experienced,threshold_half,peak_share,peak_value
+linearDeclining,13.054,2.7012,0.7,0,13.054
+constantPerpetual,0.32883,0.17301,,0,0.32883
+linearGrowth,-3.4354,-0.46708,0.2,0,-3.4354
+cyclicalSine,3.0594,0.55226,0.8,0.3,3.7824

@@ -1,0 +1,41 @@
+asset,key,label,round,tick,se,n,rd
+linearDeclining,base,Baseline,1,13.045,0.072773,200,6.4896
+linearDeclining,base,Baseline,4,7.955,0.058547,200,3.9875
+linearDeclining,riskNeutral,All traders risk-neutral,1,13.023,0.071619,200,6.4826
+linearDeclining,riskNeutral,All traders risk-neutral,4,8.1028,0.059582,200,4.0285
+linearDeclining,ticks09,9 ticks per period,1,12.933,0.074495,200,6.4567
+linearDeclining,ticks09,9 ticks per period,4,8.0811,0.076207,200,4.0067
+linearDeclining,ticks36,36 ticks per period,1,13.031,0.058898,200,6.5206
+linearDeclining,ticks36,36 ticks per period,4,8.1358,0.044627,200,4.0445
+linearDeclining,N6,Six traders,1,13.079,0.081596,200,6.4822
+linearDeclining,N6,Six traders,4,8.3026,0.063948,200,4.0035
+constantPerpetual,base,Baseline,1,0.30238,0.013244,200,0.3177
+constantPerpetual,base,Baseline,4,0.24784,0.0080285,200,0.25424
+constantPerpetual,riskNeutral,All traders risk-neutral,1,0.32951,0.015133,200,0.33266
+constantPerpetual,riskNeutral,All traders risk-neutral,4,0.25993,0.0073872,200,0.25966
+constantPerpetual,ticks09,9 ticks per period,1,0.27994,0.016667,200,0.29072
+constantPerpetual,ticks09,9 ticks per period,4,0.23375,0.011157,200,0.24139
+constantPerpetual,ticks36,36 ticks per period,1,0.3213,0.012722,200,0.32688
+constantPerpetual,ticks36,36 ticks per period,4,0.26224,0.0069122,200,0.2635
+constantPerpetual,N6,Six traders,1,0.33294,0.017453,200,0.33341
+constantPerpetual,N6,Six traders,4,0.24144,0.0091347,200,0.23379
+linearGrowth,base,Baseline,1,-3.406,0.016765,200,-3.2496
+linearGrowth,base,Baseline,4,-0.98383,0.0083402,200,-0.90728
+linearGrowth,riskNeutral,All traders risk-neutral,1,-3.4114,0.016357,200,-3.2492
+linearGrowth,riskNeutral,All traders risk-neutral,4,-0.98245,0.0089584,200,-0.90495
+linearGrowth,ticks09,9 ticks per period,1,-3.4641,0.021801,200,-3.2799
+linearGrowth,ticks09,9 ticks per period,4,-1.073,0.011952,200,-0.94994
+linearGrowth,ticks36,36 ticks per period,1,-3.3775,0.013283,200,-3.2333
+linearGrowth,ticks36,36 ticks per period,4,-0.93714,0.0066575,200,-0.88562
+linearGrowth,N6,Six traders,1,-3.4581,0.022923,200,-3.2801
+linearGrowth,N6,Six traders,4,-1.0417,0.010177,200,-0.92388
+cyclicalSine,base,Baseline,1,3.0951,0.015063,200,1.2387
+cyclicalSine,base,Baseline,4,3.6091,0.011712,200,2.5588
+cyclicalSine,riskNeutral,All traders risk-neutral,1,3.0573,0.015793,200,1.2175
+cyclicalSine,riskNeutral,All traders risk-neutral,4,3.5811,0.013695,200,2.5438
+cyclicalSine,ticks09,9 ticks per period,1,3.0312,0.017594,200,1.2074
+cyclicalSine,ticks09,9 ticks per period,4,3.2204,0.019811,200,2.1878
+cyclicalSine,ticks36,36 ticks per period,1,3.1214,0.013202,200,1.2555
+cyclicalSine,ticks36,36 ticks per period,4,3.7202,0.010387,200,2.6847
+cyclicalSine,N6,Six traders,1,3.0813,0.018858,200,1.2212
+cyclicalSine,N6,Six traders,4,3.5859,0.017403,200,2.4946

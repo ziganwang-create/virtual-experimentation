@@ -1,0 +1,2251 @@
+{
+ "pageUrl": "file:///D:/project/virtual-experimentation/lab/platform/index.html",
+ "codeHash": "61a28cee1195c81c970d83f18992836d5341428087b3f5992ac5d9206065c479",
+ "hashes": {
+  "js/utility.js": "544bcb6e4db4b83620bb139806edb0857c6ee89039a9df141791410b0cbdd321",
+  "js/messaging.js": "ae038045f4a178b0fb0582eca62c69165482a920960d294f6e20fe7c9942f8d3",
+  "js/assets.js": "dd842a19cbfcd509188cacab64ddec3e3b47446a3bbf378fa44c0ca5900264af",
+  "js/market.js": "ebfa5c272589a1658cffe290b20a21f4f4897bcc73274be3e2f3ed2a940b606e",
+  "js/agents.js": "8b3d1680fc93a8694454465e1de03861031b71f58048e83f72e349f9ecf70bc0",
+  "js/logger.js": "5069bb737413ec3bf716bb3b291089941534ec39b9b2e475da3bc383761404bb",
+  "js/engine.js": "589470c0586337ea65f73d6c5780b9af776db14d95890092199fe9fde580c85b",
+  "js/main.js": "bade017b7e0ecdcdb65feafa367009edfaceac73cb251d5fb75176cb6c13de11",
+  "js/ui.js": "d0fb98651d0cf05a08afc5b30a9019f94de7e3cc949c39cdbf56259e685429eb"
+ },
+ "date": "2026-12-01T17:21:49.287Z",
+ "browsers": [
+  {
+   "browser": "chrome",
+   "version": "Chrome/158.0.8127.37",
+   "batches": [
+    {
+     "name": "A_acceptance_baseline",
+     "spec": {
+      "name": "A_acceptance_baseline",
+      "N": 10,
+      "R": 4,
+      "r": 4,
+      "srr": 0.5,
+      "tunables": {
+       "applyBias": false,
+       "applyNoise": true,
+       "expAlpha0": 1,
+       "expSigma0": 5,
+       "expOmega0": 0.6,
+       "expGammaAlpha": 0.15,
+       "expGammaSigma": 0.3
+      },
+      "sessions": [
+       {
+        "seed": 1,
+        "pre": "linearDeclining",
+        "post": "linearDeclining"
+       },
+       {
+        "seed": 2,
+        "pre": "linearDeclining",
+        "post": "linearDeclining"
+       },
+       {
+        "seed": 3,
+        "pre": "linearDeclining",
+        "post": "linearDeclining"
+       },
+       {
+        "seed": 1,
+        "pre": "cyclicalSine",
+        "post": "cyclicalSine"
+       },
+       {
+        "seed": 2,
+        "pre": "cyclicalSine",
+        "post": "cyclicalSine"
+       },
+       {
+        "seed": 3,
+        "pre": "cyclicalSine",
+        "post": "cyclicalSine"
+       },
+       {
+        "seed": 1,
+        "pre": "jumpCrash",
+        "post": "jumpCrash"
+       },
+       {
+        "seed": 2,
+        "pre": "jumpCrash",
+        "post": "jumpCrash"
+       },
+       {
+        "seed": 3,
+        "pre": "jumpCrash",
+        "post": "jumpCrash"
+       },
+       {
+        "seed": 4,
+        "pre": "linearGrowth",
+        "post": "linearDeclining"
+       }
+      ]
+     },
+     "defaultsAtLoad": {
+      "config": {
+       "roundsPerSession": 4,
+       "periods": 20,
+       "ticksPerPeriod": 18,
+       "dividendMean": 10,
+       "tickInterval": 275,
+       "ticksPerFrame": 1
+      },
+      "TOTAL_N": 10,
+      "mix": {
+       "F": 0,
+       "T": 0,
+       "R": 0,
+       "U": 10
+      },
+      "tunables": {
+       "naivePriorWeight": 0.6,
+       "skepticalPriorWeight": 0.9,
+       "adaptiveWeightCap": 0.5,
+       "passiveFillProb": 0.3,
+       "trustAlpha": 0.3,
+       "valuationNoise": 0.03,
+       "biasAmount": 0.15,
+       "applyBias": true,
+       "applyNoise": true,
+       "applyRegulator": false,
+       "regulatorThreshold": 0,
+       "applyBoundedRationality": false,
+       "expAlpha0": 1,
+       "expGammaAlpha": 0.15,
+       "expSigma0": 5,
+       "expGammaSigma": 0.3,
+       "expOmega0": 0.6,
+       "betaAnchor": 0.5,
+       "betaTrend": 0.2,
+       "betaDividend": 0.2,
+       "betaNarrative": 0.1
+      },
+      "riskMix": {
+       "loving": 33,
+       "neutral": 34,
+       "averse": 33
+      },
+      "extendedConfig": {
+       "communication": true,
+       "deception": true
+      },
+      "plan": "I",
+      "replacementRound": 4,
+      "treatmentSize": 20,
+      "sessionRates": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sessionAssets": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "sessionAssetsPost": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "SESSION_RATE_DEFAULT": 0.5,
+      "ExperienceConfig": {
+       "alpha0": 1,
+       "gammaAlpha": 0.15,
+       "sigma0": 5,
+       "gammaSigma": 0.3,
+       "omega0": 0.6,
+       "omegaStep": 0.1,
+       "omegaKmax": 3
+      },
+      "HEURISTIC_BETAS": {
+       "anchor": 0.5,
+       "trend": 0.2,
+       "dividend": 0.2,
+       "narrative": 0.1
+      },
+      "ticksPerPeriodUi": 18
+     },
+     "blockedRequests": [
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+      "https://cloud.umami.is/script.js"
+     ],
+     "pageErrors": [],
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+     ],
+     "sessions": [
+      {
+       "session": 1,
+       "seed": 1,
+       "pre": "linearDeclining",
+       "post": "linearDeclining",
+       "pageSeed": 1,
+       "pageSession": 1,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5739,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.1504064659749722,
+         "runnerSignedPct": 0.1504064659749722,
+         "pageAbsPct": 0.15328935771286398,
+         "runnerAbsPct": 0.15328935771286398,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.09878521648462953,
+         "runnerSignedPct": 0.09878521648462953,
+         "pageAbsPct": 0.10136346217312288,
+         "runnerAbsPct": 0.10136346217312288,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.051742977725128134,
+         "runnerSignedPct": 0.051742977725128134,
+         "pageAbsPct": 0.06183704542328251,
+         "runnerAbsPct": 0.06183704542328251,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.08818397781997181,
+         "runnerSignedPct": 0.08818397781997181,
+         "pageAbsPct": 0.09145727101719042,
+         "runnerAbsPct": 0.09145727101719042,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1233,
+       "runnerMs": 1133.8338
+      },
+      {
+       "session": 2,
+       "seed": 2,
+       "pre": "linearDeclining",
+       "post": "linearDeclining",
+       "pageSeed": 2,
+       "pageSession": 2,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5848,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.13416700870854958,
+         "runnerSignedPct": 0.13416700870854958,
+         "pageAbsPct": 0.1380376319336981,
+         "runnerAbsPct": 0.1380376319336981,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.07974639780672353,
+         "runnerSignedPct": 0.07974639780672353,
+         "pageAbsPct": 0.08741953594209463,
+         "runnerAbsPct": 0.08741953594209463,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.0474316794367865,
+         "runnerSignedPct": 0.0474316794367865,
+         "pageAbsPct": 0.05947483165489101,
+         "runnerAbsPct": 0.05947483165489101,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.08673255875261746,
+         "runnerSignedPct": 0.08673255875261746,
+         "pageAbsPct": 0.09159953411318933,
+         "runnerAbsPct": 0.09159953411318933,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1196,
+       "runnerMs": 863.9198
+      },
+      {
+       "session": 3,
+       "seed": 3,
+       "pre": "linearDeclining",
+       "post": "linearDeclining",
+       "pageSeed": 3,
+       "pageSession": 3,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5801,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.11184143625430587,
+         "runnerSignedPct": 0.11184143625430587,
+         "pageAbsPct": 0.1166997951212444,
+         "runnerAbsPct": 0.1166997951212444,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.08972992881953215,
+         "runnerSignedPct": 0.08972992881953215,
+         "pageAbsPct": 0.09410584775067554,
+         "runnerAbsPct": 0.09410584775067554,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.059082168527589046,
+         "runnerSignedPct": 0.059082168527589046,
+         "pageAbsPct": 0.06556478264416091,
+         "runnerAbsPct": 0.06556478264416091,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.08927039034272974,
+         "runnerSignedPct": 0.08927039034272974,
+         "pageAbsPct": 0.09590561083292828,
+         "runnerAbsPct": 0.09590561083292828,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1158,
+       "runnerMs": 942.3258
+      },
+      {
+       "session": 4,
+       "seed": 1,
+       "pre": "cyclicalSine",
+       "post": "cyclicalSine",
+       "pageSeed": 1,
+       "pageSession": 4,
+       "pagePre": "cyclicalSine",
+       "pageAssetAtEnd": "cyclicalSine",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5126,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.03133876059336268,
+         "runnerSignedPct": 0.03133876059336268,
+         "pageAbsPct": 0.08981926408346812,
+         "runnerAbsPct": 0.08981926408346812,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.017599946546124588,
+         "runnerSignedPct": 0.017599946546124588,
+         "pageAbsPct": 0.061455297899451,
+         "runnerAbsPct": 0.061455297899451,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.011983388931720415,
+         "runnerSignedPct": 0.011983388931720415,
+         "pageAbsPct": 0.041129108455275724,
+         "runnerAbsPct": 0.041129108455275724,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.035868474764941705,
+         "runnerSignedPct": 0.035868474764941705,
+         "pageAbsPct": 0.056771751777613844,
+         "runnerAbsPct": 0.056771751777613844,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 1,
+       "dividendMaxRelDiff": 7.794027719598118e-16,
+       "nDividends": 80,
+       "tickLevelIdentical": false,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": {
+         "index": 8,
+         "page": [
+          1,
+          9,
+          0.5697814093390994
+         ],
+         "runner": [
+          1,
+          9,
+          0.5697814093390998
+         ]
+        },
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1185,
+       "runnerMs": 1042.6204
+      },
+      {
+       "session": 5,
+       "seed": 2,
+       "pre": "cyclicalSine",
+       "post": "cyclicalSine",
+       "pageSeed": 2,
+       "pageSession": 5,
+       "pagePre": "cyclicalSine",
+       "pageAssetAtEnd": "cyclicalSine",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5198,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.03187942464644129,
+         "runnerSignedPct": 0.03187942464644129,
+         "pageAbsPct": 0.09322247339265831,
+         "runnerAbsPct": 0.09322247339265831,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.020124072576385276,
+         "runnerSignedPct": 0.020124072576385276,
+         "pageAbsPct": 0.062250219722439264,
+         "runnerAbsPct": 0.062250219722439264,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.01004538281792603,
+         "runnerSignedPct": 0.01004538281792603,
+         "pageAbsPct": 0.03877268666915091,
+         "runnerAbsPct": 0.03877268666915091,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.036537075593300515,
+         "runnerSignedPct": 0.036537075593300515,
+         "pageAbsPct": 0.05785826226992645,
+         "runnerAbsPct": 0.05785826226992645,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 2,
+       "dividendMaxRelDiff": 1.4212168526791178e-16,
+       "nDividends": 80,
+       "tickLevelIdentical": false,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": {
+         "index": 6,
+         "page": [
+          1,
+          7,
+          3.547507151054691
+         ],
+         "runner": [
+          1,
+          7,
+          3.5475071510546914
+         ]
+        },
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1167,
+       "runnerMs": 754.8909
+      },
+      {
+       "session": 6,
+       "seed": 3,
+       "pre": "cyclicalSine",
+       "post": "cyclicalSine",
+       "pageSeed": 3,
+       "pageSession": 6,
+       "pagePre": "cyclicalSine",
+       "pageAssetAtEnd": "cyclicalSine",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5266,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.029869994763229664,
+         "runnerSignedPct": 0.029869994763229664,
+         "pageAbsPct": 0.09289172565426736,
+         "runnerAbsPct": 0.09289172565426736,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.017208193760263925,
+         "runnerSignedPct": 0.017208193760263925,
+         "pageAbsPct": 0.06110166336102824,
+         "runnerAbsPct": 0.06110166336102824,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.01021232647723032,
+         "runnerSignedPct": 0.01021232647723032,
+         "pageAbsPct": 0.04098928107654425,
+         "runnerAbsPct": 0.04098928107654425,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.03689547531938789,
+         "runnerSignedPct": 0.03689547531938789,
+         "pageAbsPct": 0.0572496574752011,
+         "runnerAbsPct": 0.0572496574752011,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 1,
+       "dividendMaxRelDiff": 2.000045554351179e-16,
+       "nDividends": 80,
+       "tickLevelIdentical": false,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": {
+         "index": 28,
+         "page": [
+          2,
+          9,
+          4.440790949825405
+         ],
+         "runner": [
+          2,
+          9,
+          4.440790949825406
+         ]
+        },
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1354,
+       "runnerMs": 946.1493
+      },
+      {
+       "session": 7,
+       "seed": 1,
+       "pre": "jumpCrash",
+       "post": "jumpCrash",
+       "pageSeed": 1,
+       "pageSession": 7,
+       "pagePre": "jumpCrash",
+       "pageAssetAtEnd": "jumpCrash",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5735,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.10075078253425862,
+         "runnerSignedPct": 0.10075078253425862,
+         "pageAbsPct": 0.3311512871800487,
+         "runnerAbsPct": 0.3311512871800487,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.26221418420742965,
+         "runnerSignedPct": 0.26221418420742965,
+         "pageAbsPct": 0.2867924439828847,
+         "runnerAbsPct": 0.2867924439828847,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": -0.072409739343053,
+         "runnerSignedPct": -0.072409739343053,
+         "pageAbsPct": 0.08763025624331282,
+         "runnerAbsPct": 0.08763025624331282,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.19597921938902907,
+         "runnerSignedPct": 0.19597921938902907,
+         "pageAbsPct": 0.3194802687062151,
+         "runnerAbsPct": 0.3194802687062151,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1389,
+       "runnerMs": 942.7695
+      },
+      {
+       "session": 8,
+       "seed": 2,
+       "pre": "jumpCrash",
+       "post": "jumpCrash",
+       "pageSeed": 2,
+       "pageSession": 8,
+       "pagePre": "jumpCrash",
+       "pageAssetAtEnd": "jumpCrash",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5759,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 1.1221489828002371,
+         "runnerSignedPct": 1.1221489828002371,
+         "pageAbsPct": 1.1460021991745062,
+         "runnerAbsPct": 1.1460021991745062,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.2680555859224522,
+         "runnerSignedPct": -0.2680555859224522,
+         "pageAbsPct": 0.2680555859224522,
+         "runnerAbsPct": 0.2680555859224522,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.2611822682459971,
+         "runnerSignedPct": 0.2611822682459971,
+         "pageAbsPct": 0.3596771545674373,
+         "runnerAbsPct": 0.3596771545674373,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": -0.24104685183188465,
+         "runnerSignedPct": -0.24104685183188465,
+         "pageAbsPct": 0.24104685183188465,
+         "runnerAbsPct": 0.24104685183188465,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1679,
+       "runnerMs": 862.1423
+      },
+      {
+       "session": 9,
+       "seed": 3,
+       "pre": "jumpCrash",
+       "post": "jumpCrash",
+       "pageSeed": 3,
+       "pageSession": 9,
+       "pagePre": "jumpCrash",
+       "pageAssetAtEnd": "jumpCrash",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5790,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.2575015647376805,
+         "runnerSignedPct": -0.2575015647376805,
+         "pageAbsPct": 0.2575015647376805,
+         "runnerAbsPct": 0.2575015647376805,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.25556913885626026,
+         "runnerSignedPct": -0.25556913885626026,
+         "pageAbsPct": 0.25556913885626026,
+         "runnerAbsPct": 0.25556913885626026,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.21355230788681184,
+         "runnerSignedPct": 0.21355230788681184,
+         "pageAbsPct": 0.3618193000907724,
+         "runnerAbsPct": 0.3618193000907724,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.18218886337635792,
+         "runnerSignedPct": 0.18218886337635792,
+         "pageAbsPct": 0.32999678449963477,
+         "runnerAbsPct": 0.32999678449963477,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1509,
+       "runnerMs": 875.0517
+      },
+      {
+       "session": 10,
+       "seed": 4,
+       "pre": "linearGrowth",
+       "post": "linearDeclining",
+       "pageSeed": 4,
+       "pageSession": 10,
+       "pagePre": "linearGrowth",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 5,
+       "runnerTreatmentSize": 5,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 5398,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.030096147524244613,
+         "runnerSignedPct": -0.030096147524244613,
+         "pageAbsPct": 0.036977931220225316,
+         "runnerAbsPct": 0.036977931220225316,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.021028692269838438,
+         "runnerSignedPct": -0.021028692269838438,
+         "pageAbsPct": 0.025761961702055303,
+         "runnerAbsPct": 0.025761961702055303,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": -0.010012081173948131,
+         "runnerSignedPct": -0.010012081173948131,
+         "pageAbsPct": 0.01755783372301109,
+         "runnerAbsPct": 0.01755783372301109,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.09095512663735186,
+         "runnerSignedPct": 0.09095512663735186,
+         "pageAbsPct": 0.09546574613891824,
+         "runnerAbsPct": 0.09546574613891824,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 1,
+       "dividendMaxRelDiff": 1.5827133210485298e-16,
+       "nDividends": 80,
+       "tickLevelIdentical": false,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": {
+         "index": 49,
+         "page": [
+          3,
+          10,
+          5.611745398792228
+         ],
+         "runner": [
+          3,
+          10,
+          5.611745398792227
+         ]
+        },
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 1460,
+       "runnerMs": 1148.2396
+      }
+     ]
+    },
+    {
+     "name": "B_extra_coverage",
+     "spec": {
+      "name": "B_extra_coverage",
+      "N": 20,
+      "R": 6,
+      "r": 5,
+      "srr": 0.3,
+      "tunables": {
+       "applyBias": true,
+       "applyNoise": true,
+       "expAlpha0": 0.8,
+       "expSigma0": 10,
+       "expOmega0": 0.9,
+       "expGammaAlpha": 0.15,
+       "expGammaSigma": 0.3
+      },
+      "sessions": [
+       {
+        "seed": 1001,
+        "pre": "constantPerpetual",
+        "post": "constantPerpetual"
+       },
+       {
+        "seed": 1002,
+        "pre": "linearGrowth",
+        "post": "linearGrowth"
+       },
+       {
+        "seed": 1003,
+        "pre": "randomWalk",
+        "post": "randomWalk"
+       },
+       {
+        "seed": 1004,
+        "pre": "linearDeclining",
+        "post": "cyclicalSine"
+       },
+       {
+        "seed": 1005,
+        "pre": "cyclicalSine",
+        "post": "jumpCrash"
+       },
+       {
+        "seed": 1006,
+        "pre": "jumpCrash",
+        "post": "randomWalk"
+       },
+       {
+        "seed": 1007,
+        "pre": "randomWalk",
+        "post": "linearDeclining"
+       },
+       {
+        "seed": 1008,
+        "pre": "constantPerpetual",
+        "post": "linearGrowth"
+       },
+       {
+        "seed": 1009,
+        "pre": "linearGrowth",
+        "post": "constantPerpetual"
+       },
+       {
+        "seed": 2309471234,
+        "pre": "linearDeclining",
+        "post": "linearDeclining"
+       }
+      ]
+     },
+     "defaultsAtLoad": {
+      "config": {
+       "roundsPerSession": 4,
+       "periods": 20,
+       "ticksPerPeriod": 18,
+       "dividendMean": 10,
+       "tickInterval": 275,
+       "ticksPerFrame": 1
+      },
+      "TOTAL_N": 10,
+      "mix": {
+       "F": 0,
+       "T": 0,
+       "R": 0,
+       "U": 10
+      },
+      "tunables": {
+       "naivePriorWeight": 0.6,
+       "skepticalPriorWeight": 0.9,
+       "adaptiveWeightCap": 0.5,
+       "passiveFillProb": 0.3,
+       "trustAlpha": 0.3,
+       "valuationNoise": 0.03,
+       "biasAmount": 0.15,
+       "applyBias": true,
+       "applyNoise": true,
+       "applyRegulator": false,
+       "regulatorThreshold": 0,
+       "applyBoundedRationality": false,
+       "expAlpha0": 1,
+       "expGammaAlpha": 0.15,
+       "expSigma0": 5,
+       "expGammaSigma": 0.3,
+       "expOmega0": 0.6,
+       "betaAnchor": 0.5,
+       "betaTrend": 0.2,
+       "betaDividend": 0.2,
+       "betaNarrative": 0.1
+      },
+      "riskMix": {
+       "loving": 33,
+       "neutral": 34,
+       "averse": 33
+      },
+      "extendedConfig": {
+       "communication": true,
+       "deception": true
+      },
+      "plan": "I",
+      "replacementRound": 4,
+      "treatmentSize": 20,
+      "sessionRates": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sessionAssets": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "sessionAssetsPost": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "SESSION_RATE_DEFAULT": 0.5,
+      "ExperienceConfig": {
+       "alpha0": 1,
+       "gammaAlpha": 0.15,
+       "sigma0": 5,
+       "gammaSigma": 0.3,
+       "omega0": 0.6,
+       "omegaStep": 0.1,
+       "omegaKmax": 3
+      },
+      "HEURISTIC_BETAS": {
+       "anchor": 0.5,
+       "trend": 0.2,
+       "dividend": 0.2,
+       "narrative": 0.1
+      },
+      "ticksPerPeriodUi": 18
+     },
+     "blockedRequests": [
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+      "https://cloud.umami.is/script.js"
+     ],
+     "pageErrors": [],
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+     ],
+     "sessions": [
+      {
+       "session": 1,
+       "seed": 1001,
+       "pre": "constantPerpetual",
+       "post": "constantPerpetual",
+       "pageSeed": 1001,
+       "pageSession": 1,
+       "pagePre": "constantPerpetual",
+       "pageAssetAtEnd": "constantPerpetual",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 2160,
+       "nTrades": 18432,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.05009555555555556,
+         "runnerSignedPct": -0.05009555555555556,
+         "pageAbsPct": 0.06870388888888887,
+         "runnerAbsPct": 0.06870388888888887,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.009837777777777772,
+         "runnerSignedPct": -0.009837777777777772,
+         "pageAbsPct": 0.04025611111111112,
+         "runnerAbsPct": 0.04025611111111112,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.008020000000000003,
+         "runnerSignedPct": 0.008020000000000003,
+         "pageAbsPct": 0.036329444444444435,
+         "runnerAbsPct": 0.036329444444444435,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.008002777777777772,
+         "runnerSignedPct": 0.008002777777777772,
+         "pageAbsPct": 0.03048166666666665,
+         "runnerAbsPct": 0.03048166666666665,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": 0.003345555555555558,
+         "runnerSignedPct": 0.003345555555555558,
+         "pageAbsPct": 0.02347277777777778,
+         "runnerAbsPct": 0.02347277777777778,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": 0.0026722222222222195,
+         "runnerSignedPct": 0.0026722222222222195,
+         "pageAbsPct": 0.01833055555555558,
+         "runnerAbsPct": 0.01833055555555558,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 3655,
+       "runnerMs": 3528.5871
+      },
+      {
+       "session": 2,
+       "seed": 1002,
+       "pre": "linearGrowth",
+       "post": "linearGrowth",
+       "pageSeed": 1002,
+       "pageSession": 2,
+       "pagePre": "linearGrowth",
+       "pageAssetAtEnd": "linearGrowth",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 2160,
+       "nTrades": 18040,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.0788505375622066,
+         "runnerSignedPct": -0.0788505375622066,
+         "pageAbsPct": 0.10057261092266033,
+         "runnerAbsPct": 0.10057261092266033,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.008643871560056996,
+         "runnerSignedPct": -0.008643871560056996,
+         "pageAbsPct": 0.05127089654376988,
+         "runnerAbsPct": 0.05127089654376988,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.01141116719918379,
+         "runnerSignedPct": 0.01141116719918379,
+         "pageAbsPct": 0.03819658344635056,
+         "runnerAbsPct": 0.03819658344635056,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.015452241149715822,
+         "runnerSignedPct": 0.015452241149715822,
+         "pageAbsPct": 0.03342812278432192,
+         "runnerAbsPct": 0.03342812278432192,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": 0.01404368221821635,
+         "runnerSignedPct": 0.01404368221821635,
+         "pageAbsPct": 0.029605976034534034,
+         "runnerAbsPct": 0.029605976034534034,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": 0.011576658228299907,
+         "runnerSignedPct": 0.011576658228299907,
+         "pageAbsPct": 0.022589510970234185,
+         "runnerAbsPct": 0.022589510970234185,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 1,
+       "dividendMaxRelDiff": 2.0867424733255685e-16,
+       "nDividends": 120,
+       "tickLevelIdentical": false,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": {
+         "index": 85,
+         "page": [
+          5,
+          6,
+          4.25629147368945
+         ],
+         "runner": [
+          5,
+          6,
+          4.2562914736894495
+         ]
+        },
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 3081,
+       "runnerMs": 2723.104
+      },
+      {
+       "session": 3,
+       "seed": 1003,
+       "pre": "randomWalk",
+       "post": "randomWalk",
+       "pageSeed": 1003,
+       "pageSession": 3,
+       "pagePre": "randomWalk",
+       "pageAssetAtEnd": "randomWalk",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 2160,
+       "nTrades": 17976,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.17781965821385812,
+         "runnerSignedPct": -0.17781965821385812,
+         "pageAbsPct": 0.18090595783868985,
+         "runnerAbsPct": 0.18090595783868985,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.04119685698264743,
+         "runnerSignedPct": -0.04119685698264743,
+         "pageAbsPct": 0.06380333194322077,
+         "runnerAbsPct": 0.06380333194322077,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": -0.018370134913633967,
+         "runnerSignedPct": -0.018370134913633967,
+         "pageAbsPct": 0.05839436006628308,
+         "runnerAbsPct": 0.05839436006628308,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.04032325346811686,
+         "runnerSignedPct": 0.04032325346811686,
+         "pageAbsPct": 0.05321290153720987,
+         "runnerAbsPct": 0.05321290153720987,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": 0.17802191580026552,
+         "runnerSignedPct": 0.17802191580026552,
+         "pageAbsPct": 0.1798385824669323,
+         "runnerAbsPct": 0.1798385824669323,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.11955989791209896,
+         "runnerSignedPct": -0.11955989791209896,
+         "pageAbsPct": 0.1233750449092814,
+         "runnerAbsPct": 0.1233750449092814,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 3379,
+       "runnerMs": 2888.2456
+      },
+      {
+       "session": 4,
+       "seed": 1004,
+       "pre": "linearDeclining",
+       "post": "cyclicalSine",
+       "pageSeed": 1004,
+       "pageSession": 4,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "cyclicalSine",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0.3774097702254776,
+       "runnerCorrAbs": 0.3774097702254776,
+       "nPriceEntries": 2160,
+       "nTrades": 18425,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.2505309032213057,
+         "runnerSignedPct": 0.2505309032213057,
+         "pageAbsPct": 0.312093653443936,
+         "runnerAbsPct": 0.312093653443936,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.11775428158712534,
+         "runnerSignedPct": 0.11775428158712534,
+         "pageAbsPct": 0.1894239330372786,
+         "runnerAbsPct": 0.1894239330372786,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.04852174602530251,
+         "runnerSignedPct": 0.04852174602530251,
+         "pageAbsPct": 0.13688121324171382,
+         "runnerAbsPct": 0.13688121324171382,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": -0.020935043842585765,
+         "runnerSignedPct": -0.020935043842585765,
+         "pageAbsPct": 0.10875000745172249,
+         "runnerAbsPct": 0.10875000745172249,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": -0.04135883417205509,
+         "runnerSignedPct": -0.04135883417205509,
+         "pageAbsPct": 0.06927245615511994,
+         "runnerAbsPct": 0.06927245615511994,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.040388457643314155,
+         "runnerSignedPct": -0.040388457643314155,
+         "pageAbsPct": 0.062171271937455634,
+         "runnerAbsPct": 0.062171271937455634,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2440,
+       "runnerMs": 3184.0131
+      },
+      {
+       "session": 5,
+       "seed": 1005,
+       "pre": "cyclicalSine",
+       "post": "jumpCrash",
+       "pageSeed": 1005,
+       "pageSession": 5,
+       "pagePre": "cyclicalSine",
+       "pageAssetAtEnd": "jumpCrash",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0.37740977022547756,
+       "runnerCorrAbs": 0.37740977022547756,
+       "nPriceEntries": 2160,
+       "nTrades": 18786,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.06192185658216205,
+         "runnerSignedPct": -0.06192185658216205,
+         "pageAbsPct": 0.09043547605286555,
+         "runnerAbsPct": 0.09043547605286555,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.013566442889522544,
+         "runnerSignedPct": -0.013566442889522544,
+         "pageAbsPct": 0.050899044510815734,
+         "runnerAbsPct": 0.050899044510815734,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.008662989759171316,
+         "runnerSignedPct": 0.008662989759171316,
+         "pageAbsPct": 0.04321722871869426,
+         "runnerAbsPct": 0.04321722871869426,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.004878483743983487,
+         "runnerSignedPct": 0.004878483743983487,
+         "pageAbsPct": 0.039464169735979375,
+         "runnerAbsPct": 0.039464169735979375,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": -0.2745527532396524,
+         "runnerSignedPct": -0.2745527532396524,
+         "pageAbsPct": 0.2745527532396524,
+         "runnerAbsPct": 0.2745527532396524,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.0919035196203091,
+         "runnerSignedPct": -0.0919035196203091,
+         "pageAbsPct": 0.2219965671532533,
+         "runnerAbsPct": 0.2219965671532533,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2370,
+       "runnerMs": 3609.2064
+      },
+      {
+       "session": 6,
+       "seed": 1006,
+       "pre": "jumpCrash",
+       "post": "randomWalk",
+       "pageSeed": 1006,
+       "pageSession": 6,
+       "pagePre": "jumpCrash",
+       "pageAssetAtEnd": "randomWalk",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0,
+       "runnerCorrAbs": 0,
+       "nPriceEntries": 2160,
+       "nTrades": 18877,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.11722216483551963,
+         "runnerSignedPct": -0.11722216483551963,
+         "pageAbsPct": 0.1325726669874245,
+         "runnerAbsPct": 0.1325726669874245,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.07597856399199177,
+         "runnerSignedPct": -0.07597856399199177,
+         "pageAbsPct": 0.2646969354955048,
+         "runnerAbsPct": 0.2646969354955048,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.5119682043855153,
+         "runnerSignedPct": 0.5119682043855153,
+         "pageAbsPct": 0.5708210104771204,
+         "runnerAbsPct": 0.5708210104771204,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.15842410894433176,
+         "runnerSignedPct": 0.15842410894433176,
+         "pageAbsPct": 0.23445578116411653,
+         "runnerAbsPct": 0.23445578116411653,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": -0.023089033495500594,
+         "runnerSignedPct": -0.023089033495500594,
+         "pageAbsPct": 0.08692914217235448,
+         "runnerAbsPct": 0.08692914217235448,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.17501639376383962,
+         "runnerSignedPct": -0.17501639376383962,
+         "pageAbsPct": 0.1767637398338507,
+         "runnerAbsPct": 0.1767637398338507,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2359,
+       "runnerMs": 2976.4448
+      },
+      {
+       "session": 7,
+       "seed": 1007,
+       "pre": "randomWalk",
+       "post": "linearDeclining",
+       "pageSeed": 1007,
+       "pageSession": 7,
+       "pagePre": "randomWalk",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0,
+       "runnerCorrAbs": 0,
+       "nPriceEntries": 2160,
+       "nTrades": 18707,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.069054548854984,
+         "runnerSignedPct": 0.069054548854984,
+         "pageAbsPct": 0.14584779925175823,
+         "runnerAbsPct": 0.14584779925175823,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.06749475741897927,
+         "runnerSignedPct": 0.06749475741897927,
+         "pageAbsPct": 0.08291058157655631,
+         "runnerAbsPct": 0.08291058157655631,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.11828974841081491,
+         "runnerSignedPct": 0.11828974841081491,
+         "pageAbsPct": 0.12491721508268334,
+         "runnerAbsPct": 0.12491721508268334,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": -0.011759689142597035,
+         "runnerSignedPct": -0.011759689142597035,
+         "pageAbsPct": 0.04426619719272095,
+         "runnerAbsPct": 0.04426619719272095,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": 0.24963674193842603,
+         "runnerSignedPct": 0.24963674193842603,
+         "pageAbsPct": 0.3208172719614739,
+         "runnerAbsPct": 0.3208172719614739,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": 0.2448336824748847,
+         "runnerSignedPct": 0.2448336824748847,
+         "pageAbsPct": 0.31778291781766754,
+         "runnerAbsPct": 0.31778291781766754,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2972,
+       "runnerMs": 3225.384
+      },
+      {
+       "session": 8,
+       "seed": 1008,
+       "pre": "constantPerpetual",
+       "post": "linearGrowth",
+       "pageSeed": 1008,
+       "pageSession": 8,
+       "pagePre": "constantPerpetual",
+       "pageAssetAtEnd": "linearGrowth",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0,
+       "runnerCorrAbs": 0,
+       "nPriceEntries": 2160,
+       "nTrades": 18835,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.06063666666666666,
+         "runnerSignedPct": -0.06063666666666666,
+         "pageAbsPct": 0.07280611111111106,
+         "runnerAbsPct": 0.07280611111111106,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.006005833333333327,
+         "runnerSignedPct": -0.006005833333333327,
+         "pageAbsPct": 0.045242500000000026,
+         "runnerAbsPct": 0.045242500000000026,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.009698611111111116,
+         "runnerSignedPct": 0.009698611111111116,
+         "pageAbsPct": 0.03370805555555554,
+         "runnerAbsPct": 0.03370805555555554,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": -0.0007674999999999983,
+         "runnerSignedPct": -0.0007674999999999983,
+         "pageAbsPct": 0.027087500000000004,
+         "runnerAbsPct": 0.027087500000000004,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": -0.07518401465863268,
+         "runnerSignedPct": -0.07518401465863268,
+         "pageAbsPct": 0.09292654502019955,
+         "runnerAbsPct": 0.09292654502019955,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.07251777823543251,
+         "runnerSignedPct": -0.07251777823543251,
+         "pageAbsPct": 0.09299992076166488,
+         "runnerAbsPct": 0.09299992076166488,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2336,
+       "runnerMs": 3202.8413
+      },
+      {
+       "session": 9,
+       "seed": 1009,
+       "pre": "linearGrowth",
+       "post": "constantPerpetual",
+       "pageSeed": 1009,
+       "pageSession": 9,
+       "pagePre": "linearGrowth",
+       "pageAssetAtEnd": "constantPerpetual",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 0,
+       "runnerCorrAbs": 0,
+       "nPriceEntries": 2160,
+       "nTrades": 18678,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.07924795981656481,
+         "runnerSignedPct": -0.07924795981656481,
+         "pageAbsPct": 0.10319049441024178,
+         "runnerAbsPct": 0.10319049441024178,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.0041886623435058844,
+         "runnerSignedPct": -0.0041886623435058844,
+         "pageAbsPct": 0.051923343949918155,
+         "runnerAbsPct": 0.051923343949918155,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.0094717417137665,
+         "runnerSignedPct": 0.0094717417137665,
+         "pageAbsPct": 0.03819737790964148,
+         "runnerAbsPct": 0.03819737790964148,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.01608621428662257,
+         "runnerSignedPct": 0.01608621428662257,
+         "pageAbsPct": 0.0320441371003211,
+         "runnerAbsPct": 0.0320441371003211,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": -0.04570138888888886,
+         "runnerSignedPct": -0.04570138888888886,
+         "pageAbsPct": 0.06608583333333334,
+         "runnerAbsPct": 0.06608583333333334,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": -0.04436500000000005,
+         "runnerSignedPct": -0.04436500000000005,
+         "pageAbsPct": 0.0675611111111111,
+         "runnerAbsPct": 0.0675611111111111,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2422,
+       "runnerMs": 3158.8812
+      },
+      {
+       "session": 10,
+       "seed": 2309471234,
+       "pre": "linearDeclining",
+       "post": "linearDeclining",
+       "pageSeed": 2309471234,
+       "pageSession": 10,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 6,
+       "runnerTreatmentSize": 6,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 2160,
+       "nTrades": 18721,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.23471113095770282,
+         "runnerSignedPct": 0.23471113095770282,
+         "pageAbsPct": 0.3209133394330654,
+         "runnerAbsPct": 0.3209133394330654,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.08594250216072195,
+         "runnerSignedPct": 0.08594250216072195,
+         "pageAbsPct": 0.1720163127263746,
+         "runnerAbsPct": 0.1720163127263746,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": -0.00608199556945558,
+         "runnerSignedPct": -0.00608199556945558,
+         "pageAbsPct": 0.1272239483237781,
+         "runnerAbsPct": 0.1272239483237781,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": -0.008131620553628422,
+         "runnerSignedPct": -0.008131620553628422,
+         "pageAbsPct": 0.09619905094310863,
+         "runnerAbsPct": 0.09619905094310863,
+         "exact": true
+        },
+        {
+         "round": 5,
+         "pageSignedPct": 0.08549298297300492,
+         "runnerSignedPct": 0.08549298297300492,
+         "pageAbsPct": 0.12960074029661617,
+         "runnerAbsPct": 0.12960074029661617,
+         "exact": true
+        },
+        {
+         "round": 6,
+         "pageSignedPct": 0.025708316993702688,
+         "runnerSignedPct": 0.025708316993702688,
+         "pageAbsPct": 0.09593613839257673,
+         "runnerAbsPct": 0.09593613839257673,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 120,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 2788,
+       "runnerMs": 3374.666
+      }
+     ]
+    },
+    {
+     "name": "C_N100",
+     "spec": {
+      "name": "C_N100",
+      "N": 100,
+      "R": 4,
+      "r": 4,
+      "srr": 0.5,
+      "tunables": {
+       "applyBias": false,
+       "applyNoise": true,
+       "expAlpha0": 1,
+       "expSigma0": 5,
+       "expOmega0": 0.6,
+       "expGammaAlpha": 0.15,
+       "expGammaSigma": 0.3
+      },
+      "sessions": [
+       {
+        "seed": 5,
+        "pre": "linearDeclining",
+        "post": "linearDeclining"
+       },
+       {
+        "seed": 6,
+        "pre": "randomWalk",
+        "post": "randomWalk"
+       }
+      ]
+     },
+     "defaultsAtLoad": {
+      "config": {
+       "roundsPerSession": 4,
+       "periods": 20,
+       "ticksPerPeriod": 18,
+       "dividendMean": 10,
+       "tickInterval": 275,
+       "ticksPerFrame": 1
+      },
+      "TOTAL_N": 10,
+      "mix": {
+       "F": 0,
+       "T": 0,
+       "R": 0,
+       "U": 10
+      },
+      "tunables": {
+       "naivePriorWeight": 0.6,
+       "skepticalPriorWeight": 0.9,
+       "adaptiveWeightCap": 0.5,
+       "passiveFillProb": 0.3,
+       "trustAlpha": 0.3,
+       "valuationNoise": 0.03,
+       "biasAmount": 0.15,
+       "applyBias": true,
+       "applyNoise": true,
+       "applyRegulator": false,
+       "regulatorThreshold": 0,
+       "applyBoundedRationality": false,
+       "expAlpha0": 1,
+       "expGammaAlpha": 0.15,
+       "expSigma0": 5,
+       "expGammaSigma": 0.3,
+       "expOmega0": 0.6,
+       "betaAnchor": 0.5,
+       "betaTrend": 0.2,
+       "betaDividend": 0.2,
+       "betaNarrative": 0.1
+      },
+      "riskMix": {
+       "loving": 33,
+       "neutral": 34,
+       "averse": 33
+      },
+      "extendedConfig": {
+       "communication": true,
+       "deception": true
+      },
+      "plan": "I",
+      "replacementRound": 4,
+      "treatmentSize": 20,
+      "sessionRates": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sessionAssets": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "sessionAssetsPost": [
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining",
+       "linearDeclining"
+      ],
+      "SESSION_RATE_DEFAULT": 0.5,
+      "ExperienceConfig": {
+       "alpha0": 1,
+       "gammaAlpha": 0.15,
+       "sigma0": 5,
+       "gammaSigma": 0.3,
+       "omega0": 0.6,
+       "omegaStep": 0.1,
+       "omegaKmax": 3
+      },
+      "HEURISTIC_BETAS": {
+       "anchor": 0.5,
+       "trend": 0.2,
+       "dividend": 0.2,
+       "narrative": 0.1
+      },
+      "ticksPerPeriodUi": 18
+     },
+     "blockedRequests": [
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+      "https://cloud.umami.is/script.js"
+     ],
+     "pageErrors": [],
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+     ],
+     "sessions": [
+      {
+       "session": 1,
+       "seed": 5,
+       "pre": "linearDeclining",
+       "post": "linearDeclining",
+       "pageSeed": 5,
+       "pageSession": 1,
+       "pagePre": "linearDeclining",
+       "pageAssetAtEnd": "linearDeclining",
+       "pageTreatmentSize": 50,
+       "runnerTreatmentSize": 50,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 61861,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": 0.12811517667830294,
+         "runnerSignedPct": 0.12811517667830294,
+         "pageAbsPct": 0.129664016243546,
+         "runnerAbsPct": 0.129664016243546,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": 0.08162505148124148,
+         "runnerSignedPct": 0.08162505148124148,
+         "pageAbsPct": 0.08677418889974163,
+         "runnerAbsPct": 0.08677418889974163,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": 0.05068143318426215,
+         "runnerSignedPct": 0.05068143318426215,
+         "pageAbsPct": 0.06149764942626266,
+         "runnerAbsPct": 0.06149764942626266,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.07449484955556807,
+         "runnerSignedPct": 0.07449484955556807,
+         "pageAbsPct": 0.07849775238387724,
+         "runnerAbsPct": 0.07849775238387724,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 13682,
+       "runnerMs": 13262.859
+      },
+      {
+       "session": 2,
+       "seed": 6,
+       "pre": "randomWalk",
+       "post": "randomWalk",
+       "pageSeed": 6,
+       "pageSession": 2,
+       "pagePre": "randomWalk",
+       "pageAssetAtEnd": "randomWalk",
+       "pageTreatmentSize": 50,
+       "runnerTreatmentSize": 50,
+       "pageCorrAbs": 1,
+       "runnerCorrAbs": 1,
+       "nPriceEntries": 1440,
+       "nTrades": 60123,
+       "rounds": [
+        {
+         "round": 1,
+         "pageSignedPct": -0.08440193154008303,
+         "runnerSignedPct": -0.08440193154008303,
+         "pageAbsPct": 0.08617739655870059,
+         "runnerAbsPct": 0.08617739655870059,
+         "exact": true
+        },
+        {
+         "round": 2,
+         "pageSignedPct": -0.056570953605413234,
+         "runnerSignedPct": -0.056570953605413234,
+         "pageAbsPct": 0.06373226697660969,
+         "runnerAbsPct": 0.06373226697660969,
+         "exact": true
+        },
+        {
+         "round": 3,
+         "pageSignedPct": -0.22210292629859604,
+         "runnerSignedPct": -0.22210292629859604,
+         "pageAbsPct": 0.22289681518748494,
+         "runnerAbsPct": 0.22289681518748494,
+         "exact": true
+        },
+        {
+         "round": 4,
+         "pageSignedPct": 0.24645743215820454,
+         "runnerSignedPct": 0.24645743215820454,
+         "pageAbsPct": 0.24881510944036328,
+         "runnerAbsPct": 0.24881510944036328,
+         "exact": true
+        }
+       ],
+       "minSignificantDigits": "bit-identical",
+       "exactAllRounds": true,
+       "pathIdentical": true,
+       "dividendDiffCount": 0,
+       "dividendMaxRelDiff": 0,
+       "nDividends": 80,
+       "tickLevelIdentical": true,
+       "diffs": {
+        "priceHistory": null,
+        "trades": null,
+        "dividends": null,
+        "replaced": null,
+        "agents": null
+       },
+       "pageWallMs": 15638,
+       "runnerMs": 12987.0032
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "defaultChecks": {
+  "config": true,
+  "TOTAL_N": true,
+  "tunables": true,
+  "riskMix": true,
+  "extendedConfig": true,
+  "plan": true,
+  "replacementRound": true,
+  "sessionRates": true,
+  "ExperienceConfig": true,
+  "HEURISTIC_BETAS": true
+ },
+ "summary": {
+  "nSessionsCompared": 22,
+  "nMispricingBitIdentical": 22,
+  "nPricePathTradesAgentsBitIdentical": 22,
+  "nEverythingBitIdentical": 17,
+  "nSessionsWithDividendLastBitDiffs": 5,
+  "maxDividendRelDiff": 7.794027719598118e-16,
+  "allExact": false,
+  "allAtLeastSixDigits": true
+ }
+}

@@ -1,0 +1,373 @@
+Table 1: Training and Trading of Same Assets: Math-defined Trader Agents
+Linear Declining – Linear Declining
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 12.8 | 8.5 | 5.7 |  |  |  | 7.4 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 13.7 | 9.0 | 2.6 |  |  |  | 8.5 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 11.9 | 9.1 | 5.2 | 2.8 | 3.0 |  | 9.3 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 13.7 | 8.2 | 5.5 | 2.7 | 2.4 | 2.4 | 10.0 | 5.2
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 12.5 | 8.2 | 5.8 |  |  |  | 7.0 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 14.2 | 7.4 | 5.0 |  |  |  | 5.9 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 12.2 | 8.7 | 5.2 |  |  |  | 5.5 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | 20.3 | 8.3 | 6.4 |  |  |  | 15.4 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 31.1 | 12.2 | 4.8 |  |  |  | 21.5 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.6 | 0.6 | 0.3 |  |  |  | 1.1 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 14.1 | 9.1 | 7.5 |  |  |  | 8.9 | 
+[/TABLE]
+
+
+Perpetual – Perpetual
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.3 | -0.1 | 0.4 |  |  |  | 0.3 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.5 | 0.2 | 0.2 |  |  |  | 0.3 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -0.1 | 0.4 | 0.2 | 0.1 | 0.1 |  | 0.4 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.3 | 0.2 | 0.4 | 0.2 | 0.2 | 0.1 | -0.0 | 0.0
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.3 | 0.4 | 0.3 |  |  |  | 0.2 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.5 | 0.4 | 0.3 |  |  |  | 0.0 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.3 | 0.2 | 0.0 |  |  |  | 0.1 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | -2.4 | 0.1 | 0.2 |  |  |  | -0.4 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -5.7 | -1.3 | -0.0 |  |  |  | -0.5 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.2 | 0.4 | 0.6 |  |  |  | 0.4 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.8 | 1.1 | 0.7 |  |  |  | 0.6 | 
+[/TABLE]
+
+
+Linear Growth – Linear Growth
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.9 | -2.2 | -1.2 |  |  |  | -1.0 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.3 | -2.3 | -1.3 |  |  |  | -1.1 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.0 | -2.2 | -1.4 | -0.4 | -0.5 |  | -1.0 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.4 | -2.3 | -1.3 | -0.4 | -0.5 | -0.5 | -0.9 | -0.9
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.5 | -2.0 | -1.3 |  |  |  | -0.9 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.3 | -2.3 | -1.2 |  |  |  | -0.8 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.5 | -2.2 | -1.2 |  |  |  | -0.4 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | -7.4 | -2.4 | -1.1 |  |  |  | -1.0 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -11.0 | -4.1 | -1.1 |  |  |  | -1.2 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.1 | 0.6 | 0.9 |  |  |  | 1.2 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -3.4 | -2.0 | -1.4 |  |  |  | -1.1 | 
+[/TABLE]
+
+
+
+Cyclical – Cyclical
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.1 | 2.0 | 1.3 |  |  |  | 3.7 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.1 | 1.9 | 1.1 |  |  |  | 3.5 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 2.8 | 1.8 | 1.0 | 0.6 | 0.5 |  | 3.4 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.3 | 1.8 | 1.2 | 0.6 | 0.5 | 0.5 | 3.6 | 2.4
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.2 | 1.6 | 1.2 |  |  |  | 3.3 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.0 | 1.9 | 1.1 |  |  |  | 1.8 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.0 | 2.0 | 1.3 |  |  |  | 1.1 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | -0.8 | 2.1 | 1.0 |  |  |  | 2.0 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -4.8 | -0.0 | 1.0 |  |  |  | 1.3 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 0.7 | 0.5 | -0.0 |  |  |  | 1.6 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 3.3 | 2.7 | 1.3 |  |  |  | 3.2 | 
+[/TABLE]
+
+
+
+Random Walk – Random Walk
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 5.0 | 10.8 | 16.0 |  |  |  | 14.4 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 15.4 | 1.3 | -14.1 |  |  |  | -6.2 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -6.8 | -0.3 | -7.6 | 9.2 | 28.3 |  | -6.8 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -2.1 | 21.2 | -13.4 | 1.8 | 9.4 | -17.1 | 17.4 | -11.5
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -11.1 | -10.8 | 8.9 |  |  |  | 6.2 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -12.3 | 32.9 | -12.6 |  |  |  | -12.3 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -7.5 | 17.4 | -14.2 |  |  |  | -12.2 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | -2.7 | -16.2 | 8.6 |  |  |  | 14.8 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 18.1 | -16.0 | -16.6 |  |  |  | 16.2 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 10.4 | -13.4 | 25.7 |  |  |  | -7.3 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -12.3 | -0.1 | -4.4 |  |  |  | 1.7 | 
+[/TABLE]
+
+
+
+Jump Crash – Jump Crash
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -17.5 | -6.4 | 24.3 |  |  |  | 22.9 | 
+N=100,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -14.6 | -18.6 | -3.3 |  |  |  | -26.5 | 
+N=10,R=6,r=6,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 72.8 | -18.4 | -7.3 | 269.0 | -13.0 |  | -8.8 | 
+N=10,R=8,r=7,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 79.6 | 135.8 | 280.2 | 33.1 | -10.2 | 10.5 | -5.7 | -10.3
+N=10,R=4,r=4,SRR=40%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 37.0 | 558.6 | 11.8 |  |  |  | -10.9 | 
+N=10,R=4,r=4,SRR=30%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 270.9 | -19.9 | 36.3 |  |  |  | 6.7 | 
+N=10,R=4,r=4,SRR=20%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -26.6 | 10.9 | -11.8 |  |  |  | -26.4 | 
+N=10,R=4,r=4,SRR=50%, α0=0.9, σ0=5, ω0=0.6,γα=0.15,γσ=0.3,PB=OFF,PN=ON | 47.3 | 45.5 | -26.5 |  |  |  | -22.4 | 
+N=10,R=4,r=4,SRR=50%, α0=0.8, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 33.5 | -1.7 | -2.4 |  |  |  | 43.7 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.9,γα=0.15,γσ=0.3, PB=OFF,PN=ON | 7.5 | -14.2 | -6.5 |  |  |  | -11.4 | 
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=10, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON | -1.9 | -24.0 | 10.9 |  |  |  | 95.3 | 
+[/TABLE]
+
+
+
+Table 2: Training and Trading of Same Assets: Utility-defined LLM Trader Agents
+Linear Declining – Linear Declining
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 12.6 | 11.8 | 4.9 |  |  |  | 8.6 | 
+N=100,R=4,r=4,SRR=50% | 13.0 | 10.3 | 6.7 |  |  |  | 8.2 | 
+N=10,R=6,r=6,SRR=50% | 13.5 | 7.2 | 5.1 | 3.0 | 3.0 |  | 7.6 | 
+N=10,R=8,r=7,SRR=50% | 14.4 | 8.3 | 5.6 | 1.5 | 2.2 | 1.7 | 7.4 | 6.2
+N=10,R=4,r=4,SRR=40% | 14.1 | 7.4 | 5.8 |  |  |  | 7.2 | 
+N=10,R=4,r=4,SRR=30% | 13.1 | 9.6 | 6.1 |  |  |  | 8.1 | 
+N=10,R=4,r=4,SRR=20% | 13.0 | 8.8 | 5.1 |  |  |  | 5.9 | 
+[/TABLE]
+
+
+Perpetual – Perpetual
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 0.8 | 0.9 | 0.5 |  |  |  | 0.6 | 
+N=100,R=4,r=4,SRR=50% | 0.6 | 1.1 | 0.6 |  |  |  | 0.4 | 
+N=10,R=6,r=6,SRR=50% | 0.2 | 0.3 | 0.5 | 0.3 | 0.1 |  | 0.5 | 
+N=10,R=8,r=7,SRR=50% | 0.2 | 0.5 | 0.3 | 0.1 | 0.2 | 0.1 | 0.2 | 0.1
+N=10,R=4,r=4,SRR=40% | 0.5 | 0.2 | 0.1 |  |  |  | 0.3 | 
+N=10,R=4,r=4,SRR=30% | 0.2 | 0.3 | 0.3 |  |  |  | 0.3 | 
+N=10,R=4,r=4,SRR=20% | 0.6 | 0.2 | 0.2 |  |  |  | 0.1 | 
+[/TABLE]
+
+
+Linear Growth – Linear Growth
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | -2.3 | -1.5 | -1.4 |  |  |  | -1.1 | 
+N=100,R=4,r=4,SRR=50% | -3.0 | -1.8 | -0.8 |  |  |  | -0.8 | 
+N=10,R=6,r=6,SRR=50% | -2.5 | -1.9 | -0.7 | -0.3 | -0.3 |  | -0.9 | 
+N=10,R=8,r=7,SRR=50% | -3.6 | -2.3 | -1.4 | -0.2 | -0.5 | -0.6 | -0.9 | -0.8
+N=10,R=4,r=4,SRR=40% | -3.9 | -2.1 | -1.4 |  |  |  | -0.9 | 
+N=10,R=4,r=4,SRR=30% | -3.3 | -2.0 | -1.2 |  |  |  | -0.6 | 
+N=10,R=4,r=4,SRR=20% | -3.2 | -2.0 | -0.9 |  |  |  | -0.7 | 
+[/TABLE]
+
+
+Cyclical – Cyclical
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 3.0 | 1.9 | 1.3 |  |  |  | 3.2 | 
+N=100,R=4,r=4,SRR=50% | 3.5 | 2.6 | 1.4 |  |  |  | 2.8 | 
+N=10,R=6,r=6,SRR=50% | 3.5 | 2.1 | 1.5 | 0.7 | 0.7 |  | 3.1 | 
+N=10,R=8,r=7,SRR=50% | 3.0 | 1.6 | 1.2 | 0.4 | 0.5 | 0.5 | 3.6 | 2.2
+N=10,R=4,r=4,SRR=40% | 3.0 | 1.8 | 1.1 |  |  |  | 3.4 | 
+N=10,R=4,r=4,SRR=30% | 3.1 | 1.9 | 1.2 |  |  |  | 2.0 | 
+N=10,R=4,r=4,SRR=20% | 3.0 | 2.1 | 1.0 |  |  |  | 0.9 | 
+[/TABLE]
+
+
+Random Walk – Random Walk
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | -1.9 | 14.8 | -3.8 |  |  |  | -4.4 | 
+N=100,R=4,r=4,SRR=50% | -6.0 | -6.0 | 3.4 |  |  |  | -8.8 | 
+N=10,R=6,r=6,SRR=50% | 31.8 | -15.2 | -13.4 | 11.8 | 17.3 |  | 19.3 | 
+N=10,R=8,r=7,SRR=50% | -5.2 | -2.6 | 4.1 | -19.8 | 25.5 | -5.0 | 2.4 | 8.4
+N=10,R=4,r=4,SRR=40% | 2.8 | 10.2 | -1.1 |  |  |  | -16.7 | 
+N=10,R=4,r=4,SRR=30% | 4.4 | 8.0 | -10.7 |  |  |  | 12.5 | 
+N=10,R=4,r=4,SRR=20% | 108.9 | 17.2 | -2.0 |  |  |  | 9.6 | 
+[/TABLE]
+
+
+Jump Crash – Jump Crash
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 29.2 | -26.3 | 151.1 |  |  |  | -1.3 | 
+N=100,R=4,r=4,SRR=50% | -21.0 | -26.5 | -13.1 |  |  |  | 7.0 | 
+N=10,R=6,r=6,SRR=50% | -26.6 | -18.9 | -26.3 | -9.9 | -26.4 |  | 2.4 | 
+N=10,R=8,r=7,SRR=50% | -26.6 | 3.7 | -26.6 | 3.6 | -21.1 | 9.6 | -11.1 | -4.1
+N=10,R=4,r=4,SRR=40% | -26.8 | -26.7 | -1.9 |  |  |  | 12.7 | 
+N=10,R=4,r=4,SRR=30% | -26.9 | 39.9 | -14.5 |  |  |  | 27.6 | 
+N=10,R=4,r=4,SRR=20% | -7.9 | 70.1 | -4.1 |  |  |  | 21.3 | 
+[/TABLE]
+
+
+Table 3: Training and Trading of Same Assets: Human-Skill-Distilled LLM Trader Agents
+Linear Declining – Linear Declining
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 11.2 | 8.8 | 5.4 |  |  |  | 7.6 | 
+N=100,R=4,r=4,SRR=50% | 12.6 | 8.9 | 4.8 |  |  |  | 8.5 | 
+N=10,R=6,r=6,SRR=50% | 13.8 | 6.5 | 4.8 | 2.8 | 2.8 |  | 7.3 | 
+N=10,R=8,r=7,SRR=50% | 11.9 | 9.6 | 4.4 | 2.9 | 3.0 | 2.3 | 7.3 | 5.0
+N=10,R=4,r=4,SRR=40% | 13.3 | 7.9 | 5.5 |  |  |  | 6.7 | 
+N=10,R=4,r=4,SRR=30% | 14.1 | 10.0 | 4.9 |  |  |  | 6.2 | 
+N=10,R=4,r=4,SRR=20% | 12.1 | 8.8 | 5.5 |  |  |  | 6.0 | 
+[/TABLE]
+
+
+Perpetual – Perpetual
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 0.4 | 0.2 | 0.3 |  |  |  | 0.3 | 
+N=100,R=4,r=4,SRR=50% | 0.5 | 0.2 | 0.2 |  |  |  | 0.1 | 
+N=10,R=6,r=6,SRR=50% | 0.0 | 0.2 | 0.0 | 0.3 | 0.1 |  | 0.2 | 
+N=10,R=8,r=7,SRR=50% | 0.4 | 0.3 | 0.3 | 0.1 | 0.2 | 0.1 | 0.3 | 0.2
+N=10,R=4,r=4,SRR=40% | 0.5 | 0.2 | 0.2 |  |  |  | 0.1 | 
+N=10,R=4,r=4,SRR=30% | 0.5 | 0.3 | 0.4 |  |  |  |  | 0.2
+N=10,R=4,r=4,SRR=20% | 0.4 | 0.2 | 0.3 |  |  |  | 0.2 | 
+[/TABLE]
+
+
+Linear Growth – Linear Growth
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | -3.8 | -2.5 | -1.4 |  |  |  | -1.0 | 
+N=100,R=4,r=4,SRR=50% | -3.6 | -2.1 | -1.3 |  |  |  | -1.1 | 
+N=10,R=6,r=6,SRR=50% | -3.3 | -2.3 | -1.2 | -0.7 | -0.4 |  | -0.9 | 
+N=10,R=8,r=7,SRR=50% | -3.6 | -2.2 | -1.3 | -0.4 | -0.5 | -0.5 | -1.0 | -0.9
+N=10,R=4,r=4,SRR=40% | -3.1 | -2.2 | -1.3 |  |  |  | -0.9 | 
+N=10,R=4,r=4,SRR=30% | -3.1 | -2.1 | -1.2 |  |  |  | -0.6 | 
+N=10,R=4,r=4,SRR=20% | -2.9 | -2,4 | -1.1 |  |  |  | -0.5 | 
+[/TABLE]
+
+
+Cyclical – Cyclical
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | 3.0 | 2.0 | 0.8 |  |  |  | 3.5 | 
+N=100,R=4,r=4,SRR=50% | 3.1 | 2.1 | 1.0 |  |  |  | 3.7 | 
+N=10,R=6,r=6,SRR=50% | 3.4 | 1.9 | 1.1 | 0.6 | 0.5 |  | 3.4 | 
+N=10,R=8,r=7,SRR=50% | 3.1 | 1.9 | 1.2 | 0.5 | 0.5 | 0.4 | 3.6 | 2.2
+N=10,R=4,r=4,SRR=40% | 3.0 | 2.2 | 1.2 |  |  |  | 3.5 | 
+N=10,R=4,r=4,SRR=30% | 3.8 | 2.1 | 1.3 |  |  |  | 2.7 | 
+N=10,R=4,r=4,SRR=20% | 2.8 | 1.9 | 1.1 |  |  |  | 0.7 | 
+[/TABLE]
+
+
+Random Walk – Random Walk
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | -19.2 | -7.3 | -19.1 |  |  |  | -10.9 | 
+N=100,R=4,r=4,SRR=50% | 18.8 | -11.8 | 19.8 |  |  |  | -14.4 | 
+N=10,R=6,r=6,SRR=50% | -2.9 | 6.7 | 22.1 | -0.0 | 5.5 |  | -5.0 | 
+N=10,R=8,r=7,SRR=50% | 5.2 | 40.6 | 10.0 | 19.3 | 15.5 | 16.7 | 20.9 | -1.1
+N=10,R=4,r=4,SRR=40% | 2.0 | 2.7 | 0.7 |  |  |  | -22.9 | 
+N=10,R=4,r=4,SRR=30% | -3.1 | 21.2 | 18.6 |  |  |  | 6.1 | 
+N=10,R=4,r=4,SRR=20% | 48.3 | -2.2 | -14.4 |  |  |  | 12.1 | 
+[/TABLE]
+
+
+Jump Crash – Jump Crash
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+N=10,R=4,r=4,SRR=50% | -26.6 | -5.7 | -24.3 |  |  |  | -19.5 | 
+N=100,R=4,r=4,SRR=50% | 8.1 | -9.1 | -8.7 |  |  |  | -26.4 | 
+N=10,R=6,r=6,SRR=50% | -26.8 | 56.7 | 21.2 | 402.6 | 597.1 |  | 381.7 | 
+N=10,R=8,r=7,SRR=50% | 69.6 | 37.4 | -26.6 | -2.4 | -1.3 | 29.3 | -13.1 | -26.4
+N=10,R=4,r=4,SRR=40% | -26.6 | 20.1 | 19.9 |  |  |  | 62.0 | 
+N=10,R=4,r=4,SRR=30% | 60.7 | -14.7 | -26.5 |  |  |  | -26.4 | 
+N=10,R=4,r=4,SRR=20% | -1.1 | 14.0 | -22.0 |  |  |  | -8.8 | 
+[/TABLE]
+
+
+Table 4: Experience Transfer Across Assets
+N=10,R=4,r=4,SRR=50%, α0=1, σ0=5, ω0=0.6,γα=0.15,γσ=0.3, PB=OFF,PN=ON
+X – Linear Declining
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Linear Declining | 13.1 | 8.4 | 5.7 | 8.3
+Perpetual– Linear Declining | 0.4 | 0.4 | 0.2 | 13.9
+Linear Growth – Linear Declining | -3.7 | -2.1 | -1.3 | 9.1
+Cyclical – Linear Declining | 2.8 | 2.2 | 1.2 | 11.1
+Random Walk – Linear Declining | 25 | -8.4 | -7.5 | 13.5
+Jump Crash – Linear Declining | -10 | 1.8 | 366.9 | 10.1
+[/TABLE]
+
+
+X – Perpetual
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Perpetual | 14.5 | 9.1 | 5.2 | 0.4
+Perpetual– Perpetual | 0.5 | 0 | 0.1 | 0.4
+Linear Growth – Perpetual | -3.5 | -2.2 | -1.1 | 0.5
+Cyclical – Perpetual | 3 | 1.8 | 1 | 0.5
+Random Walk – Perpetual | 10.6 | 38.1 | -1.3 | 0.4
+Jump Crash – Perpetual | 345.2 | -2.6 | -19.6 | 0.4
+[/TABLE]
+
+
+
+X – Linear Growth
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Linear Growth | 12.4 | 8.2 | 5.4 | -1
+Perpetual– Linear Growth | 0.1 | 0.1 | 0.2 | -3.7
+Linear Growth – Linear Growth | -3.3 | -2 | -1 | -0.9
+Cyclical – Linear Growth | 3.1 | 1.9 | 1.1 | -2.4
+Random Walk – Linear Growth | 9.9 | -4.2 | 20.2 | -3.3
+Jump Crash – Linear Growth | -1.1 | -24.3 | 19.6 | -0.8
+[/TABLE]
+
+
+
+X – Cyclical
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Cyclical | 12.8 | 7.7 | 6.4 | 2.9
+Perpetual– Cyclical | 0.3 | 0.3 | 0.2 | 3.1
+Linear Growth – Cyclical | -2.9 | -2.3 | -1.2 | 3
+Cyclical – Cyclical | 3.1 | 2.1 | 1.2 | 3.4
+Random Walk – Cyclical | 8.5 | 4.8 | 4 | 2.8
+Jump Crash – Cyclical | -2.7 | 19.6 | -26.4 | 2.7
+[/TABLE]
+
+
+
+X – Random Walk
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Random Walk | 13.7 | 9 | 6.1 | 8.3
+Perpetual– Random Walk | 0 | 0.3 | 0.3 | 4.4
+Linear Growth – Random Walk | -3.6 | -2.1 | -1.3 | 27.1
+Cyclical – Random Walk | 2.8 | 1.8 | 1.2 | 17.2
+Random Walk – Random Walk | -9 | -3.8 | 26 | 18.2
+Jump Crash – Random Walk | 7.3 | -13.3 | -26.6 | -12.2
+[/TABLE]
+
+
+
+X – Jump Crash
+
+[TABLE]
+Parameters | Experience Training Rounds | Mixed Trading
+Linear Declining – Jump Crash | 12.8 | 8.8 | 4.9 | -21.9
+Perpetual– Jump Crash | 0.6 | 0.5 | 0.2 | 16
+Linear Growth – Jump Crash | -3.7 | -2.1 | -1.3 | -26.6
+Cyclical – Jump Crash | 2.9 | 1.7 | 1.2 | -5.8
+Random Walk – Jump Crash | -5.3 | -11.5 | -6.7 | -27
+Jump Crash – Jump Crash | -26.8 | -26.8 | -13.2 | 15.1
+[/TABLE]
+
+
+
+
+[HYPERLINKS]
+
+
+[URLS IN TEXT]

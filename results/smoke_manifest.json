@@ -1,0 +1,77 @@
+{
+  "grid": {
+    "name": "smoke",
+    "seeds": {
+      "from": 1,
+      "to": 20
+    },
+    "base": {},
+    "cells": [
+      {
+        "name": "LD_base",
+        "config": {
+          "preAsset": "linearDeclining"
+        }
+      },
+      {
+        "name": "CP_base",
+        "config": {
+          "preAsset": "constantPerpetual"
+        }
+      },
+      {
+        "name": "LG_base",
+        "config": {
+          "preAsset": "linearGrowth"
+        }
+      },
+      {
+        "name": "CY_base",
+        "config": {
+          "preAsset": "cyclicalSine"
+        }
+      },
+      {
+        "name": "RW_base",
+        "config": {
+          "preAsset": "randomWalk"
+        }
+      },
+      {
+        "name": "JC_base",
+        "config": {
+          "preAsset": "jumpCrash"
+        }
+      }
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "nCells": 6,
+  "nSessions": 120,
+  "codeHash": "61a28cee1195c81c970d83f18992836d5341428087b3f5992ac5d9206065c479",
+  "files": [
+    "smoke_rounds.csv",
+    "smoke_periods.csv"
+  ]
+}

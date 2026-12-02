@@ -1,0 +1,658 @@
+{
+ "name": "g2_table4",
+ "seeds": {
+  "from": 1,
+  "to": 200
+ },
+ "base": {},
+ "cells": [
+  {
+   "name": "LD-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "CP-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LG-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "CY-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "RW-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "JC-LD__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "LG-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CY-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "RW-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "JC-CP__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "LD-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "CP-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "CY-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "RW-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "JC-LG__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LD-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CP-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "LG-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "RW-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "JC-CY__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "LD-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "CP-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "LG-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "CY-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "RW-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "JC-RW__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "randomWalk"
+   }
+  },
+  {
+   "name": "LD-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "jumpCrash"
+   }
+  },
+  {
+   "name": "CP-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "jumpCrash"
+   }
+  },
+  {
+   "name": "LG-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "jumpCrash"
+   }
+  },
+  {
+   "name": "CY-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "jumpCrash"
+   }
+  },
+  {
+   "name": "RW-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "randomWalk",
+    "postAsset": "jumpCrash"
+   }
+  },
+  {
+   "name": "JC-JC__base",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "jumpCrash",
+    "postAsset": "jumpCrash"
+   }
+  }
+ ]
+}

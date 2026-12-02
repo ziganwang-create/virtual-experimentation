@@ -1,0 +1,29 @@
+[chrome] A_acceptance_baseline s1 seed=1 linearDeclining->linearDeclining: R1 15.0406|15.0406  R2 9.8785|9.8785  R3 5.1743|5.1743  R4 8.8184|8.8184  EXACT  trades=5739
+[chrome] A_acceptance_baseline s2 seed=2 linearDeclining->linearDeclining: R1 13.4167|13.4167  R2 7.9746|7.9746  R3 4.7432|4.7432  R4 8.6733|8.6733  EXACT  trades=5848
+[chrome] A_acceptance_baseline s3 seed=3 linearDeclining->linearDeclining: R1 11.1841|11.1841  R2 8.9730|8.9730  R3 5.9082|5.9082  R4 8.9270|8.9270  EXACT  trades=5801
+[chrome] A_acceptance_baseline s4 seed=1 cyclicalSine->cyclicalSine: R1 3.1339|3.1339  R2 1.7600|1.7600  R3 1.1983|1.1983  R4 3.5868|3.5868  mispricing+path EXACT; 1 dividend(s) differ, max rel 7.79e-16  trades=5126
+[chrome] A_acceptance_baseline s5 seed=2 cyclicalSine->cyclicalSine: R1 3.1879|3.1879  R2 2.0124|2.0124  R3 1.0045|1.0045  R4 3.6537|3.6537  mispricing+path EXACT; 2 dividend(s) differ, max rel 1.42e-16  trades=5198
+[chrome] A_acceptance_baseline s6 seed=3 cyclicalSine->cyclicalSine: R1 2.9870|2.9870  R2 1.7208|1.7208  R3 1.0212|1.0212  R4 3.6895|3.6895  mispricing+path EXACT; 1 dividend(s) differ, max rel 2.00e-16  trades=5266
+[chrome] A_acceptance_baseline s7 seed=1 jumpCrash->jumpCrash: R1 10.0751|10.0751  R2 26.2214|26.2214  R3 -7.2410|-7.2410  R4 19.5979|19.5979  EXACT  trades=5735
+[chrome] A_acceptance_baseline s8 seed=2 jumpCrash->jumpCrash: R1 112.2149|112.2149  R2 -26.8056|-26.8056  R3 26.1182|26.1182  R4 -24.1047|-24.1047  EXACT  trades=5759
+[chrome] A_acceptance_baseline s9 seed=3 jumpCrash->jumpCrash: R1 -25.7502|-25.7502  R2 -25.5569|-25.5569  R3 21.3552|21.3552  R4 18.2189|18.2189  EXACT  trades=5790
+[chrome] A_acceptance_baseline s10 seed=4 linearGrowth->linearDeclining: R1 -3.0096|-3.0096  R2 -2.1029|-2.1029  R3 -1.0012|-1.0012  R4 9.0955|9.0955  mispricing+path EXACT; 1 dividend(s) differ, max rel 1.58e-16  trades=5398
+[chrome] B_extra_coverage s1 seed=1001 constantPerpetual->constantPerpetual: R1 -5.0096|-5.0096  R2 -0.9838|-0.9838  R3 0.8020|0.8020  R4 0.8003|0.8003  R5 0.3346|0.3346  R6 0.2672|0.2672  EXACT  trades=18432
+[chrome] B_extra_coverage s2 seed=1002 linearGrowth->linearGrowth: R1 -7.8851|-7.8851  R2 -0.8644|-0.8644  R3 1.1411|1.1411  R4 1.5452|1.5452  R5 1.4044|1.4044  R6 1.1577|1.1577  mispricing+path EXACT; 1 dividend(s) differ, max rel 2.09e-16  trades=18040
+[chrome] B_extra_coverage s3 seed=1003 randomWalk->randomWalk: R1 -17.7820|-17.7820  R2 -4.1197|-4.1197  R3 -1.8370|-1.8370  R4 4.0323|4.0323  R5 17.8022|17.8022  R6 -11.9560|-11.9560  EXACT  trades=17976
+[chrome] B_extra_coverage s4 seed=1004 linearDeclining->cyclicalSine: R1 25.0531|25.0531  R2 11.7754|11.7754  R3 4.8522|4.8522  R4 -2.0935|-2.0935  R5 -4.1359|-4.1359  R6 -4.0388|-4.0388  EXACT  trades=18425
+[chrome] B_extra_coverage s5 seed=1005 cyclicalSine->jumpCrash: R1 -6.1922|-6.1922  R2 -1.3566|-1.3566  R3 0.8663|0.8663  R4 0.4878|0.4878  R5 -27.4553|-27.4553  R6 -9.1904|-9.1904  EXACT  trades=18786
+[chrome] B_extra_coverage s6 seed=1006 jumpCrash->randomWalk: R1 -11.7222|-11.7222  R2 -7.5979|-7.5979  R3 51.1968|51.1968  R4 15.8424|15.8424  R5 -2.3089|-2.3089  R6 -17.5016|-17.5016  EXACT  trades=18877
+[chrome] B_extra_coverage s7 seed=1007 randomWalk->linearDeclining: R1 6.9055|6.9055  R2 6.7495|6.7495  R3 11.8290|11.8290  R4 -1.1760|-1.1760  R5 24.9637|24.9637  R6 24.4834|24.4834  EXACT  trades=18707
+[chrome] B_extra_coverage s8 seed=1008 constantPerpetual->linearGrowth: R1 -6.0637|-6.0637  R2 -0.6006|-0.6006  R3 0.9699|0.9699  R4 -0.0767|-0.0767  R5 -7.5184|-7.5184  R6 -7.2518|-7.2518  EXACT  trades=18835
+[chrome] B_extra_coverage s9 seed=1009 linearGrowth->constantPerpetual: R1 -7.9248|-7.9248  R2 -0.4189|-0.4189  R3 0.9472|0.9472  R4 1.6086|1.6086  R5 -4.5701|-4.5701  R6 -4.4365|-4.4365  EXACT  trades=18678
+[chrome] B_extra_coverage s10 seed=2309471234 linearDeclining->linearDeclining: R1 23.4711|23.4711  R2 8.5943|8.5943  R3 -0.6082|-0.6082  R4 -0.8132|-0.8132  R5 8.5493|8.5493  R6 2.5708|2.5708  EXACT  trades=18721
+[chrome] C_N100 s1 seed=5 linearDeclining->linearDeclining: R1 12.8115|12.8115  R2 8.1625|8.1625  R3 5.0681|5.0681  R4 7.4495|7.4495  EXACT  trades=61861
+[chrome] C_N100 s2 seed=6 randomWalk->randomWalk: R1 -8.4402|-8.4402  R2 -5.6571|-5.6571  R3 -22.2103|-22.2103  R4 24.6457|24.6457  EXACT  trades=60123
+ERROR: The process with PID 72984 (child process of PID 73648) could not be terminated.
+Reason: There is no running instance of the task.
+ERROR: The process with PID 67644 (child process of PID 73648) could not be terminated.
+Reason: There is no running instance of the task.
+default checks: {"config":true,"TOTAL_N":true,"tunables":true,"riskMix":true,"extendedConfig":true,"plan":true,"replacementRound":true,"sessionRates":true,"ExperienceConfig":true,"HEURISTIC_BETAS":true}
+summary: {"nSessionsCompared":22,"nMispricingBitIdentical":22,"nPricePathTradesAgentsBitIdentical":22,"nEverythingBitIdentical":17,"nSessionsWithDividendLastBitDiffs":5,"maxDividendRelDiff":7.794027719598118e-16,"allExact":false,"allAtLeastSixDigits":true}
+wrote D:\project\virtual-experimentation\lab\replication\validation\browser_validation.json

@@ -1,0 +1,1218 @@
+{
+ "name": "g5_sensitivity",
+ "seeds": {
+  "from": 1,
+  "to": 200
+ },
+ "base": {},
+ "cells": [
+  {
+   "name": "LD-LD__riskNeutral",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "riskMix": {
+     "loving": 0,
+     "neutral": 100,
+     "averse": 0
+    },
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__ticks09",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 9,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__ticks36",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 36,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__N6",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__mixed_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__homog075_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "omegaFixed": 0.75,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__inv10",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 10,
+    "invMax": 10,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__inv30",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 30,
+    "invMax": 30,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__cashlow",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__cashlow_srr80",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.8,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "LD-LD__cashlow_srr20",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.2,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining"
+   }
+  },
+  {
+   "name": "CP-CP__riskNeutral",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "riskMix": {
+     "loving": 0,
+     "neutral": 100,
+     "averse": 0
+    },
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__ticks09",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 9,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__ticks36",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 36,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__N6",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__mixed_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__homog075_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "omegaFixed": 0.75,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__inv10",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 10,
+    "invMax": 10,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__inv30",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 30,
+    "invMax": 30,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__cashlow",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__cashlow_srr80",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.8,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "CP-CP__cashlow_srr20",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.2,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "constantPerpetual",
+    "postAsset": "constantPerpetual"
+   }
+  },
+  {
+   "name": "LG-LG__riskNeutral",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "riskMix": {
+     "loving": 0,
+     "neutral": 100,
+     "averse": 0
+    },
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__ticks09",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 9,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__ticks36",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 36,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__N6",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__mixed_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__homog075_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "omegaFixed": 0.75,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__inv10",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 10,
+    "invMax": 10,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__inv30",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 30,
+    "invMax": 30,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__cashlow",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__cashlow_srr80",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.8,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "LG-LG__cashlow_srr20",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.2,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "linearGrowth",
+    "postAsset": "linearGrowth"
+   }
+  },
+  {
+   "name": "CY-CY__riskNeutral",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "riskMix": {
+     "loving": 0,
+     "neutral": 100,
+     "averse": 0
+    },
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__ticks09",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 9,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__ticks36",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "ticksPerPeriod": 36,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__N6",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__mixed_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__homog075_sigoff",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "sigmaSchedule": "off",
+    "omegaFixed": 0.75,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__inv10",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 10,
+    "invMax": 10,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__inv30",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "invMin": 30,
+    "invMax": 30,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__cashlow",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.5,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__cashlow_srr80",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.8,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "CY-CY__cashlow_srr20",
+   "config": {
+    "N": 10,
+    "R": 4,
+    "r": 4,
+    "srr": 0.2,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "cashMin": 100,
+    "cashMax": 300,
+    "preAsset": "cyclicalSine",
+    "postAsset": "cyclicalSine"
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr33_omega060",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr33_omega060",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr67_omega060",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr67_omega060",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.6,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr33_omega030",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.3,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr33_omega030",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.3,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr67_omega030",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.3,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr67_omega030",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.3,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr33_omega020",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.2,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr33_omega020",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.2,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr67_omega020",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.2,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr67_omega020",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.2,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr33_omega010",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.1,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr33_omega010",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.3333333333333333,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.1,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  },
+  {
+   "name": "DLM_T10_N6_srr67_omega010",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.1,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10
+   }
+  },
+  {
+   "name": "DLMe_T10_N6_srr67_omega010",
+   "config": {
+    "N": 6,
+    "R": 4,
+    "r": 4,
+    "srr": 0.6666666666666666,
+    "alpha0": 1.0,
+    "sigma0": 5,
+    "omega0": 0.1,
+    "gammaAlpha": 0.15,
+    "gammaSigma": 0.3,
+    "applyBias": false,
+    "applyNoise": true,
+    "preAsset": "linearDeclining",
+    "postAsset": "linearDeclining",
+    "T": 10,
+    "cashMin": 100,
+    "cashMax": 300,
+    "invMin": 2,
+    "invMax": 6
+   }
+  }
+ ]
+}

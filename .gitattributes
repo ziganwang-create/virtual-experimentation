@@ -1,0 +1,5 @@
+# Outputs are compared byte for byte and scripts are run on several systems:
+# store and check out every file exactly as it is.
+* -text
+# The platform files stay as they are in the upstream repository (LF in the repository).
+platform/** text=auto

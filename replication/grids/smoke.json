@@ -1,0 +1,13 @@
+{
+  "name": "smoke",
+  "seeds": { "from": 1, "to": 20 },
+  "base": {},
+  "cells": [
+    { "name": "LD_base", "config": { "preAsset": "linearDeclining" } },
+    { "name": "CP_base", "config": { "preAsset": "constantPerpetual" } },
+    { "name": "LG_base", "config": { "preAsset": "linearGrowth" } },
+    { "name": "CY_base", "config": { "preAsset": "cyclicalSine" } },
+    { "name": "RW_base", "config": { "preAsset": "randomWalk" } },
+    { "name": "JC_base", "config": { "preAsset": "jumpCrash" } }
+  ]
+}

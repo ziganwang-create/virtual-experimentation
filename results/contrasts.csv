@@ -1,0 +1,67 @@
+panel,contrast,asset,mean_diff,se,lo,hi,share_pos,n,source
+A,Round 3 minus round 1,linearDeclining,-7.7239,0.080881,-7.8824,-7.5654,0,200,g1 base
+A,Mixed round minus round 3,linearDeclining,2.634,0.069945,2.4969,2.771,0.995,200,g1 base
+A,Mixed round minus round 1,linearDeclining,-5.0899,0.092983,-5.2722,-4.9077,0,200,g1 base
+A,"Tick measure minus $\RD$, round 1",linearDeclining,6.5553,0.060718,6.4363,6.6743,1,200,g1 base
+A,Round 3 minus round 1,constantPerpetual,-0.084287,0.015277,-0.11423,-0.054344,0.375,200,g1 base
+A,Mixed round minus round 3,constantPerpetual,0.02974,0.010373,0.009409,0.050072,0.585,200,g1 base
+A,Mixed round minus round 1,constantPerpetual,-0.054546,0.015934,-0.085777,-0.023315,0.415,200,g1 base
+A,"Tick measure minus $\RD$, round 1",constantPerpetual,-0.015315,0.0066164,-0.028283,-0.0023468,0.445,200,g1 base
+A,Round 3 minus round 1,linearGrowth,2.1778,0.018232,2.1421,2.2135,1,200,g1 base
+A,Mixed round minus round 3,linearGrowth,0.24433,0.01133,0.22212,0.26654,0.935,200,g1 base
+A,Mixed round minus round 1,linearGrowth,2.4221,0.017868,2.3871,2.4572,1,200,g1 base
+A,"Tick measure minus $\RD$, round 1",linearGrowth,-0.1564,0.0099213,-0.17585,-0.13695,0.13,200,g1 base
+A,Round 3 minus round 1,cyclicalSine,-1.9713,0.015949,-2.0025,-1.94,0,200,g1 base
+A,Mixed round minus round 3,cyclicalSine,2.4853,0.013358,2.4591,2.5115,1,200,g1 base
+A,Mixed round minus round 1,cyclicalSine,0.51402,0.018281,0.47819,0.54985,0.975,200,g1 base
+A,"Tick measure minus $\RD$, round 1",cyclicalSine,1.8565,0.0081715,1.8404,1.8725,1,200,g1 base
+A,Round 3 minus round 1,randomWalk,-1.8704,1.4161,-4.646,0.90515,0.525,200,g1 base
+A,Mixed round minus round 3,randomWalk,-0.074485,1.4096,-2.8374,2.6884,0.54,200,g1 base
+A,Mixed round minus round 1,randomWalk,-1.9449,1.5628,-5.008,1.1181,0.45,200,g1 base
+A,"Tick measure minus $\RD$, round 1",randomWalk,1.299,0.18458,0.9372,1.6608,0.98,200,g1 base
+A,Round 3 minus round 1,jumpCrash,-10.732,10.199,-30.722,9.2566,0.525,200,g1 base
+A,Mixed round minus round 3,jumpCrash,4.0998,8.9238,-13.391,21.59,0.48,200,g1 base
+A,Mixed round minus round 1,jumpCrash,-6.6327,10.868,-27.934,14.668,0.505,200,g1 base
+A,"Tick measure minus $\RD$, round 1",jumpCrash,28.078,6.0137,16.291,39.865,0.99,200,g1 base
+B,"Two experienced in ten, minus none",linearDeclining,-2.2231,0.08875,-2.397,-2.0491,0.025,200,g3
+B,"Three experienced in ten, minus none",linearDeclining,-3.152,0.089134,-3.3267,-2.9773,0.005,200,g3
+B,"Five experienced in ten, minus none",linearDeclining,-5.0993,0.087381,-5.2706,-4.928,0,200,g3
+B,All experienced minus none,linearDeclining,-10.353,0.072334,-10.495,-10.211,0,200,g3
+B,"Two experienced in ten, minus none",constantPerpetual,-0.023415,0.017344,-0.057408,0.010579,0.48,200,g3
+B,"Three experienced in ten, minus none",constantPerpetual,-0.055733,0.016852,-0.088762,-0.022703,0.435,200,g3
+B,"Five experienced in ten, minus none",constantPerpetual,-0.080995,0.015891,-0.11214,-0.049849,0.355,200,g3
+B,All experienced minus none,constantPerpetual,-0.15583,0.014834,-0.1849,-0.12675,0.22,200,g3
+B,"Two experienced in ten, minus none",linearGrowth,1.7871,0.020854,1.7462,1.828,1,200,g3
+B,"Three experienced in ten, minus none",linearGrowth,2.0781,0.019278,2.0403,2.1159,1,200,g3
+B,"Five experienced in ten, minus none",linearGrowth,2.4515,0.018334,2.4156,2.4875,1,200,g3
+B,All experienced minus none,linearGrowth,2.9683,0.01732,2.9343,3.0022,1,200,g3
+B,"Two experienced in ten, minus none",cyclicalSine,0.53648,0.022068,0.49323,0.57974,0.97,200,g3
+B,"Three experienced in ten, minus none",cyclicalSine,0.72297,0.020933,0.68194,0.764,0.99,200,g3
+B,"Five experienced in ten, minus none",cyclicalSine,0.5497,0.017847,0.51472,0.58468,1,200,g3
+B,All experienced minus none,cyclicalSine,-2.5072,0.016174,-2.5389,-2.4755,0,200,g3
+B,"Two experienced in ten, minus none",randomWalk,-0.03624,0.016669,-0.068911,-0.003569,0.445,200,g3
+B,"Three experienced in ten, minus none",randomWalk,-0.05457,0.017176,-0.088235,-0.020904,0.345,200,g3
+B,"Five experienced in ten, minus none",randomWalk,-0.070214,0.016543,-0.10264,-0.03779,0.375,200,g3
+B,All experienced minus none,randomWalk,-0.14172,0.015043,-0.1712,-0.11223,0.26,200,g3
+B,"Two experienced in ten, minus none",jumpCrash,0.26455,0.036145,0.19371,0.3354,0.81,200,g3
+B,"Three experienced in ten, minus none",jumpCrash,0.30101,0.037367,0.22777,0.37425,0.86,200,g3
+B,"Five experienced in ten, minus none",jumpCrash,0.46784,0.044326,0.38096,0.55472,0.92,200,g3
+B,All experienced minus none,jumpCrash,0.6184,0.038789,0.54238,0.69443,0.97,200,g3
+B,Weight-0 training asset minus own asset,linearDeclining,5.0441,0.079574,4.8881,5.2,1,200,g2
+B,Weight-0 training asset minus own asset,constantPerpetual,0.062649,0.010381,0.042302,0.082996,0.67,200,g2
+B,Weight-0 training asset minus own asset,linearGrowth,-2.4363,0.014305,-2.4643,-2.4083,0,200,g2
+B,Weight-0 training asset minus own asset,cyclicalSine,-0.53252,0.015338,-0.56259,-0.50246,0.015,200,g2
+B,Weight-0 training asset minus own asset,randomWalk,0.053581,0.010098,0.03379,0.073372,0.645,200,g2
+B,Weight-0 training asset minus own asset,jumpCrash,-0.52269,0.044992,-0.61088,-0.43451,0.015,200,g2
+C,One common self-weight minus two groups,linearDeclining,-1.4104,0.045459,-1.4995,-1.3213,0,200,g5
+C,Thirty shares minus two to four,linearDeclining,-1.0977,0.040835,-1.1778,-1.0177,0.02,200,"g5, g1"
+C,Scarce cash minus ample cash,linearDeclining,-0.63025,0.041471,-0.71154,-0.54897,0.12,200,"g5, g1"
+C,One common self-weight minus two groups,constantPerpetual,-0.00047587,0.0059188,-0.012077,0.011125,0.525,200,g5
+C,Thirty shares minus two to four,constantPerpetual,-0.26024,0.0040703,-0.26822,-0.25226,0,200,"g5, g1"
+C,Scarce cash minus ample cash,constantPerpetual,-0.3115,0.0042771,-0.31989,-0.30312,0,200,"g5, g1"
+C,One common self-weight minus two groups,linearGrowth,-0.30875,0.010191,-0.32873,-0.28878,0.005,200,g5
+C,Thirty shares minus two to four,linearGrowth,-0.52993,0.0079505,-0.54551,-0.51435,0,200,"g5, g1"
+C,Scarce cash minus ample cash,linearGrowth,-0.38377,0.010076,-0.40352,-0.36402,0.01,200,"g5, g1"
+C,One common self-weight minus two groups,cyclicalSine,-1.6391,0.010941,-1.6606,-1.6177,0,200,g5
+C,Thirty shares minus two to four,cyclicalSine,-2.4591,0.0092376,-2.4772,-2.441,0,200,"g5, g1"
+C,Scarce cash minus ample cash,cyclicalSine,-3.2161,0.013826,-3.2432,-3.189,0,200,"g5, g1"
