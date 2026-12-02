@@ -1,0 +1,9 @@
+Paid runs are switched off.
+
+batch_llm.js refuses to start a run with a real model while this file exists, and stops before it
+reads any key. Mock runs (no network, no cost) are not affected.
+
+A run with a real model sends requests to a paid API. The language-model runs of the paper were
+stopped on 2 December 2026, for cost. In the author's working copy this file is not to be deleted
+unless he himself asks for paid runs again and names an amount. Anyone else who wants to repeat the
+sessions deletes it in their own copy, supplies their own key and sets a cap with --max-usd.

@@ -1,0 +1,48 @@
+{
+ "name": "l2_free_nano",
+ "seeds": {
+  "from": 1,
+  "to": 20
+ },
+ "llm": {
+  "model": "gpt-5.4-nano-2026-03-17"
+ },
+ "cells": [
+  {
+   "name": "falling__free_nano",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "flat__free_nano",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "flat",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "rising__free_nano",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab"
+   }
+  }
+ ]
+}

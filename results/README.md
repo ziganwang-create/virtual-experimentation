@@ -41,6 +41,21 @@ Same grid file, same engine files and same Node version give byte-identical outp
 - `engine_check.csv`: grids G1 and G2 run on the platform's engine as of commit `3b0e57d` (20 April 2026) against the production runs on commit `604ef12`, cell by cell.
 - `smoke_*`: the 120-session smoke grid run when the runner was built.
 
+## Sessions with language-model traders
+
+Written by `analysis/tables_llm.py` from the session files of `replication/batch_llm.js` and the round file of `replication/batch_markets.js` (`LLM_DIR=<dir> bash analysis/build_all.sh <raw_dir>`; reading the files calls no model). The arms and the numbers of sessions are in the top-level README and in `replication/BRIEF_LLM.md`. Round 0 in these files is the mean over the four rounds of a session.
+
+- `llm_coded_summary.csv`: the platform's Plan II and Plan III with every decision the model's (L1), the random chooser (L0), the matched chooser (L0m) and the formula traders, by asset and round: relative deviation over periods with a trade, the trade mean, numbers of trades and of each action, with 95% t intervals over sessions.
+- `llm_coded_tests.csv`: L1 minus each benchmark and Plan II minus Plan III, paired by seed; round 3 minus round 1, paired by session.
+- `llm_shares.csv`: the model's shares of bid, ask and hold by plan, asset and round; the input of the matched chooser.
+- `llm_free_summary.csv`: traders who set their own prices (L2 and the second wording), by model, market and round: stated value against the fundamental value, share of answers at the value and far from it, the same by experience group, decisions, quotes and trades.
+- `llm_free_tests.csv`: stated value and share of far values in round 3 minus round 1, and experienced minus new traders in round 4, paired by session; the falling market minus the rising one in round 1, paired by seed.
+- `llm_free_errors.csv`: the stated values more than 25 per cent of the mean value away from the fundamental value: how many, on which side, and how many equal the fundamental value plus or minus the expected payments still to come.
+- `llm_free_quotes.csv`: submitted bids and asks against the fundamental value.
+- `llm_flags.csv`: one row per session with a model: requests, requests without a usable answer, answers cut off by the length limit.
+
+These numbers come from 2 to 11 sessions per cell and have not been checked by an independent reader.
+
 ## Measures
 
 - `signedPct`: the platform's own round-level measure, the mean over price-history entries (one per tick) of (P − FV)/FV. `tradeSignedPct` is the same over transactions; `signedPctOverP` divides by P.

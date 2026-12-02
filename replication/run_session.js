@@ -265,7 +265,10 @@ function runSession(userConfig, opts = {}) {
     const a = g.getAssetType(id);
     return (cfg.fvObserved && isPathAsset(id)) ? fvObservedAsset(a) : a;
   };
-  const activeAsset = assetObj(cfg.preAsset);
+  // opts.assetOverride(g): a labelled variant used by the payoff-consistent markets of
+  // free_markets.js. It returns an asset object that follows the contract of js/assets.js and
+  // replaces the asset named in the configuration for the whole session.
+  const activeAsset = typeof opts.assetOverride === 'function' ? opts.assetOverride(g) : assetObj(cfg.preAsset);
   market.setAsset(activeAsset, cfg.sessionIndex, 1, seed);          // main.js:2016-2017
   const postAsset = cfg.postAsset !== cfg.preAsset ? assetObj(cfg.postAsset) : null; // main.js:2022, 2075-2076
   const logger = new g.Logger();                                    // main.js:2023
@@ -393,10 +396,12 @@ function runSession(userConfig, opts = {}) {
     };
   }
 
-  /* --- run: identical to Engine.runToEnd() (engine.js:92-95) ---------- */
-  while (!engine.isFinished()) engine.step();
-
   /* --- post-processing ----------------------------------------------- */
+  // Wrapped in a function so that the language-model runner
+  // (run_session_llm.js) can drive the engine asynchronously and then
+  // call it; for Plan I it is called right after the synchronous loop
+  // below, so the statements run in the same order as before.
+  const finish = () => {
   // Displayed mispricing: the page's own function (ui.js:2094-2116).
   const mp = P.fromUi._mispricingByRound({ priceHistory: market.priceHistory }, config);
   // Same entries, denominator P.
@@ -527,6 +532,18 @@ function runSession(userConfig, opts = {}) {
     out.engine = engine;
   }
   return out;
+  };  // end of finish()
+
+  /* --- run ------------------------------------------------------------ */
+  if (typeof opts.asyncRun === 'function') {
+    // Language-model plans: the caller steps the engine and awaits the
+    // model's answers at period boundaries. Returns a Promise.
+    const state = { P, g, cfg, config, tunables, specs, engine, market, logger, ctx, rounds, periods };
+    return Promise.resolve(opts.asyncRun(state)).then(() => finish());
+  }
+  // Plan I: identical to Engine.runToEnd() (engine.js:92-95)
+  while (!engine.isFinished()) engine.step();
+  return finish();
 }
 
 module.exports = { runSession, normalizeConfig, DEFAULTS, ASSET_IDS, getPlatform };

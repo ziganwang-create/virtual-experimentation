@@ -1,0 +1,41 @@
+test,tag,market,diff,se,lo,hi,t,n
+"stated value, round 3 minus round 1",nano,falling,0,0,0,0,,6
+"share of far values, round 3 minus round 1",nano,falling,0,0,0,0,,6
+"stated value in round 4, experienced minus new",nano,falling,0,0,0,0,,6
+"stated value, round 3 minus round 1",nano,flat,-0.0083333,0.0083333,-0.029755,0.013088,-1,6
+"share of far values, round 3 minus round 1",nano,flat,0,0,0,0,,6
+"stated value in round 4, experienced minus new",nano,flat,0,0,0,0,,6
+"stated value, round 3 minus round 1",nano,rising,-0.33041,0.4188,-1.4932,0.83236,-0.78895,5
+"share of far values, round 3 minus round 1",nano,rising,-0.2005,0.25485,-0.90809,0.50708,-0.78674,5
+"stated value in round 4, experienced minus new",nano,rising,-0.86984,0.86778,-3.2792,1.5395,-1.0024,5
+"stated value in round 1, falling minus rising market",nano,falling-rising,-0.78756,0.36512,-1.8013,0.22617,-2.157,5
+"stated value, round 3 minus round 1",mini,falling,1.3484,0.20453,0.89267,1.8041,6.5927,11
+"share of far values, round 3 minus round 1",mini,falling,1.9181,0.27808,1.2985,2.5377,6.8978,11
+"stated value in round 4, experienced minus new",mini,falling,0.36584,0.19208,-0.062149,0.79383,1.9046,11
+"stated value, round 3 minus round 1",mini,flat,0.00020202,0.0027044,-0.0058237,0.0062277,0.074702,11
+"share of far values, round 3 minus round 1",mini,flat,0,0,0,0,,11
+"stated value in round 4, experienced minus new",mini,flat,0.011292,0.0081402,-0.0068455,0.029429,1.3872,11
+"stated value, round 3 minus round 1",mini,rising,0.21189,1.2441,-2.6025,3.0262,0.17032,10
+"share of far values, round 3 minus round 1",mini,rising,10.102,2.0829,5.3899,14.814,4.8498,10
+"stated value in round 4, experienced minus new",mini,rising,-1.337,1.5491,-4.8414,2.1674,-0.86304,10
+"stated value in round 1, falling minus rising market",mini,falling-rising,3.0952,0.74281,1.4149,4.7756,4.1669,10
+"stated value, round 3 minus round 1",full,falling,0,0,0,0,,5
+"share of far values, round 3 minus round 1",full,falling,0,0,0,0,,5
+"stated value in round 4, experienced minus new",full,falling,0,0,0,0,,5
+"stated value, round 3 minus round 1",full,flat,0,0,0,0,,5
+"share of far values, round 3 minus round 1",full,flat,0,0,0,0,,5
+"stated value in round 4, experienced minus new",full,flat,0,0,0,0,,5
+"stated value, round 3 minus round 1",full,rising,-0.038095,0.046168,-0.16628,0.090089,-0.82514,5
+"share of far values, round 3 minus round 1",full,rising,0,0,0,0,,5
+"stated value in round 4, experienced minus new",full,rising,0,0.030117,-0.083618,0.083618,0,5
+"stated value in round 1, falling minus rising market",full,falling-rising,-0.07619,0.032297,-0.16586,0.01348,-2.3591,5
+"stated value, round 3 minus round 1",plain,falling,0,0,0,0,,6
+"share of far values, round 3 minus round 1",plain,falling,0,0,0,0,,6
+"stated value in round 4, experienced minus new",plain,falling,0.031746,0.053121,-0.10481,0.1683,0.59761,6
+"stated value, round 3 minus round 1",plain,flat,0.0083333,0.0083333,-0.013088,0.029755,1,6
+"share of far values, round 3 minus round 1",plain,flat,0,0,0,0,,6
+"stated value in round 4, experienced minus new",plain,flat,0,0,0,0,,6
+"stated value, round 3 minus round 1",plain,rising,0.30031,0.66529,-1.4099,2.0105,0.4514,6
+"share of far values, round 3 minus round 1",plain,rising,0.16541,0.44134,-0.96909,1.2999,0.37479,6
+"stated value in round 4, experienced minus new",plain,rising,0.50441,0.38093,-0.4748,1.4836,1.3242,6
+"stated value in round 1, falling minus rising market",plain,falling-rising,-0.95366,0.33196,-1.807,-0.10034,-2.8728,6

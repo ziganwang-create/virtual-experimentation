@@ -1,0 +1,72 @@
+{
+ "name": "l0_menu_random",
+ "seeds": {
+  "from": 1,
+  "to": 200
+ },
+ "llm": {
+  "model": "mock"
+ },
+ "cells": [
+  {
+   "name": "LD__menuRandom",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CP__menuRandom",
+   "config": {
+    "preAsset": "constantPerpetual"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "LG__menuRandom",
+   "config": {
+    "preAsset": "linearGrowth"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CY__menuRandom",
+   "config": {
+    "preAsset": "cyclicalSine"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "RW__menuRandom",
+   "config": {
+    "preAsset": "randomWalk"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "JC__menuRandom",
+   "config": {
+    "preAsset": "jumpCrash"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  }
+ ]
+}

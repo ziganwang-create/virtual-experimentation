@@ -1,0 +1,132 @@
+{
+ "name": "l1_coded",
+ "seeds": {
+  "from": 1,
+  "to": 10
+ },
+ "llm": {
+  "model": "gpt-5.4-nano-2026-03-17"
+ },
+ "cells": [
+  {
+   "name": "LD__codedIII",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CP__codedIII",
+   "config": {
+    "preAsset": "constantPerpetual"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "LG__codedIII",
+   "config": {
+    "preAsset": "linearGrowth"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CY__codedIII",
+   "config": {
+    "preAsset": "cyclicalSine"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "RW__codedIII",
+   "config": {
+    "preAsset": "randomWalk"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "JC__codedIII",
+   "config": {
+    "preAsset": "jumpCrash"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "LD__codedII",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CP__codedII",
+   "config": {
+    "preAsset": "constantPerpetual"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "LG__codedII",
+   "config": {
+    "preAsset": "linearGrowth"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "CY__codedII",
+   "config": {
+    "preAsset": "cyclicalSine"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "RW__codedII",
+   "config": {
+    "preAsset": "randomWalk"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  },
+  {
+   "name": "JC__codedII",
+   "config": {
+    "preAsset": "jumpCrash"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded"
+   }
+  }
+ ]
+}

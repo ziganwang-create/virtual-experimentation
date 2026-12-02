@@ -52,6 +52,13 @@ if [ -n "${ENGINE_APR20_DIR:-}" ]; then
   $PY analysis/compare_engines.py "$ENGINE_APR20_DIR" "$RAW" results/engine_check.csv g1_table1 g2_table4
 fi
 
+# Optional: the sessions with language-model traders and their benchmarks (Section 7 of the paper).
+# LLM_DIR=<dir with l0_menu_random/, l0m_menu_matched/, l1_coded/, l2_free_*/ and m1_markets/ as written by
+# replication/batch_llm.js and replication/batch_markets.js>. Reading these files costs nothing; no model is called.
+if [ -n "${LLM_DIR:-}" ]; then
+  $PY analysis/tables_llm.py "$LLM_DIR" "$RAW/g1_table1_rounds.csv" "$T" results
+fi
+
 echo "== figures"
 $PY analysis/figures.py paths "$RAW/g1_table1_periods.csv" "$RAW/g1_table1_rounds.csv" "$F"
 $PY analysis/figures.py predsim results/g1_decomp.csv "$F"

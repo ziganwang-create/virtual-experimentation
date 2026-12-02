@@ -1,0 +1,348 @@
+{
+ "name": "l0m_menu_matched",
+ "seeds": {
+  "from": 1,
+  "to": 200
+ },
+ "llm": {
+  "model": "mock"
+ },
+ "cells": [
+  {
+   "name": "LD__matchedIII",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.3875,
+      "ask": 0.375
+     },
+     "2": {
+      "bid": 0.355,
+      "ask": 0.4625
+     },
+     "3": {
+      "bid": 0.3575,
+      "ask": 0.3875
+     },
+     "4": {
+      "bid": 0.33,
+      "ask": 0.3325
+     }
+    }
+   }
+  },
+  {
+   "name": "CP__matchedIII",
+   "config": {
+    "preAsset": "constantPerpetual"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.5625,
+      "ask": 0.18
+     },
+     "2": {
+      "bid": 0.53,
+      "ask": 0.2375
+     },
+     "3": {
+      "bid": 0.495,
+      "ask": 0.235
+     },
+     "4": {
+      "bid": 0.5675,
+      "ask": 0.1875
+     }
+    }
+   }
+  },
+  {
+   "name": "LG__matchedIII",
+   "config": {
+    "preAsset": "linearGrowth"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.425,
+      "ask": 0.2725
+     },
+     "2": {
+      "bid": 0.3775,
+      "ask": 0.3175
+     },
+     "3": {
+      "bid": 0.395,
+      "ask": 0.3025
+     },
+     "4": {
+      "bid": 0.41,
+      "ask": 0.3
+     }
+    }
+   }
+  },
+  {
+   "name": "CY__matchedIII",
+   "config": {
+    "preAsset": "cyclicalSine"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.5375,
+      "ask": 0.3125
+     },
+     "2": {
+      "bid": 0.4475,
+      "ask": 0.3725
+     },
+     "3": {
+      "bid": 0.3825,
+      "ask": 0.3875
+     },
+     "4": {
+      "bid": 0.535,
+      "ask": 0.3225
+     }
+    }
+   }
+  },
+  {
+   "name": "RW__matchedIII",
+   "config": {
+    "preAsset": "randomWalk"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.615,
+      "ask": 0.2525
+     },
+     "2": {
+      "bid": 0.4375,
+      "ask": 0.385
+     },
+     "3": {
+      "bid": 0.42,
+      "ask": 0.33
+     },
+     "4": {
+      "bid": 0.4425,
+      "ask": 0.39
+     }
+    }
+   }
+  },
+  {
+   "name": "JC__matchedIII",
+   "config": {
+    "preAsset": "jumpCrash"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.315,
+      "ask": 0.51
+     },
+     "2": {
+      "bid": 0.2525,
+      "ask": 0.62
+     },
+     "3": {
+      "bid": 0.245,
+      "ask": 0.5775
+     },
+     "4": {
+      "bid": 0.2575,
+      "ask": 0.59
+     }
+    }
+   }
+  },
+  {
+   "name": "LD__matchedII",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.4575,
+      "ask": 0.3325
+     },
+     "2": {
+      "bid": 0.3075,
+      "ask": 0.465
+     },
+     "3": {
+      "bid": 0.3625,
+      "ask": 0.4075
+     },
+     "4": {
+      "bid": 0.3825,
+      "ask": 0.4125
+     }
+    }
+   }
+  },
+  {
+   "name": "CP__matchedII",
+   "config": {
+    "preAsset": "constantPerpetual"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.5575,
+      "ask": 0.1725
+     },
+     "2": {
+      "bid": 0.455,
+      "ask": 0.3175
+     },
+     "3": {
+      "bid": 0.485,
+      "ask": 0.26
+     },
+     "4": {
+      "bid": 0.49,
+      "ask": 0.225
+     }
+    }
+   }
+  },
+  {
+   "name": "LG__matchedII",
+   "config": {
+    "preAsset": "linearGrowth"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.45,
+      "ask": 0.2775
+     },
+     "2": {
+      "bid": 0.3375,
+      "ask": 0.3225
+     },
+     "3": {
+      "bid": 0.395,
+      "ask": 0.36
+     },
+     "4": {
+      "bid": 0.3975,
+      "ask": 0.315
+     }
+    }
+   }
+  },
+  {
+   "name": "CY__matchedII",
+   "config": {
+    "preAsset": "cyclicalSine"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.5975,
+      "ask": 0.2675
+     },
+     "2": {
+      "bid": 0.3325,
+      "ask": 0.4775
+     },
+     "3": {
+      "bid": 0.3925,
+      "ask": 0.4
+     },
+     "4": {
+      "bid": 0.465,
+      "ask": 0.3375
+     }
+    }
+   }
+  },
+  {
+   "name": "RW__matchedII",
+   "config": {
+    "preAsset": "randomWalk"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.5375,
+      "ask": 0.3075
+     },
+     "2": {
+      "bid": 0.41,
+      "ask": 0.3975
+     },
+     "3": {
+      "bid": 0.455,
+      "ask": 0.3775
+     },
+     "4": {
+      "bid": 0.395,
+      "ask": 0.3825
+     }
+    }
+   }
+  },
+  {
+   "name": "JC__matchedII",
+   "config": {
+    "preAsset": "jumpCrash"
+   },
+   "llm": {
+    "plan": "II",
+    "arm": "coded",
+    "mockShares": {
+     "1": {
+      "bid": 0.31,
+      "ask": 0.5125
+     },
+     "2": {
+      "bid": 0.235,
+      "ask": 0.5775
+     },
+     "3": {
+      "bid": 0.2525,
+      "ask": 0.5675
+     },
+     "4": {
+      "bid": 0.27,
+      "ask": 0.5325
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "l2_free_full",
+ "seeds": {
+  "from": 1,
+  "to": 5
+ },
+ "llm": {
+  "model": "gpt-5.4-2026-03-05"
+ },
+ "cells": [
+  {
+   "name": "falling__free_full",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "flat__free_full",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "flat",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "rising__free_full",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab"
+   }
+  }
+ ]
+}

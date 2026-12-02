@@ -7,8 +7,8 @@ Code and results for the paper "Which Assets Bubble More? A Virtual Experimentat
 | Folder | Content |
 |---|---|
 | `platform/` | The virtual trading platform used for the paper: a browser-based continuous double auction with six asset environments and three agent architectures (Plan I formula-defined, Plan II and Plan III LLM-driven). Open `platform/index.html` in a browser to run it. Unmodified third-party code (see below). |
-| `replication/` | Headless runner that drives the same engine files from Node, so that every cell of the paper's tables can be repeated over many seeded sessions. Checked against the real page in headless Chrome, bit for bit (`replication/VALIDATION.md`). How the model works, with line references: `replication/MODEL_NOTES.md`. |
-| `grids/` | The seven grid files that define every cell of version 8: 488 cells, 200 seeded sessions each, 97,600 sessions. Some designs appear in more than one grid; counted once there are 412 designs and 82,400 sessions (`results/design_count.csv`). |
+| `replication/` | Headless runner that drives the same engine files from Node, so that every cell of the paper's tables can be repeated over many seeded sessions. Checked against the real page in headless Chrome, bit for bit (`replication/VALIDATION.md`). How the model works, with line references: `replication/MODEL_NOTES.md`. A second runner for sessions with language-model traders is described below. |
+| `grids/` | The seven grid files that define every cell of version 8 for formula-defined traders: 488 cells, 200 seeded sessions each, 97,600 sessions. Some designs appear in more than one grid; counted once there are 412 designs and 82,400 sessions (`results/design_count.csv`). The files `l0_*`, `l1_*` and `l2_*` are the grids of the language-model sessions and their benchmarks. |
 | `analysis/` | Python scripts that turn the raw runner output into the summaries in `results/` and the tables and figures of the paper. `analysis/build_all.sh` runs all of them. |
 | `data/` | The single-session tables of version 7 of the paper, parsed into a CSV, for the comparison with the new runs. |
 | `results/` | Derived results: one summary row per cell and round, session-level decompositions, and the numbers behind each table and figure (`results/README.md`). |
@@ -38,6 +38,26 @@ bash analysis/build_all.sh <raw_dir> <paper_dir>
 
 The second command writes the summaries to `results/` and the LaTeX tables and PDF figures to `<paper_dir>/tables` and `<paper_dir>/figures`. The same grid file, engine files and Node version give byte-identical raw output.
 
+## Sessions with language-model traders (Section 7 of the paper)
+
+The plan of these sessions, written before the first production session, and what was run of it are in `replication/BRIEF_LLM.md`. In short:
+
+| Arm | What it is | Sessions run |
+|---|---|---|
+| L1 | the platform's Plan II and Plan III as coded (prompts, parser and order rule of `platform/js/ai.js` and `platform/js/agents.js`), every decision the model's | 24 (2 per asset and plan; 10 were planned) |
+| L0, L0m | the same menu with a chooser that uses no model: uniformly at random, or with the model's shares of bid, ask and hold | 1,200 and 2,400 (complete) |
+| M1 | formula traders on three payoff-consistent markets (falling, flat, rising; `replication/free_markets.js`) | 600 (complete) |
+| L2 | language-model traders who state a value and set their own prices on those three markets, three models | 17, 32 and 15 (60, 60 and 15 were planned) |
+| L2p | L2 with a second wording of the prompt, smallest model | 18 (30 were planned) |
+
+The paid runs were stopped on 2 December 2026, for cost, before the planned numbers were reached. Every session that finished is reported. The check of these results by an independent reader, which the plan called for, has not been done.
+
+Files: `replication/run_session_llm.js` (one session; it wraps the same engine files, sends each trader's request to the provider and waits for the answers of a period before the next one starts), `replication/batch_llm.js` (a grid of sessions, with restart, an experiment identifier in every session file and a spending cap), `replication/batch_markets.js` (M1), `replication/test_llm_mock.js` (mechanics test with a mock model, no network), `analysis/tables_llm.py` (the two tables of Section 7 and the `results/llm_*.csv` files).
+
+`replication/NO_PAID_RUNS` switches the paid runner off: while the file exists, `batch_llm.js` stops before it reads a key. Mock grids (`l0_*`) and `test_llm_mock.js` run without it. To repeat the paid sessions in your own copy, delete the file, supply your own key (`--key-file` or `OPENAI_API_KEY`) and set `--max-usd`; at the list prices of 2 December 2026 a session of 800 requests cost between 0.2 and 2.6 US dollars, depending on the model. A model's answers are not tied to the seed, so a rerun gives different sessions.
+
+The session files (every prompt and answer, about 16 MB for the 106 sessions with a model and 420 MB for the benchmarks) are kept by the author with their SHA-256 checksums and are not in this repository.
+
 ## What was not run
 
-No session with language-model traders (Plan II, Plan III) was run for version 8. The tables on those traders in the paper are the single sessions of April 2026, reported as such.
+The remaining sessions of the language-model plan. Any human session. The single sessions with language-model traders of April 2026, reported in the paper as such, were not repeated on the engine of that date.
