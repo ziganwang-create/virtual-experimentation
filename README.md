@@ -13,13 +13,13 @@ Code and results for the paper "Which Assets Bubble More? A Virtual Experimentat
 | `data/` | The single-session tables of version 7 of the paper, parsed into a CSV, for the comparison with the new runs. |
 | `results/` | Derived results: one summary row per cell and round, session-level decompositions, and the numbers behind each table and figure (`results/README.md`). |
 
-The raw output of the runs (one row per session and round, and one per session, round and period; about 1.5 GB) is not in this repository. It can be regenerated from the grid files and seeds; `results/README.md` says how and where the stored copy is.
+The raw output of the runs (one row per session and round, and one per session, round and period; about 1.5 GB) is not in this repository. It can be regenerated from the grid files and seeds; `results/README.md` says how.
 
 ## Where the platform code comes from
 
-`platform/` is a copy of the public repository <https://github.com/Mon-ius/assets> at commit `604ef12` (22 April 2026), with its full commit history. The code was written by Monius. It was served at <https://assets.m0nius.com>, and the slides of April and May 2026 link to it through `www.wangzigan.com/research/assetbubble`. The copy was taken on 2 December 2026, when that redirect no longer worked and no copy of the code was held on this account.
+`platform/` is a copy of the public repository <https://github.com/Mon-ius/assets> at commit `604ef12` (22 April 2026), with its full commit history. The code was written by Monius for this project. It is served at <https://assets.m0nius.com>. The copy was taken on 2 December 2026.
 
-The original repository carries no licence file. This repository is private for that reason; it should be made public only after the author of the platform code agrees to a licence.
+Neither repository carries a licence file yet. Until one is added, the code may be read and run to check the paper, and all other rights stay with its authors.
 
 Nothing under `platform/` has been edited. `platform/CNAME` and `platform/.github/` are inactive in this location and are kept only so that the copy matches the source.
 

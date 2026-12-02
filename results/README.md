@@ -4,7 +4,7 @@ Everything here is derived from the raw output of `replication/batch.js` by `ana
 
 ## Raw output (not in this repository)
 
-The raw files are about 1.5 GB and live on the research NAS at `Z:\projects\virtual-experimentation\results_raw\` (see the README there). They can be regenerated on any machine (about 21 process-hours for the seven grids, roughly three hours on eight processes):
+The raw files are about 1.5 GB and are kept by the author with their SHA-256 checksums. They can be regenerated on any machine (about 21 process-hours for the seven grids, roughly three hours on eight processes):
 
 ```
 cd replication
@@ -32,7 +32,7 @@ Same grid file, same engine files and same Node version give byte-identical outp
 ## Files here
 
 - `<grid>_summary.csv`: one row per cell and round. For each measure: number of sessions, mean, standard deviation, standard error, normal and bootstrap 95% intervals, median, quartiles, share of sessions with a positive value. Ratio measures are in per cent.
-- `<grid>_decomp.csv` (not in the repository: 60 MB; written here by `build_all.sh`, and stored beside the raw output on the NAS in `results_derived\`): one row per cell, seed and round. Predicted belief gap (recursion), logged belief gap, price minus belief, tick measure, RD, price position between the two experience groups. `belief_gap_traded` is the belief gap over the periods that have a transaction, so that `price_gap = belief_gap_traded + p_minus_b` holds exactly; it differs from `belief_gap` only in the no-noise cells and in 26 session-rounds of the cells at the design of Dufwenberg, Lindqvist and Moore.
+- `<grid>_decomp.csv` (not in the repository: 60 MB; written here by `build_all.sh`, and kept with the raw output): one row per cell, seed and round. Predicted belief gap (recursion), logged belief gap, price minus belief, tick measure, RD, price position between the two experience groups. `belief_gap_traded` is the belief gap over the periods that have a transaction, so that `price_gap = belief_gap_traded + p_minus_b` holds exactly; it differs from `belief_gap` only in the no-noise cells and in 26 session-rounds of the cells at the design of Dufwenberg, Lindqvist and Moore.
 - `analytic_prediction.csv`, `analytic_mixed.csv`: the recursion of Section 4 of the paper, with no simulation.
 - `compare_v7_table1.csv`, `compare_v7_table4.csv`, `llm_vs_plan1.csv`: each single-session value of version 7 beside the distribution of the new sessions of the same cell and round.
 - `composition.csv`, `composition_thresholds.csv`, `channels.csv`, `omega_dose.csv`, `stochastic.csv`, `mixed_tests.csv`, `cash_composition.csv`, `sensitivity.csv`, `transfer_equal_weight.csv`, `transfer_equal_weight_pairs.csv`, `transfer_weight_response.csv`, `transfer_weight_effect.csv`, `dlm_compare.csv`, `numbers_baseline.csv`: the numbers behind individual tables and figures of the paper.
