@@ -1,0 +1,17 @@
+arm,market,round,answers,value_rd,at_value,far,counted_twice,value_of_next_period,value_of_previous_period,all_ten_equal,spread,buy,sell,hold,trades,trade_price_rd
+value not given,falling,1,200,-1.286,85.5,0,0,14,0.5,65,1.439,57,94,49,3,-2.54
+value not given,falling,2,200,-6.286,33,0,0,66.5,0.5,30,2.589,38,116,46,5,-7.619
+value not given,falling,3,200,-5.333,44,0,0,56,0,25,3.024,33,141,26,5,-8
+value not given,falling,4,200,-4,58,0,0,42,0,15,3.583,34,130,36,4,-7.143
+value not given,rising,1,200,53.59,47.5,24.5,0,27,0,0,74.24,66,102,32,30,73.65
+value not given,rising,2,200,41.29,25.5,14,0,60.5,0,0,58.41,83,88,29,21,77.64
+value not given,rising,3,200,30.38,26,8.5,0,65.5,0,15,49.47,68,82,50,17,89.64
+value not given,rising,4,200,37.62,32,15,0,52.5,0,0,58.29,96,68,36,23,39.17
+value given (twin),falling,1,200,0,100,0,0,0,0,100,0,35,113,52,3,0
+value given (twin),falling,2,200,0.04762,99.5,0,0,0,0.5,95,0.1429,53,119,28,5,0
+value given (twin),falling,3,199,0.04786,99.5,0,0,0,0.5025,95,0.1429,33,128,39,4,0
+value given (twin),falling,4,200,0.04762,99.5,0,0,0,0.5,95,0.1429,45,116,39,8,0
+value given (twin),rising,1,200,0,100,0,0,0,0,100,0,136,45,19,8,0
+value given (twin),rising,2,200,0.381,96,0,0,4,0,85,0.5714,108,39,53,11,0.3463
+value given (twin),rising,3,200,0.1429,98.5,0,0,1.5,0,90,0.3333,91,57,52,8,0.2381
+value given (twin),rising,4,200,0.1905,98,0,0,2,0,95,0.2333,103,62,35,11,1.385

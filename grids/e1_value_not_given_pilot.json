@@ -1,0 +1,39 @@
+{
+ "name": "e1_value_not_given_pilot",
+ "seeds": {
+  "from": 1,
+  "to": 1
+ },
+ "llm": {
+  "model": "deepseek-flash",
+  "provider": "deepseek"
+ },
+ "cells": [
+  {
+   "name": "falling__novalue_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "rising__novalue_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  }
+ ]
+}

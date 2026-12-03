@@ -112,3 +112,27 @@ Three things happened that the plan does not describe.
 Readings by the rules above. Q1: the baseline arm is at the value in all three markets (every session within 0.5 percentage point), with no answer counted twice and between none and 12 trades per round. Q2: "no shift" in all three markets (paired differences between -0.19 and +0.25 point); the net weight is not defined in the flat market and is between -0.59 and 0.00 in the others, which the rule leaves unclassified.
 
 No reader other than the author of the scripts has recomputed these numbers.
+
+## Pilot E1: the value is not given (written on 3 December 2026, before it ran)
+
+Why. Traders of one model who are handed the fundamental value state it and do not disagree, so a design with language-model traders alone needs a source of disagreement. One candidate is to let traders work the value out themselves.
+
+Question. Given the rules of the asset (dividend or holding cost, what a share is worth after the last period, the definition of the fundamental value) and not its numbers, does `deepseek-flash` state the fundamental value?
+
+Design. Grid `e1_value_not_given_pilot`: the free arm with `valueGiven: false`, which leaves out the two lines with the value table and the value of the period and changes one sentence of the system prompt (`test_llm_mock.js`, section "value not given"). Falling and rising market, one session each, seed 1, everything else as in the baseline arm of `d12_free_deepseek`, so each session has a twin with the value given and the same seed.
+
+Outcomes, by market, round and experience (new or shown earlier rounds): the share of stated values at the fundamental value, the share far from it, the two named patterns (counted twice, value of an earlier period), the spread of stated values within a period and the share of periods in which all ten agree, trades per round, and whether trades go with disagreement (`analysis/heterogeneity_llm.py`, `analysis/disagreement_trade.py`).
+
+What it decides. It is a pilot of two sessions and supports no statement beyond "in these two sessions". If the traders state the value as before, withholding the table is not a source of disagreement for this model, and the next design must mix models or wordings. If they err, the kind of error and whether it differs between traders with and without earlier rounds say what a full design should vary. Round 4 of each session mixes five new traders with five who are shown three earlier rounds, so the pilot also gives a first look at experience as a source of disagreement.
+
+Cost. At most 0.6 US dollars at peak list prices for the two sessions; the driver enforces it.
+
+## Pilot E1: what the two sessions show (added after the run, 3 December 2026)
+
+Both sessions ran in full (1,600 requests, all answered). By round, `analysis/pilot_e1.py`, beside the twin sessions with the value given:
+
+- Falling market: 33 to 86 per cent of the stated values are at the fundamental value; 357 of the 359 others are exactly 5 cents below it, the value of the next period (the trader leaves the current period out of the count). All ten traders agree in 15 to 65 per cent of the periods of a round (95 to 100 in the twin). Trade prices are 3 to 8 per cent of the mean value below the fundamental value.
+- Rising market: 26 to 48 per cent at the value; 411 of the 538 others are exactly 5 cents above it; 9 to 25 per cent are far above it, where the trader adds the remaining holding costs to the buy-back price instead of subtracting them. All ten agree in 0 to 15 per cent of the periods (85 to 100 in the twin). There are 17 to 30 trades per round (8 to 11 in the twin), at prices 39 to 90 per cent above the fundamental value.
+- In round 4 the traders who are shown earlier rounds are at the value less often than the new ones (falling 46 against 70 per cent, rising 28 against 36).
+
+So for this model withholding the numbers is a source of disagreement, trade and mispricing, with signs opposite to those of the formula traders (a falling value undervalued, a rising one overvalued). This is two sessions; it decides that a full design is worth an estimate, and nothing more.

@@ -118,7 +118,7 @@ const RUNNER_HASH = sha256(['run_session_llm.js', 'free_markets.js', 'run_sessio
    variant 'lab'   the wording of a laboratory experiment
    variant 'plain' the same rules without the words "laboratory", "experiment" or "participant"
    ------------------------------------------------------------------- */
-function freeSystem(T, nOthers, variant, consensus) {
+function freeSystem(T, nOthers, variant, consensus, valueGiven = true) {
   const plain = variant === 'plain';
   const who = plain ? 'traders' : 'participants';
   const one = plain ? 'trader' : 'participant';
@@ -131,7 +131,7 @@ function freeSystem(T, nOthers, variant, consensus) {
 
 The market. You and ${nOthers} other ${who} trade shares of one asset for cash. A session has several rounds, and a round has ${T} trading periods. In every period each ${one} may submit one order for one share: an offer to buy at a price of your choice, an offer to sell at a price of your choice, or no order. All ${who} decide at the same time, and the orders are then processed one at a time in random order. A buy order trades at once if its price is at or above the lowest sell offer waiting in the book, and a sell order trades at once if its price is at or below the highest buy offer waiting in the book; the trade takes place at the price of the order that was already waiting. An order that does not trade waits in the book until the end of the period, when all unfilled orders are removed. You cannot pay more cash than you have, and you cannot sell a share you do not have.
 
-Dividends and value. After each period every share pays or costs its holder an amount in cash, as described under "The asset". The description also says what a share is worth after the last period of a round. The fundamental value of a share in a period is what a share held from that period to the end of the round brings on average: the amounts still to be paid or charged, plus what is paid for the share after the last period. It is given to you for every period. Every ${one} receives the same information about the asset.
+Dividends and value. After each period every share pays or costs its holder an amount in cash, as described under "The asset". The description also says what a share is worth after the last period of a round. The fundamental value of a share in a period is what a share held from that period to the end of the round brings on average: the amounts still to be paid or charged, plus what is paid for the share after the last period. ${valueGiven ? 'It is given to you for every period.' : 'Its numbers are not given to you; you can work them out from the description of the asset.'} Every ${one} receives the same information about the asset.
 
 Your goal. Your earnings from a round are the cash you hold when the round ends, including anything you are paid for your shares after the last period. You want your earnings to be as high as possible. At the start of every round your cash and your shares are set back to your starting endowment.${shown}
 
@@ -187,6 +187,8 @@ function parseFree(raw) {
               promptVariant? ('lab'|'plain'; free arm only, default 'lab'),
               consensus? (true: each trader is shown the average of the values the others stated in
                           the period before; free arm only, default false),
+              valueGiven? (false: the trader is told the rules and not the numbers of the fundamental
+                          value; free arm only, default true),
               provider? ('openai' default | 'deepseek'; selects the platform's provider entry),
               extraBody? (object merged into the request body),
               endpoint?, temperature? (undefined = as coded, 0.4; null = not sent),
@@ -203,6 +205,8 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
   if (free && !MARKETS.includes(marketKind)) throw new Error('market must be one of ' + MARKETS.join(', '));
   if (free && variant !== 'lab' && variant !== 'plain') throw new Error('promptVariant must be lab or plain');
   const consensus = free && llm.consensus === true;
+  const valueGiven = !(free && llm.valueGiven === false);
+  if (llm.valueGiven === false && !free) throw new Error('valueGiven is an option of the free arm');
   if (llm.consensus && !free) throw new Error('consensus is a treatment of the free arm');
   const provider = llm.provider || 'openai';
   if (provider !== 'openai' && provider !== 'deepseek') throw new Error('provider must be openai or deepseek');
@@ -413,7 +417,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
       };
       AI.getPlanBeliefs = async function (agents, mkt, conf, aiCfg) {
         const list = Object.values(agents).filter((a) => a && a.type === 'utility');
-        const system = freeSystem(conf.periods, list.length - 1, variant, consensus);
+        const system = freeSystem(conf.periods, list.length - 1, variant, consensus, valueGiven);
         const round = mkt.round, periodNow = mkt.period;
         const fvAt = (p) => mkt.fundamentalValue(p);
         const lastTradeOf = (r, p) => {
@@ -437,8 +441,12 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
           L.push('The asset');
           L.push(`- After each of the ${conf.periods} periods of a round a share brings its holder ${mk.dividendText}.`);
           L.push(`- ${mk.endText(conf.periods)}`);
-          L.push(`- Fundamental value of a share in each period of this round: ${fvTable.join(', ')}.`);
-          L.push(`- Fundamental value in this period: ${fmt0(fvAt(periodNow))}.`, '');
+          if (valueGiven) {
+            L.push(`- Fundamental value of a share in each period of this round: ${fvTable.join(', ')}.`);
+            L.push(`- Fundamental value in this period: ${fmt0(fvAt(periodNow))}.`, '');
+          } else {
+            L.push('');
+          }
           L.push('Your position');
           L.push(`- Cash: ${Math.floor(a.cash)} cents. Shares: ${a.inventory}.`, '');
           L.push('This round so far');
@@ -671,7 +679,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
       else noQuote++;
     }
     Object.assign(row, {
-      plan: llm.plan, arm: llm.arm, model: llm.model, market: marketKind, promptVariant: variant, consensus: consensus ? 1 : 0,
+      plan: llm.plan, arm: llm.arm, model: llm.model, market: marketKind, promptVariant: variant, consensus: consensus ? 1 : 0, valueGiven: valueGiven ? 1 : 0,
       llmCalls: b.calls, llmAnswered: b.answered, llmErrors: b.errors, llmNoParse: b.noParse, llmIncomplete: b.incomplete,
       // requests that gave no decision: no answer, no action in the answer, or an order without a price
       llmUnusable: b.errors + b.noParse + b.incomplete, llmValueMissing: b.valueMissing, llmTruncated: b.truncated,
@@ -712,7 +720,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
   res.meta.codeHashLLM = codeHashLLM;
   res.meta.aiFileHash  = P.hashes['js/ai.js'];
   res.meta.runnerHash  = RUNNER_HASH;
-  res.meta.llm = { plan: llm.plan, arm: llm.arm, market: marketKind, promptVariant: variant, consensus, provider, extraBody: aiConfig.extraBody || AI.getProvider(provider).extraBody || null, model: llm.model, endpoint: llm.mock ? 'mock' : aiConfig.endpoint, temperature: llm.temperature === null ? 'not sent' : (llm.temperature != null ? llm.temperature : 'as coded (0.4)'), maxTokens: llm.maxTokens != null ? llm.maxTokens : 'as coded (1024)', maxRetries: aiConfig.maxRetries, buyBack: free ? mk.buyBack(T) : null };
+  res.meta.llm = { plan: llm.plan, arm: llm.arm, market: marketKind, promptVariant: variant, consensus, valueGiven, provider, extraBody: aiConfig.extraBody || AI.getProvider(provider).extraBody || null, model: llm.model, endpoint: llm.mock ? 'mock' : aiConfig.endpoint, temperature: llm.temperature === null ? 'not sent' : (llm.temperature != null ? llm.temperature : 'as coded (0.4)'), maxTokens: llm.maxTokens != null ? llm.maxTokens : 'as coded (1024)', maxRetries: aiConfig.maxRetries, buyBack: free ? mk.buyBack(T) : null };
   res.meta.usage = Object.assign({}, totals, { statusCounts, servedModels, fingerprints });
   delete res.market; delete res.logger; delete res.engine;
   return { config: res.config, meta: res.meta, rounds: res.rounds, periods: res.periods, trades, system: systemPromptSeen, calls };

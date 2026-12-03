@@ -144,6 +144,21 @@ const mockFree = (system, user) => {
     const np = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 3 }, { plan: 'III', arm: 'free', model: 'mock', mock: noPrice, market: 'flat', consensus: true });
     check(np.calls.filter((x) => x.period > 1).every((x) => x.consensus.value === 50 && !x.consensus.ids.includes(1)), 'a value from an answer without a usable decision entered the consensus');
   }
+  // the free arm without the numbers of the value: the two value lines are gone, one sentence of the system
+  // prompt differs, nothing else; with the default the prompts are what they were
+  {
+    const fixed = () => 'Reason: x.\nValue: 50\nAction: HOLD\nPrice: 0';
+    const on = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 3 }, { plan: 'III', arm: 'free', model: 'mock', mock: fixed, market: 'rising' });
+    const off = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 3 }, { plan: 'III', arm: 'free', model: 'mock', mock: fixed, market: 'rising', valueGiven: false });
+    console.log('free / value not given / rising');
+    check(/It is given to you for every period\./.test(on.system) && !/It is given to you/.test(off.system) && /Its numbers are not given to you/.test(off.system), 'the sentence of the system prompt on the value is wrong');
+    check(on.system.replace('It is given to you for every period.', 'X') === off.system.replace('Its numbers are not given to you; you can work them out from the description of the asset.', 'X'), 'the system prompts differ by more than that sentence');
+    check(off.calls.every((x) => !/Fundamental value/.test(x.user)) && on.calls.every((x) => /Fundamental value in this period: \d+\./.test(x.user)), 'the value lines are shown without the option or missing with it');
+    const strip = (u) => u.replace(/- Fundamental value of a share in each period of this round: [^\n]*\n- Fundamental value in this period: \d+\.\n/, '');
+    check(on.calls.length === off.calls.length && on.calls.every((x, i) => strip(x.user) === off.calls[i].user), 'a request differs from its twin by more than the two value lines');
+    check(off.rounds.every((r) => r.valueGiven === 0) && on.rounds.every((r) => r.valueGiven === 1) && off.meta.llm.valueGiven === false, 'the option is not recorded in the output');
+    check(/dividend|holding cost/.test(off.calls[0].user) && /bought back|pays nothing more/.test(off.calls[0].user), 'the rules of the asset are missing from a request without the value');
+  }
   // the spending cap: with prices and a cap, no request is sent that could take the batch past the cap,
   // refused requests are counted, and what is recorded as spent never exceeds the cap
   {
