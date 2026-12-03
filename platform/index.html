@@ -15,9 +15,9 @@
   and again every time the active tab changes, so formulas inside a
   hidden pane render the moment the user navigates to it.
 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="app-header">
@@ -148,6 +148,12 @@
             Fields are read fresh from the DOM on every run (no localStorage);
             if the key is empty the Start button will refuse to launch.
           </p>
+          <p class="ai-config-note">
+            <strong>Where the key goes.</strong> With DeepSeek, to the provider's own address.
+            The built-in addresses for OpenAI, Gemini and Claude are relays on another domain
+            (rootdirectorylab.com), not the providers' own, and a key typed here passes through
+            them unless another address is typed into Endpoint.
+          </p>
           <div class="param-row">
             <div class="param-head">
               <label for="ai-provider-ii">Provider</label>
@@ -196,6 +202,12 @@
             or risk-averse) — no closed-form utility function is provided.
             Fields are read fresh from the DOM on every run (no localStorage);
             if the key is empty the Start button will refuse to launch.
+          </p>
+          <p class="ai-config-note">
+            <strong>Where the key goes.</strong> With DeepSeek, to the provider's own address.
+            The built-in addresses for OpenAI, Gemini and Claude are relays on another domain
+            (rootdirectorylab.com), not the providers' own, and a key typed here passes through
+            them unless another address is typed into Endpoint.
           </p>
           <div class="param-row">
             <div class="param-head">

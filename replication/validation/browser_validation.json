@@ -12,7 +12,7 @@
   "js/main.js": "bade017b7e0ecdcdb65feafa367009edfaceac73cb251d5fb75176cb6c13de11",
   "js/ui.js": "d0fb98651d0cf05a08afc5b30a9019f94de7e3cc949c39cdbf56259e685429eb"
  },
- "date": "2026-12-03T13:04:53.759Z",
+ "date": "2026-12-03T15:12:01.354Z",
  "browsers": [
   {
    "browser": "chrome",
@@ -268,8 +268,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1249,
-       "runnerMs": 415.5995
+       "pageWallMs": 1205,
+       "runnerMs": 569.8551
       },
       {
        "session": 2,
@@ -334,8 +334,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 723,
-       "runnerMs": 303.1995
+       "pageWallMs": 724,
+       "runnerMs": 456.3117
       },
       {
        "session": 3,
@@ -400,8 +400,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 895,
-       "runnerMs": 306.3883
+       "pageWallMs": 681,
+       "runnerMs": 435.0514
       },
       {
        "session": 4,
@@ -478,8 +478,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 927,
-       "runnerMs": 352.0485
+       "pageWallMs": 734,
+       "runnerMs": 521.5449
       },
       {
        "session": 5,
@@ -556,8 +556,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 767,
-       "runnerMs": 320.8602
+       "pageWallMs": 653,
+       "runnerMs": 431.906
       },
       {
        "session": 6,
@@ -634,8 +634,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 820,
-       "runnerMs": 317.0072
+       "pageWallMs": 763,
+       "runnerMs": 395.1031
       },
       {
        "session": 7,
@@ -700,8 +700,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1052,
-       "runnerMs": 329.332
+       "pageWallMs": 736,
+       "runnerMs": 425.0652
       },
       {
        "session": 8,
@@ -766,8 +766,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 917,
-       "runnerMs": 295.2157
+       "pageWallMs": 748,
+       "runnerMs": 395.7736
       },
       {
        "session": 9,
@@ -832,8 +832,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 846,
-       "runnerMs": 282.6976
+       "pageWallMs": 945,
+       "runnerMs": 363.1363
       },
       {
        "session": 10,
@@ -910,8 +910,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 743,
-       "runnerMs": 303.7682
+       "pageWallMs": 1058,
+       "runnerMs": 409.5867
       }
      ]
     },
@@ -1181,8 +1181,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2235,
-       "runnerMs": 1353.3324
+       "pageWallMs": 2089,
+       "runnerMs": 2482.2145
       },
       {
        "session": 2,
@@ -1275,8 +1275,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1855,
-       "runnerMs": 1371.1654
+       "pageWallMs": 1953,
+       "runnerMs": 1128.968
       },
       {
        "session": 3,
@@ -1357,8 +1357,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1736,
-       "runnerMs": 1008.0741
+       "pageWallMs": 1646,
+       "runnerMs": 1167.6253
       },
       {
        "session": 4,
@@ -1439,8 +1439,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1763,
-       "runnerMs": 1252.1699
+       "pageWallMs": 1444,
+       "runnerMs": 1452.7964
       },
       {
        "session": 5,
@@ -1521,8 +1521,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1720,
-       "runnerMs": 1053.682
+       "pageWallMs": 1484,
+       "runnerMs": 1523.8174
       },
       {
        "session": 6,
@@ -1603,8 +1603,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1617,
-       "runnerMs": 972.8297
+       "pageWallMs": 2221,
+       "runnerMs": 1391.3559
       },
       {
        "session": 7,
@@ -1685,8 +1685,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1600,
-       "runnerMs": 851.1861
+       "pageWallMs": 1715,
+       "runnerMs": 1129.8849
       },
       {
        "session": 8,
@@ -1767,8 +1767,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1692,
-       "runnerMs": 833.4552
+       "pageWallMs": 1897,
+       "runnerMs": 1103.4311
       },
       {
        "session": 9,
@@ -1849,8 +1849,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2015,
-       "runnerMs": 898.6551
+       "pageWallMs": 2251,
+       "runnerMs": 1172.8896
       },
       {
        "session": 10,
@@ -1931,8 +1931,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1993,
-       "runnerMs": 1067.1626
+       "pageWallMs": 2368,
+       "runnerMs": 1180.5924
       }
      ]
     },
@@ -2146,8 +2146,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 10141,
-       "runnerMs": 5014.0614
+       "pageWallMs": 11067,
+       "runnerMs": 3885.1826
       },
       {
        "session": 2,
@@ -2212,8 +2212,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 9917,
-       "runnerMs": 3530.398
+       "pageWallMs": 11586,
+       "runnerMs": 3922.1526
       }
      ]
     }

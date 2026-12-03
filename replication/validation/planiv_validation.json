@@ -1,6 +1,6 @@
 {
  "pageUrl": "file:///D:/project/virtual-experimentation/lab/platform/index.html",
- "date": "2026-12-03T13:12:56.518Z",
+ "date": "2026-12-03T15:11:23.557Z",
  "browser": "Chrome/158.0.8127.91",
  "cells": [
   {
@@ -30,7 +30,7 @@
    "trades": 148,
    "noDecision": 50,
    "newInRound4": 5,
-   "pageWallMs": 6271,
+   "pageWallMs": 6759,
    "appPlan": "IV",
    "assetId": "linearDeclining",
    "modelRequestsSeen": 800,
@@ -74,7 +74,7 @@
    "trades": 143,
    "noDecision": 43,
    "newInRound4": 3,
-   "pageWallMs": 6274,
+   "pageWallMs": 8234,
    "appPlan": "IV",
    "assetId": "freeRising",
    "modelRequestsSeen": 800,
@@ -118,7 +118,7 @@
    "trades": 158,
    "noDecision": 36,
    "newInRound4": 7,
-   "pageWallMs": 6486,
+   "pageWallMs": 7721,
    "appPlan": "IV",
    "assetId": "freeFlat",
    "modelRequestsSeen": 800,
@@ -173,7 +173,7 @@
    "state": null,
    "bodyClass": "extended plan-iii",
    "tick": 1440,
-   "trades": 117,
+   "trades": 115,
    "llmCalls": 810,
    "llmParsed": 810,
    "planIVPanelShown": false,

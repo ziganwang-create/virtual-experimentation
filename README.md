@@ -15,6 +15,14 @@ Code and results for the paper "Which Assets Bubble More? A Virtual Experimentat
 
 The raw output of the runs (one row per session and round, and one per session, round and period; about 1.5 GB) is not in this repository. It can be regenerated from the grid files and seeds; `results/README.md` says how.
 
+## The page on the web
+
+The page is served at <https://ziganwang-create.github.io/virtual-experimentation/>. It is the copy under `platform/` of this repository, with the four plans.
+
+The served copy is the branch `gh-pages`, which holds the page, its style sheet, its icon and the scripts under `platform/js/`, and nothing else. `bash publish_page.sh` rebuilds that branch from the last commit of the current branch; `git push origin gh-pages` publishes it.
+
+The page stores nothing and reports nothing: the page-view scripts of the original site are removed, and the three files of the formula renderer, which the browser takes from a content network, are pinned by their hashes in `index.html`. A key typed into a plan's panel is kept in memory only. Where it is sent is said in that panel: under Plan IV to the provider's own address or to one the user has typed; under Plans II and III the built-in addresses for three of the four providers are relays on another domain, as in the original code.
+
 ## Where the platform code comes from
 
 `platform/` is a copy of the public repository <https://github.com/Mon-ius/assets> at commit `604ef12` (22 April 2026), with its full commit history. The code was written by Monius for this project. It is served at <https://assets.m0nius.com>. The copy was taken on 2 December 2026.
