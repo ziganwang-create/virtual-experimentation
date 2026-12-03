@@ -12,3 +12,7 @@ results/*_decomp.csv
 # python caches
 __pycache__/
 *.pyc
+
+# local record of approved paid runs (never committed)
+replication/paid_run_approvals.json
+replication/paid_spend_ledger.jsonl

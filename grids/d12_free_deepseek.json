@@ -1,0 +1,88 @@
+{
+ "name": "d12_free_deepseek",
+ "seeds": {
+  "from": 1,
+  "to": 3
+ },
+ "llm": {
+  "model": "deepseek-flash",
+  "provider": "deepseek"
+ },
+ "cells": [
+  {
+   "name": "falling__free_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "falling__consensus_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "consensus": true
+   }
+  },
+  {
+   "name": "flat__free_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "flat",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "flat__consensus_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "flat",
+    "promptVariant": "lab",
+    "consensus": true
+   }
+  },
+  {
+   "name": "rising__free_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab"
+   }
+  },
+  {
+   "name": "rising__consensus_dsflash",
+   "config": {
+    "preAsset": "linearDeclining"
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "consensus": true
+   }
+  }
+ ]
+}

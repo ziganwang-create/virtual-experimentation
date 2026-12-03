@@ -1,0 +1,111 @@
+side,source,variant,round,quantity,mean,lo,hi,n
+model,"formula traders, three payoff-consistent markets",base,1,RD falling,6.4896,6.4387,6.5406,200.0000
+model,"formula traders, three payoff-consistent markets",base,1,RD flat,0.7169,0.6696,0.7641,200.0000
+model,"formula traders, three payoff-consistent markets",base,1,RD rising,-5.0515,-5.0937,-5.0094,200.0000
+model,"formula traders, three payoff-consistent markets",base,1,L = (fall - rise)/2,5.7706,5.7429,5.7983,200.0000
+model,"formula traders, three payoff-consistent markets",base,1,W = (fall + rise)/2,0.7191,0.6814,0.7567,200.0000
+model,"formula traders, three payoff-consistent markets",base,1,W - RD flat,0.0022,-0.0501,0.0545,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,RD falling,4.3507,4.3214,4.3800,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,RD flat,0.6031,0.5708,0.6353,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,RD rising,-3.2028,-3.2318,-3.1737,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,L = (fall - rise)/2,3.7767,3.7598,3.7937,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,W = (fall + rise)/2,0.5740,0.5502,0.5977,200.0000
+model,"formula traders, three payoff-consistent markets",base,2,W - RD flat,-0.0291,-0.0629,0.0047,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,RD falling,2.7026,2.6844,2.7208,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,RD flat,0.4859,0.4646,0.5072,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,RD rising,-1.7765,-1.7951,-1.7580,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,L = (fall - rise)/2,2.2396,2.2281,2.2510,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,W = (fall + rise)/2,0.4630,0.4487,0.4774,200.0000
+model,"formula traders, three payoff-consistent markets",base,3,W - RD flat,-0.0229,-0.0444,-0.0014,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,RD falling,3.9875,3.9545,4.0205,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,RD flat,0.5781,0.5536,0.6025,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,RD rising,-1.5532,-1.5755,-1.5309,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,L = (fall - rise)/2,2.7703,2.7515,2.7891,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,W = (fall + rise)/2,1.2171,1.1962,1.2381,200.0000
+model,"formula traders, three payoff-consistent markets",base,4,W - RD flat,0.6391,0.6105,0.6676,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,RD falling,6.0670,6.0188,6.1152,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,RD flat,0.0752,0.0081,0.1423,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,RD rising,-6.3080,-6.4014,-6.2146,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,L = (fall - rise)/2,6.1875,6.1363,6.2387,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,W = (fall + rise)/2,-0.1205,-0.1744,-0.0666,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,1,W - RD flat,-0.1957,-0.2773,-0.1141,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,RD falling,4.0009,3.9710,4.0308,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,RD flat,0.0222,-0.0330,0.0775,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,RD rising,-4.3891,-4.4554,-4.3228,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,L = (fall - rise)/2,4.1950,4.1597,4.2303,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,W = (fall + rise)/2,-0.1941,-0.2315,-0.1567,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,2,W - RD flat,-0.2163,-0.2790,-0.1537,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,RD falling,2.4068,2.3861,2.4275,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,RD flat,0.0208,-0.0177,0.0593,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,RD rising,-2.8805,-2.9317,-2.8292,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,L = (fall - rise)/2,2.6436,2.6163,2.6710,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,W = (fall + rise)/2,-0.2368,-0.2648,-0.2089,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,3,W - RD flat,-0.2576,-0.3057,-0.2096,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,RD falling,3.1652,3.1282,3.2021,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,RD flat,0.0051,-0.0433,0.0535,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,RD rising,-3.5872,-3.6700,-3.5043,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,L = (fall - rise)/2,3.3762,3.3327,3.4196,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,W = (fall + rise)/2,-0.2110,-0.2582,-0.1638,200.0000
+model,"formula traders, three payoff-consistent markets",cashlow,4,W - RD flat,-0.2161,-0.2792,-0.1530,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,RD falling,5.4210,5.3120,5.5300,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,RD flat,-2.7548,-2.9702,-2.5395,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,RD rising,-5.2329,-5.3961,-5.0697,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,L = (fall - rise)/2,5.3270,5.2353,5.4186,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,W = (fall + rise)/2,0.0940,-0.0102,0.1983,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,1,W - RD flat,2.8488,2.6092,3.0885,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,RD falling,3.7233,3.6731,3.7735,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,RD flat,-2.3103,-2.4953,-2.1252,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,RD rising,-4.2343,-4.3719,-4.0967,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,L = (fall - rise)/2,3.9788,3.9039,4.0537,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,W = (fall + rise)/2,-0.2555,-0.3271,-0.1839,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,2,W - RD flat,2.0547,1.8579,2.2516,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,RD falling,2.1306,2.0916,2.1696,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,RD flat,-1.9681,-2.1160,-1.8202,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,RD rising,-2.9936,-3.0840,-2.9032,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,L = (fall - rise)/2,2.5621,2.5137,2.6105,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,W = (fall + rise)/2,-0.4315,-0.4815,-0.3814,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,3,W - RD flat,1.5366,1.3845,1.6887,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,RD falling,2.5440,2.4701,2.6178,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,RD flat,-2.3212,-2.4918,-2.1507,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,RD rising,-3.8582,-4.0117,-3.7047,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,L = (fall - rise)/2,3.2011,3.1186,3.2836,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,W = (fall + rise)/2,-0.6571,-0.7449,-0.5694,200.0000
+model,"formula traders, three payoff-consistent markets",cashvlow,4,W - RD flat,1.6641,1.4738,1.8544,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,RD falling,5.8235,5.7797,5.8672,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,RD flat,-0.2580,-0.3270,-0.1889,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,RD rising,-5.6749,-5.7881,-5.5616,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,L = (fall - rise)/2,5.7492,5.6961,5.8022,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,W = (fall + rise)/2,0.0743,0.0068,0.1418,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,1,W - RD flat,0.3323,0.2584,0.4061,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,RD falling,3.7972,3.7717,3.8226,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,RD flat,-0.1943,-0.2465,-0.1422,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,RD rising,-4.0871,-4.1724,-4.0017,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,L = (fall - rise)/2,3.9421,3.8997,3.9845,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,W = (fall + rise)/2,-0.1450,-0.1915,-0.0984,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,2,W - RD flat,0.0494,-0.0144,0.1131,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,RD falling,2.2298,2.2112,2.2484,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,RD flat,-0.1805,-0.2228,-0.1382,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,RD rising,-2.7708,-2.8224,-2.7192,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,L = (fall - rise)/2,2.5003,2.4732,2.5274,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,W = (fall + rise)/2,-0.2705,-0.2983,-0.2427,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,3,W - RD flat,-0.0900,-0.1401,-0.0400,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,RD falling,3.1065,3.0700,3.1431,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,RD flat,-0.1904,-0.2393,-0.1415,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,RD rising,-4.0863,-4.1662,-4.0063,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,L = (fall - rise)/2,3.5964,3.5555,3.6373,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,W = (fall + rise)/2,-0.4899,-0.5367,-0.4431,200.0000
+model,"formula traders, three payoff-consistent markets",inv30,4,W - RD flat,-0.2995,-0.3619,-0.2371,200.0000
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,RD falling,39.9000,,,
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,RD flat,1.3000,,,
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,RD rising,-15.2000,,,
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,L = (fall - rise)/2,27.5500,,,
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,W = (fall + rise)/2,12.3500,,,
+human,"Stoeckl, Huber and Kirchler (2015), regimes 1-3",,,W - RD flat,11.0500,,,
+human,"Giusti, Jiang and Xu (2014 working paper), treatments F and R",,,RD falling,72.3000,,,
+human,"Giusti, Jiang and Xu (2014 working paper), treatments F and R",,,RD rising,-0.3000,,,
+human,"Giusti, Jiang and Xu (2014 working paper), treatments F and R",,,L = (fall - rise)/2,36.3000,,,
+human,"Giusti, Jiang and Xu (2014 working paper), treatments F and R",,,W = (fall + rise)/2,36.0000,,,
+human,"Marquardt, Noussair and Weber (2019), Bear and Bull",,,RD falling,1.2000,,,
+human,"Marquardt, Noussair and Weber (2019), Bear and Bull",,,RD rising,-3.6900,,,
+human,"Marquardt, Noussair and Weber (2019), Bear and Bull",,,L = (fall - rise)/2,2.4450,,,
+human,"Marquardt, Noussair and Weber (2019), Bear and Bull",,,W = (fall + rise)/2,-1.2450,,,

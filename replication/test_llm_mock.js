@@ -85,6 +85,94 @@ const mockFree = (system, user) => {
         '| quote midpoint RD:', a.rounds.map((r) => (100 * r.quoteMidRD).toFixed(2)).join(', '));
     }
   }
+  // history of the two assets whose reference value is redrawn every round: the block labelled with an
+  // earlier round must show that round's path (the platform showed the path of the round in progress)
+  for (const asset of ['randomWalk', 'jumpCrash']) {
+    const res = await runSessionLLM({ seed: 5, preAsset: asset }, { plan: 'III', arm: 'coded', model: 'mock', mock: () => 'Reason: x.\nAction: HOLD' });
+    const fvOf = (r) => res.periods.filter((p) => p.round === r).map((p) => Math.round(p.fv));
+    const shownIn = (callRound, histRound) => {
+      const c = res.calls.find((x) => x.round === callRound && x.period === 1 && x.exp > 0);
+      const m = c && new RegExp('Round ' + histRound + '[^\\n]*\\n\\s*- FV path \\(p1\\.\\.p20\\):\\s*([^\\n]+)').exec(c.user);
+      return m ? m[1].split('/').map((s) => +s.trim()) : null;
+    };
+    console.log(`history / ${asset}`);
+    check(JSON.stringify(fvOf(1)) !== JSON.stringify(fvOf(2)), 'rounds 1 and 2 have the same path, the test cannot tell them apart');
+    check(JSON.stringify(shownIn(2, 1)) === JSON.stringify(fvOf(1)), 'round 2 does not show the path of round 1 as its history');
+    check(JSON.stringify(shownIn(3, 1)) === JSON.stringify(fvOf(1)) && JSON.stringify(shownIn(3, 2)) === JSON.stringify(fvOf(2)), 'round 3 does not show the paths of rounds 1 and 2');
+  }
+  // the consensus treatment of the free arm: one paragraph in the system prompt and, from period 2 on,
+  // one line per request with the mean of the values that five of the other traders, drawn at random,
+  // stated the period before. The draw is the same with and without the treatment (it is seeded and does
+  // not depend on answers), and without the treatment the number is stored and not shown.
+  {
+    // a mock that answers from the request without reading the consensus line, so that the two arms get
+    // the same answers and the stored numbers can be compared one for one
+    const blind = (system, user) => mockFree(system, user.replace(/\n- (Average of the values|No average is available)[^\n]*/, ''));
+    const res = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining' }, { plan: 'III', arm: 'free', model: 'mock', mock: blind, market: 'rising', consensus: true });
+    const off = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining' }, { plan: 'III', arm: 'free', model: 'mock', mock: blind, market: 'rising' });
+    console.log('free / consensus / rising');
+    check(/What the others think\./.test(res.system) && !/What the others think\./.test(off.system), 'the consensus paragraph is missing, or present without the treatment');
+    check(off.system === res.system.replace(/\n\nWhat the others think\.[^\n]*/, ''), 'the system prompt differs from the baseline by more than the consensus paragraph');
+    check(!/should|lean|follow|weight|consider/i.test((res.system.match(/What the others think\.[^\n]*/) || [''])[0]), 'the consensus paragraph tells the trader what to do with the number');
+    check(off.calls.every((x) => !/Average of the values|No average is available/.test(x.user)), 'a baseline request shows a consensus');
+    check(res.calls.filter((x) => x.period === 1).every((x) => !/Average of the values/.test(x.user) && x.consensus === null), 'a first-period request shows or stores a consensus');
+    const strip = (u) => u.replace(/\n- (Average of the values|No average is available)[^\n]*/, '');
+    check(res.calls.length === off.calls.length && res.calls.every((x, i) => strip(x.user) === off.calls[i].user), 'a request differs from its baseline twin by more than the consensus line');
+    let bad = 0, seen = 0, five = 0;
+    for (const c of res.calls) {
+      if (c.period === 1) continue;
+      seen++;
+      const m = /Average of the values that five of the other participants, drawn at random, stated in period (\d+): (-?\d+) cents\./.exec(c.user);
+      const k = c.consensus;
+      if (!m || !k || k.shown !== true) { bad++; continue; }
+      // values of the previous period that count in the outcomes, by trader
+      const prev = {};
+      for (const x of res.calls) if (x.round === c.round && x.period === c.period - 1 && x.parsed && x.parsed.usable && Number.isFinite(x.parsed.value) && x.parsed.value >= 0) prev[x.agentId] = x.parsed.value;
+      const okIds = k.ids.length === 5 && new Set(k.ids).size === 5 && k.ids.every((id) => id !== c.agentId && id in prev);
+      const mean = k.ids.reduce((t, id) => t + prev[id], 0) / k.ids.length;
+      if (!okIds || +m[1] !== c.period - 1 || +m[2] !== Math.round(mean) || k.value !== Math.round(mean) || Math.abs(k.mean - mean) > 1e-9 || k.n !== 5) bad++;
+      if (k.n === 5) five++;
+    }
+    check(bad === 0 && seen === res.calls.length - res.calls.filter((x) => x.period === 1).length, `${bad} consensus lines are missing or wrong`);
+    // the draw varies across traders within a period (that is what identifies the weight) and is the same in the baseline arm
+    const sets = new Set(res.calls.filter((x) => x.round === 1 && x.period === 2).map((x) => x.consensus.ids.join(',')));
+    check(sets.size > 1, 'every trader of a period was shown the same five others');
+    check(off.calls.every((x, i) => (x.consensus === null) === (res.calls[i].consensus === null) && (x.consensus === null || (x.consensus.shown === false && x.consensus.value === res.calls[i].consensus.value && x.consensus.ids.join(',') === res.calls[i].consensus.ids.join(',')))), 'the placebo stored in the baseline arm differs from the number shown under the treatment');
+    check(res.rounds.every((r) => r.consensus === 1) && off.rounds.every((r) => r.consensus === 0) && res.meta.llm.consensus === true, 'the treatment is not recorded in the output');
+    // an answer that does not count in the outcomes does not enter the consensus: a trader who gives BUY without a price
+    const noPrice = (system, user) => (/You are participant 1\./.test(user) ? 'Reason: x.\nValue: 400\nAction: BUY' : 'Reason: x.\nValue: 50\nAction: HOLD\nPrice: 0');
+    const np = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 3 }, { plan: 'III', arm: 'free', model: 'mock', mock: noPrice, market: 'flat', consensus: true });
+    check(np.calls.filter((x) => x.period > 1).every((x) => x.consensus.value === 50 && !x.consensus.ids.includes(1)), 'a value from an answer without a usable decision entered the consensus');
+  }
+  // the spending cap: with prices and a cap, no request is sent that could take the batch past the cap,
+  // refused requests are counted, and what is recorded as spent never exceeds the cap
+  {
+    const mk = () => ({ cap: 0.02, spent: 0, reserved: 0, refused: 0, priceIn: 0.30, priceCached: 0.30, priceOut: 1.20, n: 0, onSpend() { this.n++; } });
+    const b = mk();
+    const r1 = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 4 }, { plan: 'III', arm: 'free', model: 'mock', mock: mockFree, market: 'flat' }, { budget: b });
+    console.log('budget / cap');
+    check(b.spent <= b.cap + 1e-12 && b.spent > 0.5 * b.cap, `spent ${b.spent.toFixed(5)} against a cap of ${b.cap}`);
+    check(b.refused > 0 && r1.meta.usage.refusedByCap === b.refused, 'no request was refused although the cap is below the cost of the session');
+    check(Math.abs(b.reserved) < 1e-12, 'a reservation was not released');
+    check(r1.calls.filter((x) => x.error && /spend cap reached/.test(x.error)).length === b.refused, 'a refused request is not recorded as such, or was retried');
+    const big = mk(); big.cap = 100;
+    const r2 = await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 4 }, { plan: 'III', arm: 'free', model: 'mock', mock: mockFree, market: 'flat' }, { budget: big });
+    check(big.refused === 0 && r2.calls.every((x) => !x.error) && big.n === r2.calls.length, 'a request was refused or not counted under a cap that is not binding');
+    const u = r2.meta.usage;
+    check(Math.abs(big.spent - (u.promptTokens * 0.30 + u.completionTokens * 1.20) / 1e6) < 1e-9, 'the amount recorded as spent is not tokens times prices');
+  }
+  // the deepseek provider: the provider's own address, its model name, thinking switched off, and the
+  // same message format; a request to the default provider is unchanged (no extra field)
+  {
+    const sent = [];
+    await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 2 }, { plan: 'III', arm: 'free', model: 'deepseek-flash', provider: 'deepseek', mock: mockFree, market: 'flat', onRequest: (url, body) => sent.push({ url, body }) });
+    const plain = [];
+    await runSessionLLM({ seed: 3, preAsset: 'linearDeclining', T: 2 }, { plan: 'III', arm: 'free', model: 'gpt-5.4-nano', mock: mockFree, market: 'flat', onRequest: (url, body) => plain.push({ url, body }) });
+    console.log('provider / deepseek');
+    check(sent.length > 0 && sent.every((s) => s.url === 'https://api.deepseek.com/chat/completions'), 'a deepseek request goes to ' + (sent[0] && sent[0].url));
+    check(sent.every((s) => s.body.model === 'deepseek-flash' && s.body.thinking && s.body.thinking.type === 'disabled' && s.body.max_tokens === 1024 && s.body.temperature === 0.4 && s.body.messages.length === 2), 'a deepseek request body is not as specified');
+    check(plain.length > 0 && plain.every((s) => s.url === 'https://api.openai.com/v1/chat/completions' && Object.keys(s.body).join(',') === 'model,temperature,max_completion_tokens,messages'), 'a request to the default provider changed: ' + (plain[0] && Object.keys(plain[0].body).join(',')));
+  }
   // parser
   const P = [
     ['Reason: a.\nValue: 20\nAction: BUY\nPrice: 20', { action: 'BUY', price: 20, value: 20, usable: true }],

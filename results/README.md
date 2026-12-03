@@ -40,6 +40,8 @@ Same grid file, same engine files and same Node version give byte-identical outp
 - `design_count.csv`: every cell of the seven grids with a hash of its output and the first cell that produced the same output; 488 cells, 412 distinct designs.
 - `engine_check.csv`: grids G1 and G2 run on the platform's engine as of commit `3b0e57d` (20 April 2026) against the production runs on commit `604ef12`, cell by cell.
 - `smoke_*`: the 120-session smoke grid run when the runner was built.
+- `accounting_lw.csv`: the two-part accounting of mispricing in mirror markets (`analysis/accounting_lw.py`). Model rows: formula traders in the falling, flat and rising market under four endowments, by round, with the relative deviation of each market, L = (falling − rising)/2 and W = (falling + rising)/2 computed seed by seed, and paired 95 per cent intervals over 200 seeds. Human rows: the same arithmetic on published pairs, in the papers' own relative measure; for a pair whose two markets have different mean values that arithmetic misleads, which is why the paper uses `human_lag_stockl2015.csv` for the one clean pair.
+- `human_lag_stockl2015.csv`: the three deterministic regimes of Stöckl, Huber and Kirchler (2015) in currency, the self-weight of the belief recursion fitted to their falling regime, and what it implies for the other two (`analysis/human_lag.py`). Published numbers and value paths read from their Figure 1; no simulation.
 
 ## Sessions with language-model traders
 

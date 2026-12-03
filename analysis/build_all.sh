@@ -59,6 +59,15 @@ if [ -n "${LLM_DIR:-}" ]; then
   $PY analysis/tables_llm.py "$LLM_DIR" "$RAW/g1_table1_rounds.csv" "$T" results
 fi
 
+# Optional: the two analyses added to Section 8 on 3 December 2026. M_DIR=<dir with m1_markets_rounds.csv>
+# (replication/batch_markets.js), M2_DIR=<dir with m2_markets_rounds.csv> (the same with --variants). The
+# first script uses published numbers only.
+if [ -n "${M_DIR:-}" ]; then
+  $PY analysis/human_lag.py results/human_lag_stockl2015.csv > /dev/null
+  $PY analysis/accounting_lw.py "$M_DIR/m1_markets_rounds.csv" ${M2_DIR:+"$M2_DIR/m2_markets_rounds.csv"} results/accounting_lw.csv > /dev/null
+  $PY analysis/tables_accounting.py results/accounting_lw.csv results/human_lag_stockl2015.csv "$T"
+fi
+
 echo "== figures"
 $PY analysis/figures.py paths "$RAW/g1_table1_periods.csv" "$RAW/g1_table1_rounds.csv" "$F"
 $PY analysis/figures.py predsim results/g1_decomp.csv "$F"

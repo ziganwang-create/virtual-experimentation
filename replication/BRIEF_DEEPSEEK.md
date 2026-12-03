@@ -1,0 +1,100 @@
+# Brief and plan: a second provider's model, and a consensus treatment
+
+Fixed on 3 December 2026, before any session of this grid. No pilot was run with a model. A first draft was checked by a reviewer who had not seen the design; the section "What changed after the plan check" lists what the check changed. The mechanics were tested with mock models (`test_llm_mock.js`, sections "consensus", "budget" and "provider"), and the analysis was written and run on sessions with a planted answer before any real session (`make_mock_sessions.js`, `analysis/tables_deepseek.py`). This brief extends `BRIEF_LLM.md`; definitions that are not repeated here are those of that file.
+
+## Why
+
+Two limits of the language-model sessions of 2 December 2026 (paper, Section 7) can be reduced at small cost.
+
+1. All three models came from one provider.
+2. The formula traders of the paper are inert because they put weight on what the others believed a period ago, although they know the value. The language-model traders of the free arm were never shown what the others believed. They were shown prices, and there were almost no trades. That arm says that a trader who is handed the value states the value. It does not say whether such a trader would lean on a stale consensus if it saw one.
+
+## Questions
+
+- Q1. Do the results of the free arm hold for one model of another provider: stated values at the fundamental value in all three markets, few trades, and no share of answers that count the remaining payments twice (two of the three earlier models) or some (the third)?
+- Q2. A trader who is told the value of every period is also shown, each period, the average of the values that five of the others stated in the period before. Does its stated value move toward that number?
+
+Q2 is a narrow question. The number is redundant for a trader who uses the value it is given. The question is whether this model, in the informational position of the paper's formula traders, ignores a redundant cue about what others think or leans on it.
+
+## Design
+
+One grid, `d12_free_deepseek`, six cells, three sessions per cell (seeds 1 to 3), 18 sessions.
+
+| Arm | Prompt and order rule | Cells |
+|---|---|---|
+| baseline | the free arm of `run_session_llm.js`, unchanged: the system prompt and the first-period requests built by the present code equal those stored with the sessions of 2 December 2026 (checked on five stored sessions) | falling, flat, rising |
+| consensus | the same, plus one paragraph in the system prompt ("What the others think") and, from the second period of a round on, one line in each request: "Average of the values that five of the other participants, drawn at random, stated in period t-1: X cents." | falling, flat, rising |
+
+The number X. For each trader and period, five of the other nine traders are drawn with a generator seeded by session, round, period and trader. X is the mean of the values those five stated in the period before, rounded to a whole cent. Only values that count in the outcomes enter (a usable answer with a value of zero or more); if fewer than five of the others stated one, all that did are used, and the line says how many; if none did, the line reads "No average is available for period t-1." A trader's own value never enters its own number. The draw does not depend on any answer. It is made in both arms: in the baseline arm the number is stored with the request and not shown. That stored number is the placebo of the analysis. The paragraph in the system prompt says what the number is and does not say what to do with it.
+
+Why five at random and not all nine. When different traders of a period are shown different numbers by chance, the weight a trader puts on its number can be told apart from everything the ten traders share in that period. With one number for all it cannot (see "What changed after the plan check").
+
+The two arms run in one invocation, seed by seed, so the baseline and the consensus session of a seed and market run side by side. Seeds 1 to 3 are the first seeds of the earlier free-arm grids: endowments, dividend draws and the order in which traders act are the same in both arms and in the sessions of the three earlier models with the same seed and market.
+
+Model: `deepseek-flash` through the provider's own address, as entered in `platform/js/ai.js` (provider `deepseek`). The name is an alias, not a dated version; the provider's documentation of 3 December 2026 says it is served by DeepSeek-V4.1-Flash-1017. The model name and the system fingerprint returned with each answer are stored. Thinking mode is switched off (`thinking: {type: "disabled"}`), because the documentation says temperature has no effect in thinking mode. Temperature 0.4 and at most 1,024 output tokens, as in the earlier sessions. The documentation gives a default temperature of 1.0 and no statement on how its scale compares with another provider's, so the dispersion of answers is not comparable across providers; the sign and size of the mean are. All other settings (ten traders, four rounds of twenty periods, half of the traders replaced before round 4, retries, time limit) are those of `BRIEF_LLM.md`.
+
+## Stop rules
+
+The batch starts no further session, and says why, if (a) the provider returns a second model name within the grid, (b) an answer carries reasoning tokens or reasoning content although thinking is switched off, (c) more than one answer in a hundred of a session is cut off by the length limit, or (d) a request is refused by the spending cap. Sessions already finished are kept and reported; the set-aside rule for sessions with provider failures is that of `BRIEF_LLM.md`.
+
+## Outcomes
+
+By arm, market, session and round, and for the four rounds of a session together (`analysis/tables_deepseek.py`):
+
+- the stated value against the fundamental value, divided by the mean fundamental value of the round (as in `BRIEF_LLM.md`); the share of stated values within one per cent of the mean value of the fundamental value; the share more than 25 per cent of the mean value away ("far");
+- two named patterns, counted among the stated values: "counted twice" (the fundamental value plus or minus the expected payments still to come, within a cent; the rule of 2 December, now fixed in advance) and "value of an earlier period" (the stated value equals the fundamental value of an earlier period of the round, and is not counted twice; in the last period of a round the two patterns coincide, and the answer goes to "counted twice");
+- counts of BUY, SELL and HOLD, trades per round, requests without an answer, answers cut off.
+
+For Q2:
+
+- Primary: the difference in the stated value between the consensus session and the baseline session of the same seed and market, over the four rounds together; also by round, and without the answers counted twice.
+- Secondary: the weight on the number. For an answer of trader i in period t >= 2 let g be the stated value minus the fundamental value of the period, c the number X minus the fundamental value of the period, and g1 the trader's own g of the period before. All three are demeaned within session, round and period. The weight is the coefficient on c in the regression of g on c and g1, per session and market, computed without far answers. It is computed in the consensus arm (number shown) and in the baseline arm (number stored, not shown), and the reported weight is the first minus the second, paired by seed. Where every trader of every period was shown the same number, the weight is not defined and is reported as such.
+
+What the estimator does on sessions with a planted answer (four rules, three seeds, both arms; `make_mock_sessions.js`): traders of whom one answer in ten counts twice and who never read the number give a net weight of 0.00 in every session; the same traders with a true weight of 0.4 on the number give 0.36 to 0.40; traders who all state the value, or all state the value of the period before, give no defined weight and no difference between the arms.
+
+## Margins and readings (written before the run)
+
+The session is the unit and there are three per cell. Tables give the mean and the three session values. No interval and no test is reported. A statement holds only if it holds in each of the three sessions.
+
+- "At the value": the stated value of each of the three sessions is within 2 percentage points of the mean fundamental value (the margin of `BRIEF_LLM.md`, applied here session by session, where that file applied it to an interval over five to eleven sessions).
+- "No shift": each of the three paired differences is within 2 percentage points.
+- "Shift": the three paired differences are beyond 2 points and of one sign, and remain so without the answers counted twice.
+- "Weight zero": the net weight is within 0.10 of zero in each session. "Leans": it is at least 0.20 in each session.
+
+| What is seen | Reading |
+|---|---|
+| Q1: baseline at the value in the three markets, at most a handful of trades per round, counted-twice share near zero | the first two results of the free arm hold for one model of a second provider |
+| Q1: a counted-twice share of several per cent in the falling or the rising market | the miscount occurs in a second model family |
+| Q1: stated values above the value in the falling market and below it in the rising one, and a share of "value of an earlier period" that accounts for it | this model states stale values from the table where the other three did not |
+| Q2: no shift in any market; weight zero where it is defined | shown a lagged average of what others stated, together with the value itself, this model does not lean on the average |
+| Q2: shift up in the falling market and down in the rising one, and the model leans by the weight | this model responds to the number shown and, with a value that moves, its stated values then trail the value in the direction the paper's formula traders do. The weight is set beside the 0.4 that the platform gives a trader with no experience, round 1 against round 1 |
+| Q2: shift without a weight that leans, or a weight that leans without a shift | reported as such; not read as leaning |
+| Q2: weight not defined (every trader shown the same number in every period) | then the stated values are the same within every period, the primary outcome carries the result, and it is "no shift" unless the two arms differ |
+
+A weight that leans says that the model responds to the number shown. It cannot say why: the paragraph and the line may signal to the model that the number matters. A control line of the same form with an irrelevant number would separate the two; it is not run here.
+
+## What may not change after the run starts
+
+The arms, the cells, the seeds, the number of sessions, the model and its settings, the prompts, the parser, the order rule, the draw of the number, the outcome definitions, the margins, the stop rules. Every session that finishes is reported.
+
+## Not covered
+
+More than one model of this provider. Thinking mode. More than three sessions per cell. A number set by the experimenter. A control line with an irrelevant number. Traders who are not given the fundamental value. The platform's own Plan II and Plan III with this model. Human sessions.
+
+## Cost
+
+Estimate from the token counts of the sessions of 2 December 2026 (about 770,000 prompt and 70,000 completion tokens per free-arm session), the provider's peak-hour list prices of 3 December 2026 for this model (0.30 US dollars per million input tokens without a cache hit, 1.20 per million output tokens), no cache hit, and a margin of 25 per cent for a different tokeniser and a slightly longer request: 0.42 US dollars per session, 7.6 for the 18 sessions.
+
+The cap is enforced by the code and not by the estimate. `run_session_llm.js` does not send a request when what the grid has spent, what the requests in flight could cost at most and what this request could cost at most would together pass the cap; what has been spent is kept in a ledger beside the script and survives a restart; a request whose fate is unknown is counted at its worst case. `batch_llm.js` refuses the grid unless a local approval file names it with a cap, the hash of the grid file and the prices.
+
+## What changed after the plan check
+
+A reviewer who had seen no result read the first draft of this brief and the code, and ran probes with mock traders (`paper_v8/notes/review_deepseek_plan.md`). The first draft had three grids (the baseline arm, a consensus arm that showed every trader the average of all nine others, and the platform's own Plan III with one session per asset) run one after the other.
+
+- The weight. The first draft took the slope of g on c without a constant. The reviewer showed with mock traders who never read the number that this slope comes out between 0.2 and 0.5 when some answers count twice or state a stale value, because such answers move g and c together. The number is now the mean of a random five, the regression is within period with the trader's own lagged value, the baseline arm supplies a placebo, and the estimator was run on planted answers before the run.
+- The primary outcome for Q2 is the paired difference between the arms, which needs no regression.
+- The readings. Double counting and stale values give the sign pattern of leaning; the readings now require the shift to survive without the answers counted twice and the weight to pass its margin. Statements about people were removed: no outcome here bears on them. The flat market is no longer called a placebo for leaning.
+- One grid and one invocation, interleaved by seed, with a stop rule on the served model, because the model name is an alias.
+- The values that enter the number are those that count in the outcomes. The number stored is the number shown. The line for a period without values no longer says that nobody stated one.
+- The spending cap did not hold in the first draft: a first wave of sessions started before any cost was known, a price that was not a number switched the cap off, and spending was forgotten on a restart. The cap is now checked before every request, prices must be positive numbers, and a ledger keeps the count.
+- The grid with the platform's own Plan III was dropped: with one session per asset and a matched chooser built from the same session, agreement is close to built in.

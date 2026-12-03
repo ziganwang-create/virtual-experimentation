@@ -1,0 +1,4 @@
+regime,mean_fv,rd_pct,gap_taler,gap_in_periods_of_change,gap_taler_mean_of_markets,gap_taler_sd_of_markets,gap_taler_min,gap_taler_max,markets,self_weight_fitted_on_falling,predicted_gap_taler,predicted_rd_pct
+falling,24.0000,39.9000,9.5760,3.1920,9.5760,6.0292,0.3600,15.0960,6,0.1622,9.5760,39.9000
+flat,45.0000,1.3000,0.5850,,0.5925,1.0172,0.0000,2.6550,6,0.1622,0.0000,0.0000
+rising,66.0000,-15.2000,-10.0320,-3.3440,-9.9990,6.8306,-18.4800,-0.3960,6,0.1622,-9.5760,-14.5091

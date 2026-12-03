@@ -58,6 +58,21 @@ Files: `replication/run_session_llm.js` (one session; it wraps the same engine f
 
 The session files (every prompt and answer, about 16 MB for the 106 sessions with a model and 420 MB for the benchmarks) are kept by the author with their SHA-256 checksums and are not in this repository.
 
+## Changes to the platform files after the paper's sessions
+
+Every session reported in version 8 of the paper was run on the files of commit `604ef12` as they were. On 3 December 2026 two changes were made to `platform/js/ai.js`, the file that serves the language-model traders:
+
+- a provider entry for DeepSeek (`PROVIDERS.deepseek`: the provider's own address, the models `deepseek-flash` and `deepseek-v4-pro`, thinking mode switched off), reached through the existing OpenAI-format call. A request to the other providers is unchanged. The entry has been exercised from the command-line runner with a mock model only; it has not been tried from the browser page.
+- a correction of the history block that Plan II and Plan III traders are shown. For the two assets whose reference value is redrawn every round (Random Walk, Jump/Crash), and for a session whose asset changes before the last round, the block labelled with an earlier round showed the reference-value path of the round in progress, future periods included. The path of each round is now stored when prompts are built and read back by round. The prompts of same-asset sessions with the four deterministic assets are unchanged.
+
+Neither change touches the formula-defined traders: the smoke grid reruns byte for byte (`node batch.js grids/smoke.json --workers 1 --out <tmp>` in `replication/`, then compare with `results/smoke_rounds.csv` and `results/smoke_periods.csv`). `replication/test_llm_mock.js` covers both changes. The 24 Plan II and Plan III sessions of 2 December 2026 were run before the correction and are reported as such in the paper.
+
+Also added on 3 December 2026, outside the platform files:
+
+- `analysis/human_lag.py` and `analysis/accounting_lw.py` with `analysis/tables_accounting.py`: the two analyses of Section 8 of the paper. The first converts the falling, flat and rising regimes of Stöckl, Huber and Kirchler (2015) into currency and fits the self-weight of the belief recursion to one of them; it uses published numbers only. The second splits the mispricing of a pair of mirror markets into the part that changes sign with the direction of the value and the part that does not, from the sessions of `replication/batch_markets.js`, which now also runs the three payoff-consistent markets under other endowments (`--variants`).
+- a plan for sessions with a second provider's model, `replication/BRIEF_DEEPSEEK.md`, with its grid (`grids/d12_free_deepseek.json`, written by `analysis/make_deepseek_grids.py`), a consensus treatment of the free-price arm and a provider option in `replication/run_session_llm.js`, and the analysis that goes with it (`analysis/tables_deepseek.py`). **No session of this grid has been run.** The analysis was tested on sessions with a planted answer (`replication/make_mock_sessions.js`).
+- a spending cap that is enforced before every request, with a ledger beside the driver (`replication/batch_llm.js`; see `replication/NO_PAID_RUNS`).
+
 ## What was not run
 
 The remaining sessions of the language-model plan. Any human session. The single sessions with language-model traders of April 2026, reported in the paper as such, were not repeated on the engine of that date.

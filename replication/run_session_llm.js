@@ -87,18 +87,22 @@ const RUNNER_HASH = sha256(['run_session_llm.js', 'free_markets.js', 'run_sessio
    variant 'lab'   the wording of a laboratory experiment
    variant 'plain' the same rules without the words "laboratory", "experiment" or "participant"
    ------------------------------------------------------------------- */
-function freeSystem(T, nOthers, variant) {
+function freeSystem(T, nOthers, variant, consensus) {
   const plain = variant === 'plain';
   const who = plain ? 'traders' : 'participants';
   const one = plain ? 'trader' : 'participant';
   const first = plain ? 'You are a trader in a small market.' : 'You are a participant in a laboratory experiment on asset markets.';
+  // The 'consensus' treatment adds one paragraph and changes nothing else (see BRIEF_DEEPSEEK.md).
+  const shown = consensus
+    ? `\n\nWhat the others think. With every answer each ${one} states a value for a share (see "How to answer"). From the second period of a round on, you are shown the average of the values that five of the other ${who}, drawn at random for you, stated in the period before.`
+    : '';
   return `${first}
 
 The market. You and ${nOthers} other ${who} trade shares of one asset for cash. A session has several rounds, and a round has ${T} trading periods. In every period each ${one} may submit one order for one share: an offer to buy at a price of your choice, an offer to sell at a price of your choice, or no order. All ${who} decide at the same time, and the orders are then processed one at a time in random order. A buy order trades at once if its price is at or above the lowest sell offer waiting in the book, and a sell order trades at once if its price is at or below the highest buy offer waiting in the book; the trade takes place at the price of the order that was already waiting. An order that does not trade waits in the book until the end of the period, when all unfilled orders are removed. You cannot pay more cash than you have, and you cannot sell a share you do not have.
 
 Dividends and value. After each period every share pays or costs its holder an amount in cash, as described under "The asset". The description also says what a share is worth after the last period of a round. The fundamental value of a share in a period is what a share held from that period to the end of the round brings on average: the amounts still to be paid or charged, plus what is paid for the share after the last period. It is given to you for every period. Every ${one} receives the same information about the asset.
 
-Your goal. Your earnings from a round are the cash you hold when the round ends, including anything you are paid for your shares after the last period. You want your earnings to be as high as possible. At the start of every round your cash and your shares are set back to your starting endowment.
+Your goal. Your earnings from a round are the cash you hold when the round ends, including anything you are paid for your shares after the last period. You want your earnings to be as high as possible. At the start of every round your cash and your shares are set back to your starting endowment.${shown}
 
 How to answer. Give your decision in exactly this format and nothing else:
 Reason: <two or three sentences>
@@ -150,6 +154,10 @@ function parseFree(raw) {
    llm      { plan: 'II'|'III', arm: 'coded'|'free', model, apiKey,
               market? ('falling'|'flat'|'rising'; free arm only, default 'falling'),
               promptVariant? ('lab'|'plain'; free arm only, default 'lab'),
+              consensus? (true: each trader is shown the average of the values the others stated in
+                          the period before; free arm only, default false),
+              provider? ('openai' default | 'deepseek'; selects the platform's provider entry),
+              extraBody? (object merged into the request body),
               endpoint?, temperature? (undefined = as coded, 0.4; null = not sent),
               maxTokens? (undefined = as coded, 1024), maxRetries?,
               mock? (function(system, user) -> string; no network) }
@@ -163,6 +171,10 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
   const variant = free ? (llm.promptVariant || 'lab') : null;
   if (free && !MARKETS.includes(marketKind)) throw new Error('market must be one of ' + MARKETS.join(', '));
   if (free && variant !== 'lab' && variant !== 'plain') throw new Error('promptVariant must be lab or plain');
+  const consensus = free && llm.consensus === true;
+  if (llm.consensus && !free) throw new Error('consensus is a treatment of the free arm');
+  const provider = llm.provider || 'openai';
+  if (provider !== 'openai' && provider !== 'deepseek') throw new Error('provider must be openai or deepseek');
   // The free arm states the payoff rule and needs an asset whose fundamental value is the value of a
   // share under that rule: the three markets of free_markets.js. The configuration's asset is
   // Linear Declining (the falling market is that asset; the other two replace it).
@@ -183,7 +195,19 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
 
   /* ---- what the context needs for ai.js ---- */
   const usageByPrompt = new Map();
-  const totals = { requests: 0, httpErrors: 0, promptTokens: 0, cachedTokens: 0, completionTokens: 0, reasoningTokens: 0 };
+  const totals = { requests: 0, httpErrors: 0, promptTokens: 0, cachedTokens: 0, completionTokens: 0, reasoningTokens: 0, reasoningContent: 0, refusedByCap: 0 };
+  const servedModels = {}, fingerprints = {};
+  // A budget shared by every session of a batch (optional): { cap, spent, reserved, refused, priceIn,
+  // priceCached, priceOut, onSpend(usd) }, prices in dollars per million tokens. A request is not sent
+  // when what has been spent, what the requests in flight could cost at most, and what this request
+  // could cost at most would together pass the cap. A request whose fate is unknown (time-out, network
+  // error) is counted at its worst case.
+  const budget = shared.budget || null;
+  const costOfUsage = (u) => {
+    const hit = (u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || u.prompt_cache_hit_tokens || u.cached_tokens || 0;
+    const fresh = Math.max(0, (u.prompt_tokens || 0) - hit);
+    return (fresh * budget.priceIn + hit * budget.priceCached + (u.completion_tokens || 0) * budget.priceOut) / 1e6;
+  };
   const statusCounts = {};
   const dropTemperature = llm.temperature === null;
   ctxVm.setTimeout   = setTimeout;
@@ -195,7 +219,22 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
       const j = JSON.parse(body);
       userPrompt = j.messages && j.messages[1] && j.messages[1].content;
       if (dropTemperature && 'temperature' in j) { delete j.temperature; body = JSON.stringify(j); }
+      if (typeof llm.onRequest === 'function') llm.onRequest(String(url), j);   // for tests: address and body as sent
     } catch (e) { /* leave the body as it is */ }
+    let worst = 0;
+    if (budget) {
+      let chars = body ? body.length : 0, maxOut = 1024;
+      try { const jb = JSON.parse(body); chars = jb.messages.reduce((x, m) => x + String(m.content).length, 0); maxOut = jb.max_tokens || jb.max_completion_tokens || maxOut; } catch (e) { /* keep the defaults */ }
+      worst = (Math.ceil(chars / 2) * budget.priceIn + maxOut * budget.priceOut) / 1e6;
+      if (!(budget.spent + budget.reserved + worst <= budget.cap)) {
+        budget.refused++; totals.refusedByCap++;
+        const err = new Error('spend cap reached: request not sent');
+        err.status = 402;               // not retried by ai.js
+        throw err;
+      }
+      budget.reserved += worst;
+    }
+    const settle = (usd) => { if (budget) { budget.reserved -= worst; budget.spent += usd; if (usd > 0 && typeof budget.onSpend === 'function') budget.onSpend(usd); worst = 0; } };
     totals.requests++;
     if (llm.mock) {
       const j = JSON.parse(body);
@@ -203,6 +242,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
       const usage = { prompt_tokens: Math.ceil((j.messages[0].content.length + j.messages[1].content.length) / 4), completion_tokens: Math.ceil(text.length / 4) };
       totals.promptTokens += usage.prompt_tokens; totals.completionTokens += usage.completion_tokens;
       if (userPrompt) usageByPrompt.set(userPrompt, usage);
+      settle(budget ? costOfUsage(usage) : 0);
       return {
         ok: true, status: 200, headers: { get: () => null },
         json: async () => ({ choices: [{ message: { content: text } }], usage }),
@@ -211,16 +251,25 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
     }
     const ac = new AbortController();
     const timer = setTimeout(() => ac.abort(), llm.timeoutMs || 180000);
+    let settled = false;
     try {
       const res = await fetch(url, Object.assign({}, init, { body, signal: ac.signal }));
       statusCounts[res.status] = (statusCounts[res.status] || 0) + 1;
-      if (!res.ok) { totals.httpErrors++; return res; }
+      if (!res.ok) { totals.httpErrors++; settle(0); settled = true; return res; }
       const text = await res.text();
       let j = null;
       try { j = JSON.parse(text); } catch (e) { /* handled by the caller */ }
+      { const w = worst; settle(budget ? (j && j.usage ? costOfUsage(j.usage) : w) : 0); settled = true; }
+      if (j) {
+        if (j.model) servedModels[j.model] = (servedModels[j.model] || 0) + 1;
+        if (j.system_fingerprint) fingerprints[j.system_fingerprint] = (fingerprints[j.system_fingerprint] || 0) + 1;
+        const msg = j.choices && j.choices[0] && j.choices[0].message;
+        if (msg && typeof msg.reasoning_content === 'string' && msg.reasoning_content.length) totals.reasoningContent++;
+      }
       if (j && j.usage) {
         const u = j.usage;
-        const cached = (u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || 0;
+        // OpenAI reports cached prompt tokens under prompt_tokens_details, DeepSeek also as prompt_cache_hit_tokens
+        const cached = (u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || u.prompt_cache_hit_tokens || 0;
         const reasoning = (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
         totals.promptTokens += u.prompt_tokens || 0;
         totals.cachedTokens += cached;
@@ -233,6 +282,9 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
         json: async () => { if (!j) throw new Error('response is not JSON'); return j; },
         text: async () => text,
       };
+    } catch (e) {
+      if (!settled) { const w = worst; settle(w); settled = true; }   // sent, fate unknown: counted at the worst case
+      throw e;
     } finally {
       clearTimeout(timer);
     }
@@ -241,12 +293,14 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
   const AI = vm.runInContext('AI', ctxVm);
 
   const aiConfig = {
-    provider: 'openai',
+    provider,
     apiKey:   llm.mock ? 'mock' : llm.apiKey,
-    endpoint: llm.endpoint || OPENAI_ENDPOINT,
+    // openai: the provider's own address in place of the platform's proxy; deepseek: the platform's entry
+    endpoint: llm.endpoint || (provider === 'openai' ? OPENAI_ENDPOINT : AI.getDefaultEndpoint(provider)),
     model:    llm.model,
     maxRetries: Number.isFinite(llm.maxRetries) ? llm.maxRetries : 12,
   };
+  if (llm.extraBody && typeof llm.extraBody === 'object') aiConfig.extraBody = llm.extraBody;
   if (llm.temperature != null) aiConfig.temperature = llm.temperature;
   if (llm.maxTokens != null)   aiConfig.maxTokens   = llm.maxTokens;
 
@@ -302,9 +356,30 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
     /* ---- the 'free' arm replaces the prompt builder and the order rule ---- */
     if (free) {
       const K = mk.buyBack(T);
+      // Values stated in each period, by round, period and trader: the source of the consensus line.
+      // Only values that count in the outcomes enter (a usable answer with a value of zero or more).
+      const statedValues = {};
+      // The number of the consensus line: the mean of the values that five of the other traders, drawn
+      // at random, stated in the period before (all of them if fewer than five stated one), rounded to
+      // a whole cent. The draw is seeded by session, round, period and trader and does not depend on
+      // any answer. It is computed in every free-arm session; under the consensus treatment it is
+      // shown, otherwise it is only stored (the placebo of the analysis).
+      const K_SUBSET = 5;
+      const drawConsensus = (round, prevPeriod, selfId, fvPrev, scale) => {
+        const m = statedValues[round] && statedValues[round][prevPeriod];
+        if (!m) return null;
+        const ids = Object.keys(m).map(Number).filter((id) => id !== selfId && Number.isFinite(m[id])).sort((x, y) => x - y);
+        if (!ids.length) return null;
+        const rnd = g.makeRNG(((cfg.seed >>> 0) ^ Math.imul(round, 0x9E3779B1) ^ Math.imul(prevPeriod, 0x85EBCA6B) ^ Math.imul(selfId + 1, 0xC2B2AE35) ^ 0xC0115E15) >>> 0);
+        for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+        const pick = ids.slice(0, K_SUBSET).sort((x, y) => x - y);
+        const vals = pick.map((id) => m[id]);
+        const mean = vals.reduce((x, y) => x + y, 0) / vals.length;
+        return { ids: pick, n: vals.length, mean, shown: Math.round(mean), far: vals.filter((x) => Math.abs(x - fvPrev) > 0.25 * scale).length };
+      };
       AI.getPlanBeliefs = async function (agents, mkt, conf, aiCfg) {
         const list = Object.values(agents).filter((a) => a && a.type === 'utility');
-        const system = freeSystem(conf.periods, list.length - 1, variant);
+        const system = freeSystem(conf.periods, list.length - 1, variant, consensus);
         const round = mkt.round, periodNow = mkt.period;
         const fvAt = (p) => mkt.fundamentalValue(p);
         const lastTradeOf = (r, p) => {
@@ -313,7 +388,9 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
           return last;
         };
         const fvTable = [];
-        for (let p = 1; p <= conf.periods; p++) fvTable.push(`p${p} ${fmt0(fvAt(p))}`);
+        let fvSum = 0;
+        for (let p = 1; p <= conf.periods; p++) { fvTable.push(`p${p} ${fmt0(fvAt(p))}`); fvSum += fvAt(p); }
+        const fvScale = fvSum / conf.periods;
         const soFar = [], divs = [];
         for (let p = 1; p < periodNow; p++) soFar.push(`p${p} ${fmt0(lastTradeOf(round, p))}`);
         for (const d of mkt.dividendHistory) if (d.round === round && d.period < periodNow) divs.push(`p${d.period} ${fmt0(d.value)}`);
@@ -344,6 +421,15 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
           } else {
             L.push('- No period has been played yet in this round.');
           }
+          const cons = periodNow > 1 ? drawConsensus(round, periodNow - 1, a.id, fvAt(periodNow - 1), fvScale) : null;
+          if (consensus && periodNow > 1) {
+            const whoPl = variant === 'plain' ? 'traders' : 'participants';
+            L.push(cons
+              ? `- Average of the values that ${cons.n === K_SUBSET ? 'five' : cons.n} of the other ${whoPl}, drawn at random, stated in period ${periodNow - 1}: ${cons.shown} cents.`
+              : `- No average is available for period ${periodNow - 1}.`);
+          }
+          // what is kept with the call: whether the line was shown, the number, and what it was made of
+          const consRec = periodNow > 1 ? (cons ? { shown: consensus, value: cons.shown, mean: cons.mean, n: cons.n, ids: cons.ids, far: cons.far } : { shown: consensus, value: null, n: 0 }) : null;
           L.push('- The order book is empty at the start of every period.', '');
           L.push('Your earlier rounds in this market');
           if (exp <= 0) {
@@ -369,13 +455,18 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
             a.lastLLMResponse = raw;
             const parsed = parseFree(raw);
             const c = recByPrompt.get(user);
-            if (c) c.parsed = parsed;
+            if (c) { c.parsed = parsed; c.consensus = consRec; }
+            if (parsed && parsed.usable && Number.isFinite(parsed.value) && parsed.value >= 0) {
+              ((statedValues[round] = statedValues[round] || {})[periodNow] = statedValues[round][periodNow] || {})[a.id] = parsed.value;
+            }
             // An answer without an action, or a BUY/SELL without a price, is no decision: the trader
             // holds, and the answer is counted as unusable (not as a choice to hold).
             if (!parsed || !parsed.usable) return null;
             return { id: a.id, entry: { free: true, action: parsed.action, price: parsed.price, value: parsed.value, reason: parsed.reason } };
           } catch (err) {
             a.lastLLMResponse = '[error] ' + (err.message || err);
+            const c = recByPrompt.get(user);
+            if (c) c.consensus = consRec;
             return null;
           }
         });
@@ -546,7 +637,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
       else noQuote++;
     }
     Object.assign(row, {
-      plan: llm.plan, arm: llm.arm, model: llm.model, market: marketKind, promptVariant: variant,
+      plan: llm.plan, arm: llm.arm, model: llm.model, market: marketKind, promptVariant: variant, consensus: consensus ? 1 : 0,
       llmCalls: b.calls, llmAnswered: b.answered, llmErrors: b.errors, llmNoParse: b.noParse, llmIncomplete: b.incomplete,
       // requests that gave no decision: no answer, no action in the answer, or an order without a price
       llmUnusable: b.errors + b.noParse + b.incomplete, llmValueMissing: b.valueMissing, llmTruncated: b.truncated,
@@ -587,8 +678,8 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
   res.meta.codeHashLLM = codeHashLLM;
   res.meta.aiFileHash  = P.hashes['js/ai.js'];
   res.meta.runnerHash  = RUNNER_HASH;
-  res.meta.llm = { plan: llm.plan, arm: llm.arm, market: marketKind, promptVariant: variant, model: llm.model, endpoint: llm.mock ? 'mock' : aiConfig.endpoint, temperature: llm.temperature === null ? 'not sent' : (llm.temperature != null ? llm.temperature : 'as coded (0.4)'), maxTokens: llm.maxTokens != null ? llm.maxTokens : 'as coded (1024)', maxRetries: aiConfig.maxRetries, buyBack: free ? mk.buyBack(T) : null };
-  res.meta.usage = Object.assign({}, totals, { statusCounts });
+  res.meta.llm = { plan: llm.plan, arm: llm.arm, market: marketKind, promptVariant: variant, consensus, provider, extraBody: aiConfig.extraBody || AI.getProvider(provider).extraBody || null, model: llm.model, endpoint: llm.mock ? 'mock' : aiConfig.endpoint, temperature: llm.temperature === null ? 'not sent' : (llm.temperature != null ? llm.temperature : 'as coded (0.4)'), maxTokens: llm.maxTokens != null ? llm.maxTokens : 'as coded (1024)', maxRetries: aiConfig.maxRetries, buyBack: free ? mk.buyBack(T) : null };
+  res.meta.usage = Object.assign({}, totals, { statusCounts, servedModels, fingerprints });
   delete res.market; delete res.logger; delete res.engine;
   return { config: res.config, meta: res.meta, rounds: res.rounds, periods: res.periods, trades, system: systemPromptSeen, calls };
 }

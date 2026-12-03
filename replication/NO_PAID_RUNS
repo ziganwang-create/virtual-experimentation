@@ -3,7 +3,15 @@ Paid runs are switched off.
 batch_llm.js refuses to start a run with a real model while this file exists, and stops before it
 reads any key. Mock runs (no network, no cost) are not affected.
 
+One exception: a grid that is named, with a cap in US dollars, in the local file
+paid_run_approvals.json beside this one (never committed). The driver then requires --max-usd at or
+below that cap, with the prices, and stops starting sessions when the estimated cost of the grid
+reaches it. Format:
+
+  { "approvals": [ { "grid": "d1_free_deepseek", "maxUsd": 3.6, "approvedOn": "2026-12-03", "note": "..." } ] }
+
 A run with a real model sends requests to a paid API. The language-model runs of the paper were
-stopped on 2 December 2026, for cost. In the author's working copy this file is not to be deleted
-unless he himself asks for paid runs again and names an amount. Anyone else who wants to repeat the
-sessions deletes it in their own copy, supplies their own key and sets a cap with --max-usd.
+stopped on 2 December 2026, for cost. In the author's working copy this file is not to be deleted,
+and an entry is added to paid_run_approvals.json only after he himself has approved that grid and
+its amount. Anyone else who wants to repeat the sessions deletes this file in their own copy,
+supplies their own key and sets a cap with --max-usd.
