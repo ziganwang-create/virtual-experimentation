@@ -1,0 +1,19 @@
+arm,market,seed,models,fingerprints,reasoningTokens,reasoningContent,refusedByCap,requests,promptTokens,cachedTokens,completionTokens
+consensus,falling,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,830540,306944,65937
+consensus,falling,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,833353,409600,67027
+consensus,falling,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,832805,409600,65854
+free,falling,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,775340,205056,64766
+free,falling,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,775301,409856,65380
+free,falling,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,768264,410752,66144
+consensus,flat,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,838423,307200,62459
+consensus,flat,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,838695,409600,63134
+consensus,flat,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,838224,409600,63028
+free,flat,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,775610,204800,62942
+free,flat,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,774801,409728,62580
+free,flat,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,771166,409984,62368
+consensus,rising,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,843984,307200,66053
+consensus,rising,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,852089,409600,68229
+consensus,rising,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,850827,409600,67284
+free,rising,1,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,792618,204800,65192
+free,rising,2,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,792008,409728,66010
+free,rising,3,"{""deepseek-flash"": 800}","{""bc19ba97cbe016479903222bb1578db6"": 800}",0,0,0,800,799172,409984,65861

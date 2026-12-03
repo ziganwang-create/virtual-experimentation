@@ -55,6 +55,37 @@ const { makeMarket, MARKETS } = require('./free_markets');
 const AI_FILE = path.join(PLATFORM_DIR, 'js', 'ai.js');
 const OPENAI_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 
+/* Transport for real requests: node:https with one keep-alive agent for the process. It returns the few
+   fields of a fetch response that the caller uses. An error carries requestSent: false when the request
+   had not been written to the socket (connection refused, timed out or reset before the body left), so
+   that the caller can tell a request the provider never saw from one whose answer was lost. */
+const https = require('https');
+const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 64 });
+function httpsPost(url, init, signal) {
+  return new Promise((resolve, reject) => {
+    let sent = false, done = false;
+    const fail = (err) => { if (done) return; done = true; err.requestSent = sent; reject(err); };
+    const req = https.request(url, { method: init.method || 'POST', headers: init.headers || {}, agent: httpsAgent }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('error', fail);
+      res.on('end', () => {
+        if (done) return; done = true;
+        const text = Buffer.concat(chunks).toString('utf8');
+        const status = res.statusCode || 0;
+        resolve({ ok: status >= 200 && status < 300, status, headers: { get: (k) => { const v = res.headers[String(k).toLowerCase()]; return v == null ? null : String(v); } }, text: async () => text });
+      });
+    });
+    req.on('finish', () => { sent = true; });
+    req.on('error', fail);
+    if (signal) {
+      const onAbort = () => { const e = new Error('request abandoned after the time limit'); e.name = 'AbortError'; req.destroy(e); };
+      if (signal.aborted) onAbort(); else signal.addEventListener('abort', onAbort, { once: true });
+    }
+    req.end(init.body);
+  });
+}
+
 /* A limiter shared by every session of the process: at most `max` requests in flight. */
 class Limiter {
   constructor(max) { this.max = max; this.active = 0; this.queue = []; }
@@ -253,7 +284,7 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
     const timer = setTimeout(() => ac.abort(), llm.timeoutMs || 180000);
     let settled = false;
     try {
-      const res = await fetch(url, Object.assign({}, init, { body, signal: ac.signal }));
+      const res = await httpsPost(url, Object.assign({}, init, { body }), ac.signal);
       statusCounts[res.status] = (statusCounts[res.status] || 0) + 1;
       if (!res.ok) { totals.httpErrors++; settle(0); settled = true; return res; }
       const text = await res.text();
@@ -283,7 +314,10 @@ async function runSessionLLM(userConfig, llm, shared = {}) {
         text: async () => text,
       };
     } catch (e) {
-      if (!settled) { const w = worst; settle(w); settled = true; }   // sent, fate unknown: counted at the worst case
+      // never written to the socket: the provider did not see it, nothing to pay; sent with its fate
+      // unknown: counted at the worst case
+      if (!settled) { const w = (e && e.requestSent === false) ? 0 : worst; settle(w); settled = true; }
+      if (e && e.requestSent === false) totals.notSent = (totals.notSent || 0) + 1;
       throw e;
     } finally {
       clearTimeout(timer);

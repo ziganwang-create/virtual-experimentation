@@ -56,6 +56,9 @@ Written by `analysis/tables_llm.py` from the session files of `replication/batch
 - `llm_free_quotes.csv`: submitted bids and asks against the fundamental value.
 - `llm_flags.csv`: one row per session with a model: requests, requests without a usable answer, answers cut off by the length limit.
 
+- `deepseek_sessions.csv`, `deepseek_paired.csv`, `deepseek_weight.csv`, `deepseek_readings.csv`, `deepseek_served.csv`: the eighteen sessions with a second provider's model (`analysis/tables_deepseek.py`; definitions in `replication/BRIEF_DEEPSEEK.md`): outcomes by arm, market, seed and round; the consensus arm minus the baseline arm, paired by seed; the weight on the number shown with its placebo; the reading of each market by the rules fixed in advance; the model names and fingerprints returned.
+- `llm_heterogeneity.csv`, `llm_heterogeneity_same_seat.csv`, `llm_disagreement_trade.csv` and the same three with the prefix `deepseek_`: disagreement among traders of one model (share of periods in which all ten state the same value, persistence and spread of far answers, what in a trader's situation goes with them, whether the same seat errs under another model) and its link with trade (share of periods with a trade with and without disagreement, stated values of buyer and seller, trade price against the value).
+
 These numbers come from 2 to 11 sessions per cell and have not been checked by an independent reader.
 
 ## Measures

@@ -1,0 +1,13 @@
+tag,market,periods,periods_with_disagreement,trade_share_when_disagree,trade_share_when_agree,trades,mean_price_rd,buyer_value_above_seller,buyer_value_equal_seller,mean_buyer_value_rd,mean_seller_value_rd
+free_full,falling,399,0,,5.013,20,0,0,100,0,0
+free_full,flat,396,0,,0,0,,,,,
+free_full,rising,396,5.303,47.62,21.87,114,0.3843,9.649,90.35,0.919,0
+free_mini,falling,876,28.31,0.4032,2.707,18,0,0,100,0,0
+free_mini,flat,874,1.945,0,0.2334,2,0,0,100,0,0
+free_mini,rising,794,82.87,16.26,7.353,129,-8.446,71.65,27.56,11.59,-28.74
+free_nano,falling,476,0,,3.992,20,0,0,100,0,0
+free_nano,flat,476,0.2101,100,3.368,17,0,0,100,0,0
+free_nano,rising,396,12.37,30.61,6.628,40,3.333,30,70,24.52,-3.571
+free_plain,falling,476,0.6303,0,12.26,59,0,0,100,0,0
+free_plain,flat,476,0.2101,0,2.105,10,-0.2,0,100,0,0
+free_plain,rising,476,14.92,39.44,9.63,73,7.202,23.29,76.71,18.13,-1.826

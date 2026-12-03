@@ -1,0 +1,4 @@
+market,sessions,diff_valueRD_by_seed,diff_valueRD_no_twice_by_seed,weight_net_of_placebo_by_seed,reading_of_the_shift,reading_of_the_weight
+falling,3,-0.02 / 0.06 / 0.09,-0.02 / 0.06 / 0.09,-0.59 / -0.00 / -0.03,no shift: in every session the stated value of the consensus arm is within the margin of its baseline twin,weight net of the placebo between the margins or not of one kind across sessions
+flat,3,0.00 / 0.00 / 0.00,0.00 / 0.00 / 0.00,n.d. / n.d. / n.d.,no shift: in every session the stated value of the consensus arm is within the margin of its baseline twin,"weight not defined in at least one session (every trader was shown the same number, or too few answers)"
+rising,3,0.04 / -0.19 / 0.25,0.04 / -0.19 / 0.25,-0.17 / -0.34 / -0.03,no shift: in every session the stated value of the consensus arm is within the margin of its baseline twin,weight net of the placebo between the margins or not of one kind across sessions

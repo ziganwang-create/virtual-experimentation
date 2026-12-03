@@ -5,7 +5,7 @@
      node batch_llm.js <grid.json> --out <dir> --key-file <file>
           [--parallel 8] [--in-flight 32]
           [--max-usd 50 --price-in 0.20 --price-cached 0.02 --price-out 1.25]
-          [--only <cell-name-substring>] [--mock]
+          [--only <cell-name-substring>] [--limit <n>] [--mock]
 
    Grid file:
      { "name": "...", "seeds": {"from": 1, "to": 20},
@@ -60,7 +60,7 @@ const { loadPlatform, PLATFORM_DIR } = require('./engine_loader');
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
 function parseArgs(argv) {
-  const a = { grid: null, out: null, keyFile: null, parallel: 8, inFlight: 32, maxUsd: null, priceIn: null, priceCached: null, priceOut: null, estSessionUsd: null, only: null, mock: false };
+  const a = { grid: null, out: null, keyFile: null, parallel: 8, inFlight: 32, maxUsd: null, priceIn: null, priceCached: null, priceOut: null, estSessionUsd: null, only: null, limit: null, mock: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--out') a.out = argv[++i];
@@ -73,6 +73,7 @@ function parseArgs(argv) {
     else if (k === '--price-out') a.priceOut = +argv[++i];
     else if (k === '--est-session-usd') a.estSessionUsd = +argv[++i];
     else if (k === '--only') a.only = argv[++i];
+    else if (k === '--limit') a.limit = +argv[++i];           // start at most this many sessions now
     else if (k === '--mock') a.mock = true;
     else if (!a.grid) a.grid = k;
     else throw new Error('unknown argument ' + k);
@@ -284,6 +285,7 @@ function makeMatchedMock(shares, perRound) {
         if (budget.refused > 0 || inFlight === 0) stopFor(`the spending cap of $${a.maxUsd} on the grid leaves no room for another session (spent $${budget.spent.toFixed(4)}, requests refused ${budget.refused})`);
         return;
       }
+      if (a.limit != null && next >= a.limit) return;
       const i = next++;
       if (i >= todo.length) return;
       const t = todo[i];

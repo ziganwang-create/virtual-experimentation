@@ -98,3 +98,17 @@ A reviewer who had seen no result read the first draft of this brief and the cod
 - The values that enter the number are those that count in the outcomes. The number stored is the number shown. The line for a period without values no longer says that nobody stated one.
 - The spending cap did not hold in the first draft: a first wave of sessions started before any cost was known, a price that was not a number switched the cap off, and spending was forgotten on a restart. The cap is now checked before every request, prices must be positive numbers, and a ledger keeps the count.
 - The grid with the platform's own Plan III was dropped: with one session per asset and a matched chooser built from the same session, agreement is close to built in.
+
+## Run on 3 December 2026 (added after the run)
+
+All eighteen sessions were run, in the order of their seeds with the two arms side by side: 14,400 requests, every one answered, none with reasoning tokens or reasoning content, none cut off, no session set aside, no request refused by the cap. The provider returned the model name `deepseek-flash` and one system fingerprint throughout.
+
+Three things happened that the plan does not describe.
+
+- A first attempt stopped before any session was complete. On the machine used, Node's global `fetch` timed out on most first connections to the provider, and the runner counted each failed attempt at its worst-case cost. The runner now sends real requests through `node:https` with a keep-alive agent, and a request that was never written to the socket is counted at zero. The requests themselves are unchanged. A few hundred requests of that attempt did reach the provider; their answers were not kept, because a session is stored only when it ends.
+- With the average shown there are fewer trades in eight of the nine pairs of sessions. Trades per round were not an outcome for Q2; the paper reports this as an observation.
+- The analysis of where disagreement comes from (`analysis/heterogeneity_llm.py`, `analysis/disagreement_trade.py`) was written after the answers of 2 December had been read.
+
+Readings by the rules above. Q1: the baseline arm is at the value in all three markets (every session within 0.5 percentage point), with no answer counted twice and between none and 12 trades per round. Q2: "no shift" in all three markets (paired differences between -0.19 and +0.25 point); the net weight is not defined in the flat market and is between -0.59 and 0.00 in the others, which the rule leaves unclassified.
+
+No reader other than the author of the scripts has recomputed these numbers.

@@ -240,8 +240,8 @@ def tex(s, p, w, served, path):
           r"\item Ten traders, four rounds of twenty periods, half of the traders replaced before round 4; seeds 1 to 3, the same in both arms. Model as returned by the provider: "
           + ", ".join(r"\texttt{" + m.replace("_", r"\_") + "}" for m in models) + r". ``Stated value'' is the mean difference between the stated value and the fundamental value over the four rounds, divided by the mean fundamental value. ``At the value'' is the share of stated values within one per cent of the mean value of the fundamental value of the period. ``Counted twice'' is the share of stated values equal, within a cent, to the fundamental value plus or minus the expected payments still to come. In the second arm each trader is shown, from the second period of a round on, the average of the values that five of the other traders, drawn at random, stated in the period before; in the baseline arm the same number is drawn and stored but not shown. The weight is the coefficient on that number in a regression of the stated value on it and on the trader's own value of the period before, all three measured from the fundamental value and demeaned within session, round and period, without the stated values more than 25 per cent of the mean value away from the fundamental value; the entry is the consensus arm minus the baseline arm, and ``n.d.'' means that every trader of every period was shown the same number. No interval is given for a cell of three sessions. Source: \texttt{d12\_free\_deepseek} session files.",
           r"\end{tablenotes}", r"\end{threeparttable}", r"\end{table}"]
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(L) + "\n")
+    from common import write
+    write(path, L)
 
 
 def main():
