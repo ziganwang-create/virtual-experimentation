@@ -100,6 +100,24 @@ const AI = {
       ],
       default: 'claude-sonnet-4-7',
     },
+    // DeepSeek speaks the OpenAI chat-completions format and is called
+    // through `_callOpenAI`. Thinking mode is on by default at the
+    // provider and makes `temperature` ineffective, so it is switched
+    // off here: a trader's per-period answer is one short action line.
+    // The endpoint is the provider's own (no proxy). Model names and
+    // the thinking switch are those of the provider's documentation of
+    // December 2026; no TPM figure is published, so none is shown.
+    deepseek: {
+      label: 'DeepSeek',
+      endpoint: 'https://api.deepseek.com/chat/completions',
+      keyPlaceholder: 'sk-...',
+      models: [
+        { id: 'deepseek-flash',  label: 'DeepSeek Flash' },
+        { id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro' },
+      ],
+      default: 'deepseek-flash',
+      extraBody: { thinking: { type: 'disabled' } },
+    },
   },
 
   /** Render a TPM integer as "30K" / "2M" for dropdown labels. */
@@ -131,9 +149,13 @@ const AI = {
 
   /* ---- Provider-specific call implementations ---- */
 
-  async _callOpenAI(cfg, system, prompt) {
-    const endpoint  = cfg.endpoint || this.getDefaultEndpoint('openai');
-    const model     = cfg.model    || this.getDefaultModel('openai');
+  // `providerKey` selects the defaults of an OpenAI-compatible provider
+  // ('openai' or 'deepseek'). A provider's `extraBody` and the caller's
+  // `cfg.extraBody` are merged into the request after the standard
+  // fields; with neither, the request is what it was before.
+  async _callOpenAI(cfg, system, prompt, providerKey = 'openai') {
+    const endpoint  = cfg.endpoint || this.getDefaultEndpoint(providerKey);
+    const model     = cfg.model    || this.getDefaultModel(providerKey);
     const maxTokens = cfg.maxTokens || 1024;
     const body = {
       model,
@@ -145,6 +167,8 @@ const AI = {
         { role: 'system', content: system },
         { role: 'user',   content: prompt },
       ],
+      ...(this.getProvider(providerKey).extraBody || {}),
+      ...(cfg.extraBody || {}),
     };
     const res = await fetch(endpoint, {
       method: 'POST',
@@ -156,11 +180,11 @@ const AI = {
     });
     if (!res.ok) {
       const text = await res.text().catch(() => '');
-      throw this._httpError('openai', res, text);
+      throw this._httpError(providerKey, res, text);
     }
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
-    if (typeof content !== 'string') throw new Error('ai.openai: no content');
+    if (typeof content !== 'string') throw new Error(`ai.${providerKey}: no content`);
     return content.trim();
   },
 
@@ -322,7 +346,26 @@ const AI = {
     const provider = cfg.provider || this.DEFAULT_PROVIDER;
     if (provider === 'gemini') return this._callGemini(cfg, system, prompt);
     if (provider === 'claude') return this._callClaude(cfg, system, prompt);
+    if (provider === 'deepseek') return this._callOpenAI(cfg, system, prompt, 'deepseek');
     return this._callOpenAI(cfg, system, prompt);
+  },
+
+  /* ---- Reference-value paths of completed rounds ----
+     Random Walk and Jump/Crash redraw their reference-value path every
+     round, and at the replacement boundary the asset itself can change.
+     `market.fundamentalValue(p)` always answers with the path of the
+     round in progress, so a history block built from it showed an
+     experienced trader, under the label of an earlier round, the path
+     of the current round, future periods included. `getPlanBeliefs`
+     therefore stores the path of the round in progress each time it
+     builds prompts, per market object, and the history block reads an
+     earlier round's path from that store. */
+  _fvPathStore: (typeof WeakMap === 'function') ? new WeakMap() : null,
+  _fvPathsOf(market) {
+    if (!this._fvPathStore || !market || typeof market !== 'object') return {};
+    let paths = this._fvPathStore.get(market);
+    if (!paths) { paths = {}; this._fvPathStore.set(market, paths); }
+    return paths;
   },
 
   /**
@@ -506,6 +549,22 @@ const AI = {
 
     // Previous reference price — last trade from prior period.
     const round        = market.round;
+
+    // Store the reference-value path of the round in progress, and read
+    // the paths of earlier rounds from the store (see `_fvPathsOf`).
+    // An earlier round whose path was never stored (no prompt was built
+    // in it) falls back to the old lookup.
+    const fvPaths = this._fvPathsOf(market);
+    {
+      const pathNow = [];
+      for (let p = 1; p <= periods; p++) pathNow.push(fvAtPeriod(p));
+      fvPaths[round] = pathNow;
+    }
+    const fvAtRoundPeriod = (r, p) => {
+      const path = fvPaths[r];
+      if (r !== round && path && Number.isFinite(path[p - 1])) return path[p - 1];
+      return fvAtPeriod(p);
+    };
     const prevTrades   = market.trades.filter(
       t => t.round === round && t.period < periodNow,
     );
@@ -550,7 +609,7 @@ const AI = {
         for (let p = 1; p <= periods; p++) {
           const tr = market.trades.filter(t => t.round === r && t.period === p);
           const last = tr.length ? tr[tr.length - 1].price : null;
-          const fvP  = fvAtPeriod(p);
+          const fvP  = fvAtRoundPeriod(r, p);
           if (p >= rStart) {
             pricePath.push(last != null ? last.toFixed(0) : '—');
             fvPath.push(Number.isFinite(fvP) ? fvP.toFixed(0) : '—');
@@ -567,13 +626,13 @@ const AI = {
         lines.push(`  - FV path (${pathLabel}):    ${fvPath.join(' / ')}`);
         lines.push(`  - Last-trade price path:        ${pricePath.join(' / ')}`);
         if (peakPeriod > 0 && peakPrice > -Infinity) {
-          const peakFV  = fvAtPeriod(peakPeriod);
+          const peakFV  = fvAtRoundPeriod(r, peakPeriod);
           const devPct  = peakFV > 0 ? Math.round((peakPrice - peakFV) / peakFV * 100) : 0;
           const devSign = devPct >= 0 ? '+' : '';
           lines.push(`  - Peak price: ${peakPrice.toFixed(0)} at p${peakPeriod} (FV then = ${Number.isFinite(peakFV) ? peakFV.toFixed(0) : '—'}, deviation ${devSign}${devPct}%)`);
         }
         if (lastSeenPrice != null) {
-          const fvEnd    = fvAtPeriod(periods);
+          const fvEnd    = fvAtRoundPeriod(r, periods);
           const closeDev = Number.isFinite(fvEnd) ? Math.round(lastSeenPrice - fvEnd) : 0;
           const sign = closeDev >= 0 ? '+' : '';
           lines.push(`  - Round-end last price: ${lastSeenPrice.toFixed(0)} (FV at p${periods} = ${Number.isFinite(fvEnd) ? fvEnd.toFixed(0) : '—'}; gap ${sign}${closeDev})`);
