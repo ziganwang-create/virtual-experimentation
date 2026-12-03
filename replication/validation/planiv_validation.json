@@ -1,0 +1,198 @@
+{
+ "pageUrl": "file:///D:/project/virtual-experimentation/lab/platform/index.html",
+ "date": "2026-12-03T13:12:56.518Z",
+ "browser": "Chrome/158.0.8127.91",
+ "cells": [
+  {
+   "cell": {
+    "name": "falling_given",
+    "seed": 1,
+    "market": "falling",
+    "valueGiven": true,
+    "consensus": false,
+    "variant": "lab",
+    "srr": 0.5
+   },
+   "identical": true,
+   "checks": {
+    "systemPrompt": true,
+    "requestCount": true,
+    "requestPresent": true,
+    "requestText": true,
+    "experience": true,
+    "answer": true,
+    "parsed": true,
+    "consensusRecord": true,
+    "trades": true
+   },
+   "firstDiff": null,
+   "requests": 800,
+   "trades": 148,
+   "noDecision": 50,
+   "newInRound4": 5,
+   "pageWallMs": 6271,
+   "appPlan": "IV",
+   "assetId": "linearDeclining",
+   "modelRequestsSeen": 800,
+   "exportHasPlanIV": true,
+   "pageErrors": [],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "blocked": [
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ]
+  },
+  {
+   "cell": {
+    "name": "rising_notgiven_consensus",
+    "seed": 2,
+    "market": "rising",
+    "valueGiven": false,
+    "consensus": true,
+    "variant": "lab",
+    "srr": 0.3
+   },
+   "identical": true,
+   "checks": {
+    "systemPrompt": true,
+    "requestCount": true,
+    "requestPresent": true,
+    "requestText": true,
+    "experience": true,
+    "answer": true,
+    "parsed": true,
+    "consensusRecord": true,
+    "trades": true
+   },
+   "firstDiff": null,
+   "requests": 800,
+   "trades": 143,
+   "noDecision": 43,
+   "newInRound4": 3,
+   "pageWallMs": 6274,
+   "appPlan": "IV",
+   "assetId": "freeRising",
+   "modelRequestsSeen": 800,
+   "exportHasPlanIV": true,
+   "pageErrors": [],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "blocked": [
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ]
+  },
+  {
+   "cell": {
+    "name": "flat_plain_consensus",
+    "seed": 3,
+    "market": "flat",
+    "valueGiven": true,
+    "consensus": true,
+    "variant": "plain",
+    "srr": 0.7
+   },
+   "identical": true,
+   "checks": {
+    "systemPrompt": true,
+    "requestCount": true,
+    "requestPresent": true,
+    "requestText": true,
+    "experience": true,
+    "answer": true,
+    "parsed": true,
+    "consensusRecord": true,
+    "trades": true
+   },
+   "firstDiff": null,
+   "requests": 800,
+   "trades": 158,
+   "noDecision": 36,
+   "newInRound4": 7,
+   "pageWallMs": 6486,
+   "appPlan": "IV",
+   "assetId": "freeFlat",
+   "modelRequestsSeen": 800,
+   "exportHasPlanIV": true,
+   "pageErrors": [],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "blocked": [
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+   ]
+  }
+ ],
+ "guards": {
+  "firstVisit": {
+   "provider": "deepseek",
+   "select": "deepseek"
+  },
+  "relayAddress": {
+   "running": false,
+   "status": "Not started: the page's built-in address for OpenAI ChatGPT is a relay (openai-20250719-f7491cbb.rootdirectorylab.com), not the provider's own, and the key would pass through it. Type the provider's own address into Endpoint, or choose DeepSeek, whose built-in address is the provider's."
+  },
+  "noKey": {
+   "running": false,
+   "status": "Plan IV requires an API key — enter one in the Plan IV panel."
+  },
+  "capTooLow": {
+   "running": false,
+   "status": "Not started: one session is 800 requests, about $0.27 at the prices entered, and the spending cap leaves $0.050. Raise the cap to run it."
+  },
+  "exportButton": {
+   "running": false,
+   "status": "Under Plan IV every session is paid for, so the ten-session run of the Export button is switched off. Run sessions one at a time with Start; their record can be downloaded in the Plan IV panel."
+  },
+  "modelRequestsSeen": 0,
+  "blocked": [
+   "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+   "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+   "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  ],
+  "pageErrors": []
+ },
+ "otherPlans": {
+  "planIII": {
+   "plan": "III",
+   "ctxPlan": "III",
+   "hasFreePlan": false,
+   "state": null,
+   "bodyClass": "extended plan-iii",
+   "tick": 1440,
+   "trades": 117,
+   "llmCalls": 810,
+   "llmParsed": 810,
+   "planIVPanelShown": false,
+   "asset": "linearDeclining"
+  },
+  "planI": {
+   "plan": "I",
+   "ctxPlan": "I",
+   "hasFreePlan": false,
+   "state": null,
+   "bodyClass": "extended plan-i",
+   "tick": 1440,
+   "trades": 5785,
+   "llmCalls": 0,
+   "llmParsed": 0,
+   "planIVPanelShown": false,
+   "asset": "linearDeclining"
+  },
+  "pageErrors": []
+ },
+ "allIdentical": true
+}

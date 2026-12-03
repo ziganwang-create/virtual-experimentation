@@ -337,6 +337,22 @@ Fundamental value at the start of period *t* of any round is
 `FV_t = dividendMean × (T − t + 1)` — a staircase from `FV_1 = 100` to
 `FV_T = 5` that resets at every round boundary.
 
+## Plan IV (added outside the original code, December 2026)
+
+`js/freeplan.js` adds a fourth plan to the page: language-model traders who state a value for a share
+and set the price of their own order, on three markets whose fundamental value is the value of what a
+share pays (falling, flat, rising). It is the page's version of the free arm of
+`../replication/run_session_llm.js`. It is loaded after `main.js` and works by wrapping functions of
+`App`, `Engine.prototype`, `AI`, `UtilityAgent.prototype`, `UI` and `window.fetch`; every wrapper passes
+the call through unchanged unless `App.plan === 'IV'` (the engine's own `ctx.plan` is then `'III'`, and
+`ctx.freePlan` holds the plan's state). Do not move this logic into the engine files: the headless
+runner hashes them, and the formula-trader output must stay byte-identical. After any change to
+`freeplan.js`, `index.html` or the wrapped functions, run `node ../replication/validate_planiv.js`
+(page against runner with a stand-in model; no network) and `node ../replication/validate_browser.js`.
+
+The built-in addresses of the OpenAI, Gemini and Claude entries in `ai.js` are relays on another domain,
+not the providers' own. Plan IV refuses to send a key to one of them unless the user typed the address.
+
 ## Companion directories
 
 - `latex/` — LaTeX source for the accompanying paper (has its own `README.md`).

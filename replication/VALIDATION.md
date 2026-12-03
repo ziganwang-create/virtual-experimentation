@@ -111,6 +111,37 @@ seed therefore depends on the visitor's browser version in the same way.
   (`cmp`, sha256 of `results/smoke_rounds.csv` = 97ef8c76…12ba9).
 - Inside the vm `Math.random` throws; no session has called it.
 
+## Plan IV on the page (added 3 December 2026)
+
+`node validate_planiv.js` tests the fourth plan of the page (`platform/js/freeplan.js`) against the free
+arm of `run_session_llm.js`, the runner of the paper's language-model sessions. The page is opened from
+disk in headless Chrome; requests to the model address are answered inside the test by a stand-in model
+whose answer depends only on the text of the request, and the runner is given the same stand-in. No
+request leaves the machine.
+
+| Session | Market | Value | Average of others | Wording | New traders in round 4 | Requests | Trades | Result |
+|---|---|---|---|---|---|---|---|---|
+| seed 1 | falling | given | not shown | laboratory | 5 | 800 | 148 | identical |
+| seed 2 | rising | withheld | shown | laboratory | 3 | 800 | 143 | identical |
+| seed 3 | flat | given | shown | plain | 7 | 800 | 158 | identical |
+
+"Identical" means equal on both sides: the system prompt; every request (round, period, trader,
+experience, full text); every answer and what was read from it; the record of the consensus line; every
+trade (tick, round, period, price, buyer, seller). The stand-in leaves out the action in about one answer
+in twenty and writes some labels in bold, so the no-decision path and the parser's tolerance are used
+(36 to 50 answers without a decision per session).
+
+Also checked: the first visit to the plan selects the provider whose built-in address is its own; a
+session is not started without a key, when the key would go to a built-in relay address, or when the
+spending cap cannot cover it, and no request is sent in those cases; the ten-session run of the Export
+button is refused; after a visit to Plan IV, a Plan III session (810 model calls answered by the stand-in)
+and a Plan I session run to their end with nothing of Plan IV attached; the only outside addresses the
+page asks for are the three files of the formula renderer. `validate_browser.js` was run again after the
+change: the same 22 sessions, the same summary, the same engine code hash as before.
+
+Not covered: a session with a provider's model from the page; browsers other than Chrome; a session
+stopped by the cap halfway (the stop is coded and was not provoked in the test).
+
 ## Not done
 
 - No fallback statistical comparison with the paper's single-session values was needed or run.

@@ -18,9 +18,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<!-- Umami page-view analytics. Cookieless, privacy-first; dashboard at
-     https://cloud.umami.is/share/MtURVJimHe1g6wJJ (read-only share). -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8945cf58-a894-4f1b-9f19-06a1f554beb8"></script>
 </head>
 <body>
 <header class="app-header">
@@ -42,12 +39,12 @@
       <button class="nav-tab"        data-tab="architecture" role="tab">Architecture</button>
       <button class="nav-tab"        data-tab="glossary"     role="tab">Glossary</button>
       <button class="nav-tab"        data-tab="slides"       role="tab">Slides</button>
-      <a class="nav-tab" href="https://cloud.umami.is/share/MtURVJimHe1g6wJJ" target="_blank" rel="noopener" role="tab">Analytics</a>
     </div>
     <div class="plan-switch" role="group" aria-label="Research plan">
       <button class="plan-btn active" data-plan="I" title="Plan I — algorithm-only. Each utility agent's prior equals the current fundamental value; posterior = w·prior + (1−w)·avg(foreign peer claims) with w = 0.6 + 0.1·min(3, roundsPlayed), so experience dampens peer influence. No LLM calls, no API key required.">Plan I</button>
       <button class="plan-btn" data-plan="II" title="Plan II — LLM direct action with the universal CRRA utility U(w; ρ) = w^(1−ρ) / (1−ρ). Every period the model selects an action (BUY_NOW, SELL_NOW, BID, ASK_1, HOLD) given the agent's risk preference and its sampled coefficient ρᵢ ∈ (−1, 0) loving / 0 neutral / (0, 1) averse, plus a self-drawn x ∈ [1%, 10%] used to scale best_bid / best_ask for the BID and ASK_1 quotes. Requires an API key in the AI endpoint panel; falls back to Plan I EU evaluation on failure.">Plan II</button>
       <button class="plan-btn" data-plan="III" title="Plan III — LLM direct action with risk label only. Same LLM channel as Plan II, but the prompt omits the utility formulas and only states the risk-preference label. Tests whether the label alone is enough to recover utility-aware trading. Requires an API key in the AI endpoint panel; falls back to Plan I EU evaluation on failure.">Plan III</button>
+      <button class="plan-btn" data-plan="IV" title="Plan IV — language-model traders who set their own price. Every period each trader is told the rules of the market and of the asset, states a value for a share and submits one order at a price of its choice, or none. Three markets whose fundamental value is the value of what a share pays: falling, flat and rising. The engine waits for every period's answers. Requires an API key; every session is paid for at your provider's prices.">Plan IV</button>
     </div>
   </nav>
   <div class="controls">
@@ -234,6 +231,97 @@
             </label>
           </div>
           <div class="ai-status" id="ai-status-iii" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <details class="psec plan-iv-only" open>
+        <summary>Plan IV <span class="muted">language-model traders who set their own price</span></summary>
+        <div class="psec-body ai-config">
+          <p class="ai-config-note">
+            <strong>What a trader is told.</strong> The rules of the market, what a share pays after
+            each period and after the last one, its own cash, shares and record, and nothing about how
+            to behave. It answers with a value for a share, an action (buy, sell or hold) and a price of
+            its choice. The engine waits for all answers of a period before the next one. Population,
+            rounds, the replacement round and the share of new traders are set under Advanced settings
+            as in the other plans. The asset pickers there are not used: the asset of every round is
+            the market chosen below.
+          </p>
+          <div class="param-row">
+            <div class="param-head"><label for="fp-market">Market</label></div>
+            <select id="fp-market" class="input-text">
+              <option value="falling">Falling value — dividend 10 or 0, nothing at the end</option>
+              <option value="flat">Flat value — dividend +5 or −5, bought back at 50</option>
+              <option value="rising">Rising value — holding cost 10 or 0, bought back at 5(T+1)</option>
+            </select>
+          </div>
+          <div class="param-row ai-br-row">
+            <label class="ai-br-toggle" for="fp-value-given">
+              <span>Fundamental value given <span class="muted">· off: the trader works it out from the rules</span></span>
+              <label class="slide-toggle">
+                <input type="checkbox" id="fp-value-given" checked>
+                <span class="slide-track"><span class="slide-thumb"></span></span>
+              </label>
+            </label>
+          </div>
+          <div class="param-row ai-br-row">
+            <label class="ai-br-toggle" for="fp-consensus">
+              <span>Show what others think <span class="muted">· average value stated by five others a period ago</span></span>
+              <label class="slide-toggle">
+                <input type="checkbox" id="fp-consensus">
+                <span class="slide-track"><span class="slide-thumb"></span></span>
+              </label>
+            </label>
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="fp-variant">Wording</label></div>
+            <select id="fp-variant" class="input-text">
+              <option value="lab">Laboratory experiment ("participant")</option>
+              <option value="plain">Plain ("trader", no mention of an experiment)</option>
+            </select>
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="ai-provider-iv">Provider</label></div>
+            <select id="ai-provider-iv" class="input-text input-provider ai-shared-provider"></select>
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="ai-key-iv">API key</label></div>
+            <input type="password" id="ai-key-iv" class="input-text input-key ai-shared-key" placeholder="sk-..." autocomplete="off" spellcheck="false">
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="ai-endpoint-iv">Endpoint (optional)</label></div>
+            <input type="text" id="ai-endpoint-iv" class="input-text input-endpoint ai-shared-endpoint" placeholder="" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="ai-model-iv">Model</label></div>
+            <select id="ai-model-iv" class="input-text input-model ai-shared-model"></select>
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label for="fp-temperature">Sampling temperature</label></div>
+            <input type="number" id="fp-temperature" class="input-text" placeholder="0.4 (as coded)" min="0" max="2" step="0.1">
+          </div>
+          <p class="ai-config-note">
+            <strong>Spending.</strong> A session asks every trader once in every period: with 10
+            traders, 4 rounds and 20 periods that is 800 requests. The page counts what it spends at
+            the prices below and sends no request that could pass the cap. The key is kept in memory
+            only. With DeepSeek it goes to the provider's own address. The page's built-in addresses
+            for the other three providers are relays on another domain; under Plan IV a session with
+            one of them starts only after the provider's own address is typed into Endpoint.
+          </p>
+          <div class="param-row">
+            <div class="param-head"><label for="fp-cap">Spending cap for this page (US dollars)</label></div>
+            <input type="number" id="fp-cap" class="input-text" value="0.35" min="0" step="0.05">
+          </div>
+          <div class="param-row">
+            <div class="param-head"><label>Prices per million tokens (US dollars): input · cached input · output</label></div>
+            <div class="fp-prices">
+              <input type="number" id="fp-price-in" class="input-text" value="0.30" min="0" step="0.01" aria-label="Price of input tokens">
+              <input type="number" id="fp-price-cached" class="input-text" value="0.006" min="0" step="0.001" aria-label="Price of cached input tokens">
+              <input type="number" id="fp-price-out" class="input-text" value="1.20" min="0" step="0.01" aria-label="Price of output tokens">
+            </div>
+          </div>
+          <div class="ai-status" id="ai-status-iv" aria-live="polite"></div>
+          <p class="ai-config-note" id="fp-spend"></p>
+          <button type="button" id="fp-download" class="fp-btn" disabled>⬇ Download the sessions run (JSON)</button>
         </div>
       </details>
 
@@ -952,6 +1040,21 @@
     <div id="batch-results"></div>
     <figcaption class="fig-caption">
       <p>Per-round market-quality metrics across the 10-session DLM batch (5 &times; first treatment + 5 &times; second treatment). Each row is labelled <code>R<em>r</em>_S<em>s</em></code> (Round <em>r</em> of Session <em>s</em>). <strong>dev</strong> = mean absolute deviation |P &minus; FV| in &cent;; <strong>turn</strong> = shares traded / shares outstanding; <strong>vol</strong> = total shares exchanged; <strong>payoff</strong> = aggregate agent cash at round end.</p>
+    </figcaption>
+  </section>
+
+  <section class="panel panel-planiv figure plan-iv-only" id="panel-planiv">
+    <header class="fig-head">
+      <span class="fig-num">Table 3</span>
+      <h2 class="fig-title">Plan IV: Stated Values, Orders and Trades (Current Session)</h2>
+    </header>
+    <div id="fp-results"></div>
+    <div class="fp-chart-wrap">
+      <canvas id="fp-chart"></canvas>
+      <div id="fp-tip" class="fp-tip" hidden></div>
+    </div>
+    <figcaption class="fig-caption">
+      <p>One row per round of the session being run. <strong>At the value</strong>: stated values within 1 per cent of the mean fundamental value of a round; <strong>far from it</strong>: more than 25 per cent of that mean away. <strong>Stated value &minus; value</strong> and <strong>trade price &minus; value</strong> are means, in per cent of the mean fundamental value of a round. <strong>Periods in which all agree</strong>: the share of periods in which every trader who stated a value stated the same one. <strong>No decision</strong>: answers without a readable action or price and requests that failed; the trader holds. When a round has both traders who are shown their earlier rounds and new ones, two more columns give the share at the value for each group. The chart draws every stated value as a grey dot (a value above the axis sits on its top edge), their mean, the fundamental value and every trade.</p>
     </figcaption>
   </section>
 
@@ -2023,6 +2126,64 @@ Action Rules
       </div>
     </figure>
 
+    <figure class="arch-figure arch-figure-br">
+      <div class="arch-fig-header">
+        <figcaption><span class="fig-num">Plan IV</span> — Language-Model Traders Who Set Their Own Price</figcaption>
+      </div>
+      <p class="arch-desc">Plans II and III let the model pick one of five actions whose prices the platform computes. Under Plan IV the model is told the rules and nothing about how to behave, states what a share is worth to it, and names the price of its own order. The market, the order book, the rounds and the replacement of traders are the engine's own. Three things differ from Plans II and III: the asset is one of three markets whose fundamental value is the value of what a share pays; an order's price comes from the trader; and the engine waits for all answers of a period, so that every trader acts on the first tick of a period on an answer made for that period.</p>
+
+      <div class="arch-defs">
+        <div class="arch-def-card card-metric">
+          <h4>The three markets</h4>
+          <p class="role">No discounting and no interest; every trader is told the same rule</p>
+          <pre class="prompt-sample">Falling   dividend 10 or 0 with equal probability (5 on average);
+          nothing after the last period.           FV_t = 5 (T - t + 1)
+          This is the platform's Linear Declining asset, unchanged.
+Flat      dividend +5 or -5 with equal probability (0 on average);
+          every share bought back at 50.           FV_t = 50
+Rising    holding cost 10 or 0 with equal probability (5 on average);
+          every share bought back at 5 (T + 1).    FV_t = 5 t
+          The mirror image of the falling market.
+
+A round's earnings are the cash held at its end plus what is paid
+for the shares after the last period.</pre>
+        </div>
+        <div class="arch-def-card card-metric">
+          <h4>System prompt · the same for every trader</h4>
+          <p class="role">Shown here for 20 periods, nine other traders, laboratory wording, value given, no average of others</p>
+          <pre class="prompt-sample" id="fp-system-prompt"></pre>
+        </div>
+        <div class="arch-def-card card-metric">
+          <h4>What a trader sees each period, and how an answer becomes an order</h4>
+          <p class="role">One request per trader per period; the full text of every request and answer is kept with the session</p>
+          <pre class="prompt-sample">The trader is shown
+  - the round and the period;
+  - what a share pays, and what it is worth after the last period;
+  - the fundamental value of every period (unless "value given" is off);
+  - its cash and shares;
+  - this round so far: last trade price and payment of each period,
+    and its own trades;
+  - with "show what others think": the average of the values that five
+    of the other traders, drawn at random, stated a period ago;
+  - its earlier rounds, if it has played any: last trade prices and
+    its earnings. A new trader is told this is its first round.
+
+The answer
+  Value:  the price at which it would be indifferent between buying
+          and selling one share now
+  Action: BUY, SELL or HOLD
+  Price:  a whole number of cents
+
+The order
+  BUY   -> a bid for one share at that price, if the cash covers it
+  SELL  -> an ask for one share at that price, if a share is held
+  HOLD  -> no order
+  An answer without a readable action or price is no decision.
+  Unfilled orders are removed at the end of the period.</pre>
+        </div>
+      </div>
+    </figure>
+
   </div>
 </section>
 
@@ -2665,7 +2826,6 @@ Action Rules
   <div class="aifp-list" id="aifp-list"></div>
 </aside>
 
-<script defer src="https://cloud.umami.is/script.js" data-website-id="7949072b-501b-43b1-b400-323e6dbc53c4"></script>
 <script data-cfasync="false" src="js/mathml.js?v=24"></script>
 <script data-cfasync="false" src="js/utility.js?v=26"></script>
 <!--
@@ -2820,5 +2980,6 @@ Action Rules
 <script data-cfasync="false" src="js/replay.js?v=24"></script>
 <script data-cfasync="false" src="js/ziputil.js?v=1"></script>
 <script data-cfasync="false" src="js/main.js?v=48"></script>
+<script data-cfasync="false" src="js/freeplan.js?v=1"></script>
 </body>
 </html>

@@ -12,11 +12,11 @@
   "js/main.js": "bade017b7e0ecdcdb65feafa367009edfaceac73cb251d5fb75176cb6c13de11",
   "js/ui.js": "d0fb98651d0cf05a08afc5b30a9019f94de7e3cc949c39cdbf56259e685429eb"
  },
- "date": "2026-12-01T17:21:49.287Z",
+ "date": "2026-12-03T13:04:53.759Z",
  "browsers": [
   {
    "browser": "chrome",
-   "version": "Chrome/158.0.8127.37",
+   "version": "Chrome/158.0.8127.91",
    "batches": [
     {
      "name": "A_acceptance_baseline",
@@ -196,12 +196,10 @@
      "blockedRequests": [
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
-      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
-      "https://cloud.umami.is/script.js"
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
      ],
      "pageErrors": [],
      "consoleErrors": [
-      "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED"
@@ -270,8 +268,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1233,
-       "runnerMs": 1133.8338
+       "pageWallMs": 1249,
+       "runnerMs": 415.5995
       },
       {
        "session": 2,
@@ -336,8 +334,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1196,
-       "runnerMs": 863.9198
+       "pageWallMs": 723,
+       "runnerMs": 303.1995
       },
       {
        "session": 3,
@@ -402,8 +400,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1158,
-       "runnerMs": 942.3258
+       "pageWallMs": 895,
+       "runnerMs": 306.3883
       },
       {
        "session": 4,
@@ -480,8 +478,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1185,
-       "runnerMs": 1042.6204
+       "pageWallMs": 927,
+       "runnerMs": 352.0485
       },
       {
        "session": 5,
@@ -558,8 +556,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1167,
-       "runnerMs": 754.8909
+       "pageWallMs": 767,
+       "runnerMs": 320.8602
       },
       {
        "session": 6,
@@ -636,8 +634,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1354,
-       "runnerMs": 946.1493
+       "pageWallMs": 820,
+       "runnerMs": 317.0072
       },
       {
        "session": 7,
@@ -702,8 +700,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1389,
-       "runnerMs": 942.7695
+       "pageWallMs": 1052,
+       "runnerMs": 329.332
       },
       {
        "session": 8,
@@ -768,8 +766,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1679,
-       "runnerMs": 862.1423
+       "pageWallMs": 917,
+       "runnerMs": 295.2157
       },
       {
        "session": 9,
@@ -834,8 +832,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1509,
-       "runnerMs": 875.0517
+       "pageWallMs": 846,
+       "runnerMs": 282.6976
       },
       {
        "session": 10,
@@ -912,8 +910,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 1460,
-       "runnerMs": 1148.2396
+       "pageWallMs": 743,
+       "runnerMs": 303.7682
       }
      ]
     },
@@ -1095,12 +1093,10 @@
      "blockedRequests": [
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
-      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
-      "https://cloud.umami.is/script.js"
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
      ],
      "pageErrors": [],
      "consoleErrors": [
-      "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED"
@@ -1185,8 +1181,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 3655,
-       "runnerMs": 3528.5871
+       "pageWallMs": 2235,
+       "runnerMs": 1353.3324
       },
       {
        "session": 2,
@@ -1279,8 +1275,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 3081,
-       "runnerMs": 2723.104
+       "pageWallMs": 1855,
+       "runnerMs": 1371.1654
       },
       {
        "session": 3,
@@ -1361,8 +1357,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 3379,
-       "runnerMs": 2888.2456
+       "pageWallMs": 1736,
+       "runnerMs": 1008.0741
       },
       {
        "session": 4,
@@ -1443,8 +1439,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2440,
-       "runnerMs": 3184.0131
+       "pageWallMs": 1763,
+       "runnerMs": 1252.1699
       },
       {
        "session": 5,
@@ -1525,8 +1521,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2370,
-       "runnerMs": 3609.2064
+       "pageWallMs": 1720,
+       "runnerMs": 1053.682
       },
       {
        "session": 6,
@@ -1607,8 +1603,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2359,
-       "runnerMs": 2976.4448
+       "pageWallMs": 1617,
+       "runnerMs": 972.8297
       },
       {
        "session": 7,
@@ -1689,8 +1685,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2972,
-       "runnerMs": 3225.384
+       "pageWallMs": 1600,
+       "runnerMs": 851.1861
       },
       {
        "session": 8,
@@ -1771,8 +1767,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2336,
-       "runnerMs": 3202.8413
+       "pageWallMs": 1692,
+       "runnerMs": 833.4552
       },
       {
        "session": 9,
@@ -1853,8 +1849,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2422,
-       "runnerMs": 3158.8812
+       "pageWallMs": 2015,
+       "runnerMs": 898.6551
       },
       {
        "session": 10,
@@ -1935,8 +1931,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 2788,
-       "runnerMs": 3374.666
+       "pageWallMs": 1993,
+       "runnerMs": 1067.1626
       }
      ]
     },
@@ -2078,12 +2074,10 @@
      "blockedRequests": [
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
       "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
-      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
-      "https://cloud.umami.is/script.js"
+      "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
      ],
      "pageErrors": [],
      "consoleErrors": [
-      "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED",
       "Failed to load resource: net::ERR_FAILED"
@@ -2152,8 +2146,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 13682,
-       "runnerMs": 13262.859
+       "pageWallMs": 10141,
+       "runnerMs": 5014.0614
       },
       {
        "session": 2,
@@ -2218,8 +2212,8 @@
         "replaced": null,
         "agents": null
        },
-       "pageWallMs": 15638,
-       "runnerMs": 12987.0032
+       "pageWallMs": 9917,
+       "runnerMs": 3530.398
       }
      ]
     }

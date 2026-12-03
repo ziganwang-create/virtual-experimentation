@@ -4686,3 +4686,67 @@ body.n-small .agents-flip-inner { min-height: 0; }
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* ---------- Plan IV (js/freeplan.js) ---------- */
+body:not(.plan-iv) .plan-iv-only { display: none !important; }
+body.plan-iv .plan-i-only { display: none !important; }
+/* settings the plan does not use: the risk shares and the background-trader counts */
+body.plan-iv details.psec.ext-only,
+body.plan-iv .param-row.bg-only { display: none !important; }
+.plan-iv-only { grid-column: 1 / -1; }
+details.plan-iv-only[open] {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 28%, transparent),
+              var(--shadow-sm);
+}
+details.plan-iv-only summary { color: var(--pink); }
+details.plan-iv-only summary .muted { color: color-mix(in srgb, var(--pink) 70%, var(--fg-3)); }
+.fp-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fp-btn {
+  appearance: none;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-2);
+  color: var(--fg-0);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+.fp-btn:hover:not(:disabled) { background: var(--bg-3); }
+.fp-btn:disabled { color: var(--fg-3); cursor: default; }
+.panel-planiv #fp-results { overflow-x: auto; }
+.fp-what { margin: 4px 0; font-size: 13px; color: var(--fg-1); }
+.fp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.fp-table th,
+.fp-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.fp-table th { font-weight: 600; color: var(--fg-2); white-space: normal; vertical-align: bottom; }
+.fp-table .num { text-align: right; }
+.fp-chart-wrap { position: relative; }
+#fp-chart { display: block; width: 100%; height: 260px; }
+.fp-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 250px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--fg-0);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  white-space: pre-wrap;
+  pointer-events: none;
+}

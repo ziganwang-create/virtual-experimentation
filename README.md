@@ -6,7 +6,7 @@ Code and results for the paper "Which Assets Bubble More? A Virtual Experimentat
 
 | Folder | Content |
 |---|---|
-| `platform/` | The virtual trading platform used for the paper: a browser-based continuous double auction with six asset environments and three agent architectures (Plan I formula-defined, Plan II and Plan III LLM-driven). Open `platform/index.html` in a browser to run it. Unmodified third-party code (see below). |
+| `platform/` | The virtual trading platform used for the paper: a browser-based continuous double auction with six asset environments and three agent architectures (Plan I formula-defined, Plan II and Plan III LLM-driven), and since 3 December 2026 a fourth, Plan IV, in which language-model traders state a value and set the price of their own order. Open `platform/index.html` in a browser to run it. Third-party code with the additions listed below. |
 | `replication/` | Headless runner that drives the same engine files from Node, so that every cell of the paper's tables can be repeated over many seeded sessions. Checked against the real page in headless Chrome, bit for bit (`replication/VALIDATION.md`). How the model works, with line references: `replication/MODEL_NOTES.md`. A second runner for sessions with language-model traders is described below. |
 | `grids/` | The seven grid files that define every cell of version 8 for formula-defined traders: 488 cells, 200 seeded sessions each, 97,600 sessions. Some designs appear in more than one grid; counted once there are 412 designs and 82,400 sessions (`results/design_count.csv`). The files `l0_*`, `l1_*` and `l2_*` are the grids of the language-model sessions and their benchmarks. |
 | `analysis/` | Python scripts that turn the raw runner output into the summaries in `results/` and the tables and figures of the paper. `analysis/build_all.sh` runs all of them. |
@@ -21,7 +21,7 @@ The raw output of the runs (one row per session and round, and one per session, 
 
 Neither repository carries a licence file yet. Until one is added, the code may be read and run to check the paper, and all other rights stay with its authors.
 
-Nothing under `platform/` has been edited. `platform/CNAME` and `platform/.github/` are inactive in this location and are kept only so that the copy matches the source.
+What has been changed under `platform/` since the copy was taken is listed in the two sections on changes below; the engine files that run the formula-defined traders are as copied. `platform/CNAME` and `platform/.github/` are inactive in this location and are kept only so that the copy matches the source.
 
 ## Reproducing the paper's numbers
 
@@ -62,7 +62,7 @@ The session files (every prompt and answer, about 16 MB for the 106 sessions wit
 
 Every session reported in version 8 of the paper was run on the files of commit `604ef12` as they were. On 3 December 2026 two changes were made to `platform/js/ai.js`, the file that serves the language-model traders:
 
-- a provider entry for DeepSeek (`PROVIDERS.deepseek`: the provider's own address, the models `deepseek-flash` and `deepseek-v4-pro`, thinking mode switched off), reached through the existing OpenAI-format call. A request to the other providers is unchanged. The entry has been exercised from the command-line runner with a mock model only; it has not been tried from the browser page.
+- a provider entry for DeepSeek (`PROVIDERS.deepseek`: the provider's own address, the models `deepseek-flash` and `deepseek-v4-pro`, thinking mode switched off), reached through the existing OpenAI-format call. A request to the other providers is unchanged. The entry served the sessions of 3 December 2026 through the command-line runner. From the browser page it has been exercised with a stand-in model only (see Plan IV below); the provider answers a browser's cross-origin preflight for any origin, so a page opened from disk can reach it.
 - a correction of the history block that Plan II and Plan III traders are shown. For the two assets whose reference value is redrawn every round (Random Walk, Jump/Crash), and for a session whose asset changes before the last round, the block labelled with an earlier round showed the reference-value path of the round in progress, future periods included. The path of each round is now stored when prompts are built and read back by round. The prompts of same-asset sessions with the four deterministic assets are unchanged.
 
 Neither change touches the formula-defined traders: the smoke grid reruns byte for byte (`node batch.js grids/smoke.json --workers 1 --out <tmp>` in `replication/`, then compare with `results/smoke_rounds.csv` and `results/smoke_periods.csv`). `replication/test_llm_mock.js` covers both changes. The 24 Plan II and Plan III sessions of 2 December 2026 were run before the correction and are reported as such in the paper.
@@ -73,6 +73,23 @@ Also added on 3 December 2026, outside the platform files:
 - a plan for sessions with a second provider's model, `replication/BRIEF_DEEPSEEK.md`, with its grid (`grids/d12_free_deepseek.json`, written by `analysis/make_deepseek_grids.py`), a consensus treatment of the free-price arm and a provider option in `replication/run_session_llm.js`, and the analysis that goes with it (`analysis/tables_deepseek.py`). The eighteen sessions of this grid were run on 3 December 2026 (what happened is at the end of the brief); their results are in `results/deepseek_*.csv` and in Section 7 of the paper. A two-session pilot in which the numbers of the value are withheld (`grids/e1_value_not_given_pilot.json`, option `valueGiven: false` of the runner, `analysis/pilot_e1.py`) is described at the end of the brief. The analysis was written before the run and tested on sessions with a planted answer (`replication/make_mock_sessions.js`).
 - `analysis/heterogeneity_llm.py`, `analysis/disagreement_trade.py` and `analysis/tables_heterogeneity.py`: where traders of one model disagree, what goes with a far answer, and whether disagreement goes with trade (written after the sessions were known).
 - a spending cap that is enforced before every request, with a ledger beside the driver (`replication/batch_llm.js`; see `replication/NO_PAID_RUNS`).
+
+## Plan IV on the page
+
+The sessions of Section 7 in which language-model traders set their own prices were run from the command line (`replication/run_session_llm.js`, arm `free`). Since 3 December 2026 the same experiment can be set up and watched on the page, as a fourth plan beside the platform's three.
+
+What was added:
+
+- `platform/js/freeplan.js` (new): the three payoff-consistent markets, the prompt, the parser, the order rule and the consensus line of the runner's free arm, a spending count with a cap, and a results panel. It is loaded after `main.js` and works by wrapping functions of the page; it passes every call through unchanged unless the plan is IV. No engine file is edited (`utility.js`, `messaging.js`, `assets.js`, `market.js`, `agents.js`, `logger.js`, `engine.js`, `ui.js`, `main.js` are as before), so the experiment identifiers of the runner and the output of the formula-defined traders are unchanged.
+- `platform/index.html`: a Plan IV button, a settings panel (market, whether the fundamental value is given, whether the average of others' stated values is shown, wording, provider, key, model, sampling temperature, spending cap and prices), a results panel (Table 3 and a chart of stated values against the fundamental value) and a section in the Architecture tab.
+- `platform/styles.css`: the rules for these.
+- Removed from `platform/index.html`: the two page-view analytics scripts of the original site and the navbar link to their dashboard. A copy of the page opened elsewhere should not report its visits to the original site's account.
+
+How it differs from Plans II and III as the page runs them: the engine waits for all answers of a period before the next tick; the price of an order is the trader's own; the asset of every round is the market chosen in the panel; and the call the engine schedules after the last tick of a session is not sent. Under Plan IV one press of Start runs one session, and the ten-session run of the Export button is switched off, because every session is paid for. The page counts what it spends at the prices typed into the panel, refuses to start a session the cap cannot cover, and sends no request that could pass the cap. The key is kept in memory only.
+
+The check: `node replication/validate_planiv.js` opens the page from disk in headless Chrome, answers the model requests with a stand-in model (no request leaves the machine), runs the headless runner on the same seed, settings and stand-in, and compares the system prompt, every request, every answer, the consensus record and every trade for exact equality, for three sessions (falling with the value given; rising with the value withheld and the average shown; flat with the plain wording and the average shown; 2,400 requests). It also checks that a session is not started without a key or beyond the cap, and that Plan III and Plan I sessions still run after a visit to Plan IV. `node replication/validate_browser.js`, the earlier test of Plan I on the page against the runner, passes as before.
+
+What has not been tried: a session with a real provider from the page. The request is built by the same `platform/js/ai.js` that served the command-line sessions; what differs is that the browser sends it.
 
 ## What was not run
 
