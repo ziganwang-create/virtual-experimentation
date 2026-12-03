@@ -1,0 +1,125 @@
+{
+ "name": "e2_experience_composition",
+ "seeds": {
+  "from": 1,
+  "to": 2
+ },
+ "llm": {
+  "model": "deepseek-flash",
+  "provider": "deepseek"
+ },
+ "cells": [
+  {
+   "name": "falling__novalue_new00_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.0
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "falling__novalue_new03_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.3
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "falling__novalue_new07_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.7
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "falling__novalue_new10_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 1.0
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "falling",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "rising__novalue_new00_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.0
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "rising__novalue_new03_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.3
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "rising__novalue_new07_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 0.7
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  },
+  {
+   "name": "rising__novalue_new10_dsflash",
+   "config": {
+    "preAsset": "linearDeclining",
+    "srr": 1.0
+   },
+   "llm": {
+    "plan": "III",
+    "arm": "free",
+    "market": "rising",
+    "promptVariant": "lab",
+    "valueGiven": false
+   }
+  }
+ ]
+}

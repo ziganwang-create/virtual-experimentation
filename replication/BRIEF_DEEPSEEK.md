@@ -136,3 +136,21 @@ Both sessions ran in full (1,600 requests, all answered). By round, `analysis/pi
 - In round 4 the traders who are shown earlier rounds are at the value less often than the new ones (falling 46 against 70 per cent, rising 28 against 36).
 
 So for this model withholding the numbers is a source of disagreement, trade and mispricing, with signs opposite to those of the formula traders (a falling value undervalued, a rising one overvalued). This is two sessions; it decides that a full design is worth an estimate, and nothing more.
+
+## Plan E2: experience as a source of disagreement (written on 3 December 2026; NOT RUN, waiting for the author's approval of the amount)
+
+Why. In the pilot the traders who are shown earlier rounds state the value less often than new ones, the reverse of what experience does to human traders. One session per market cannot separate that from chance. The platform's own design answers it: the share of new traders in round 4 is a setting (`srr`), and in round 4 experienced and new traders face the same market in the same periods.
+
+Question. With the numbers of the value withheld, do traders of `deepseek-flash` who are shown their earlier rounds state the fundamental value less often than traders who are new, and do disagreement, trade and the deviation of prices in round 4 move with the number of experienced traders?
+
+Design. Grid `e2_experience_composition` (`analysis/make_e2_grid.py`): the cells of pilot E1 with 0, 3, 7 or 10 of the ten traders of round 4 new, falling and rising market, seeds 1 and 2, 16 sessions. The two pilot sessions (five new, seed 1) are the middle point. A dry run with the mock model gives the intended shares of new traders in round 4 (0, 0.3, 0.7, 1) and none in rounds 1 to 3.
+
+Outcomes. (a) In round 4 of each mixed session, the share of stated values at the fundamental value among experienced and among new traders, and the two named errors (value of the next period, costs added). (b) By session, in round 4: the share of periods in which all ten agree, trades, and the deviation of trade prices from the value, against the number of experienced traders.
+
+Yardstick for chance. Rounds 1 to 3 have the same design in every cell of a market and seed (same traders, same endowments, no new traders), so their differences across the four cells are what repeated sessions give when nothing differs. A difference in round 4 counts only if it is larger than the largest of those differences for the same outcome.
+
+Readings, fixed before the run. (a) "Experience lowers accuracy" if experienced traders are at the value less often than new ones by 10 points or more in at least four of the five mixed sessions of a market (two compositions, two seeds, and the pilot); "raises" for the reverse; otherwise "no difference shown". (b) "Moves with composition" if the means of the four compositions are ordered and the gap between all-experienced and all-new passes the yardstick; otherwise "not shown". With two sessions per point (b) is a description and is reported as one.
+
+What may not change without the author. The model, the prompt, the markets, the compositions, the seeds, the outcomes and the margins above. Stop rules as for `d12_free_deepseek`.
+
+Cost. 12,800 requests; a cap at peak list prices is set with the author before the run and enforced by the driver.
