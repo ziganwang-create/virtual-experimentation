@@ -97,7 +97,7 @@ How it differs from Plans II and III as the page runs them: the engine waits for
 
 The check: `node replication/validate_planiv.js` opens the page from disk in headless Chrome, answers the model requests with a stand-in model (no request leaves the machine), runs the headless runner on the same seed, settings and stand-in, and compares the system prompt, every request, every answer, the consensus record and every trade for exact equality, for three sessions (falling with the value given; rising with the value withheld and the average shown; flat with the plain wording and the average shown; 2,400 requests). It also checks that a session is not started without a key or beyond the cap, and that Plan III and Plan I sessions still run after a visit to Plan IV. `node replication/validate_browser.js`, the earlier test of Plan I on the page against the runner, passes as before.
 
-What has not been tried: a session with a real provider from the page. The request is built by the same `platform/js/ai.js` that served the command-line sessions; what differs is that the browser sends it.
+One session with a provider's model has been run from the served page (`replication/page_session_real.js`, 4 December 2026): 800 requests sent by the browser and answered, the first period's requests equal to those of the command-line session of the same design and seed, outcomes inside the range of the three command-line sessions of that design (`replication/BRIEF_DEEPSEEK.md`, Page check P1; `results/page_check_p1.csv`). The other settings of the plan have been compared with the runner only with the stand-in model.
 
 ## What was not run
 

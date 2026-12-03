@@ -139,7 +139,15 @@ and a Plan I session run to their end with nothing of Plan IV attached; the only
 page asks for are the three files of the formula renderer. `validate_browser.js` was run again after the
 change: the same 22 sessions, the same summary, the same engine code hash as before.
 
-Not covered: a session with a provider's model from the page; browsers other than Chrome; a session
+One session with a provider's model was then run from the served page (4 December 2026; plan and result
+in `BRIEF_DEEPSEEK.md`, Page check P1): the browser sent 800 requests to the provider with nothing
+intercepted and all were answered; the system prompt and the ten requests of the first period equal
+those of the runner's session of the same cell and seed; the page's token count equals the sum over
+the recorded answers; stated values, agreement and trades are inside the range of the runner's three
+sessions of the cell (`analysis/page_check.py`, `results/page_check_p1.csv`).
+
+Not covered: with a provider's model, the settings other than the baseline of the falling market (value
+withheld, average of others, plain wording, the other two markets); browsers other than Chrome; a session
 stopped by the cap halfway (the stop is coded and was not provoked in the test).
 
 ## Not done

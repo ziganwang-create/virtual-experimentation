@@ -154,3 +154,39 @@ Readings, fixed before the run. (a) "Experience lowers accuracy" if experienced 
 What may not change without the author. The model, the prompt, the markets, the compositions, the seeds, the outcomes and the margins above. Stop rules as for `d12_free_deepseek`.
 
 Cost. 12,800 requests; a cap at peak list prices is set with the author before the run and enforced by the driver.
+
+## Page check P1: one session run from the served page (written on 4 December 2026, before the run)
+
+**Question.** Does the page, served from its public address and opened in a browser with nothing intercepted, run a Plan IV session with the provider's model from the first request to the last, and is what it sends what the runner sends?
+
+**Design.** One session of the cell `falling__free_dsflash` of grid `d12_free_deepseek`: falling market, value given, no average of others, laboratory wording, five new traders in round 4, seed 1, model deepseek-flash, sampling temperature as coded. Driver: `page_session_real.js` (headless Chrome, the page's own controls, the browser's ordinary rules in force). The driver was rehearsed first with a stand-in answering inside the browser.
+
+**Done when** the 800 requests of the session are answered, the record is saved and the page's own Download button has written its file.
+
+**Checks, fixed before the run.**
+1. The system prompt and the ten requests of round 1, period 1 are, character for character, those of the runner's recorded session of the same cell and seed. Later requests depend on sampled answers and need not be equal.
+2. The page's count of tokens equals the sum of the usage fields of the recorded answers, and no request went to an address other than the page's own site, the content network of the formula renderer and the provider.
+3. The session's outcomes (share of answers at the value, periods in which all ten agree, orders, trades) are laid beside the runner's three sessions of the cell. A difference is reported as found.
+
+**What it is not.** It is not a new observation for the paper's tables: the design and the seed are those of a session already there. It is reported as a check of the page.
+
+**Cost.** A cap agreed with the author for this one session, typed into the page, which refuses any request that could pass it.
+
+## Page check P1: what the session shows (added after the run, 4 December 2026)
+
+Run on 4 December 2026 (15:24 UTC on the 3rd) from <https://ziganwang-create.github.io/virtual-experimentation/> in headless Chrome 158 with nothing intercepted: 800 requests sent, 800 answered by `deepseek-flash`, none failed, none refused by the page's cap, two minutes of wall time. The record (every request and answer) and the file written by the page's Download button are kept with the other session records under `page_sessions/`. `python -s analysis/page_check.py <record> <dir of d12_free_deepseek> falling__free_dsflash results/page_check_p1.csv` prints what follows.
+
+1. The system prompt (2,086 characters) and the ten requests of round 1, period 1 are equal, character for character, to those of the runner's session of the same cell and seed. The same traders were asked in the same rounds and periods with the same experience (800 and 800).
+2. The page's count of tokens equals the sum of the usage fields of the 800 recorded answers (prompt 773,143; answer 65,724). The browser asked three hosts: the page's own site, the content network of the formula renderer and the provider.
+3. Outcomes beside the runner's three sessions of the cell (seeds 1 to 3):
+
+| | Answers at the value (%) | Periods in which all ten agree (%) | Buy / sell / hold | Trades |
+|---|---|---|---|---|
+| Page, seed 1 | 99.5 | 96.2 | 115 / 463 / 222 | 15 |
+| Runner, seed 1 | 99.6 | 96.2 | 166 / 476 / 158 | 20 |
+| Runner, seed 2 | 99.9 | 98.8 | 104 / 522 / 174 | 16 |
+| Runner, seed 3 | 99.7 | 98.8 | 94 / 494 / 212 | 6 |
+
+Shares are means over the four rounds. Stated values, agreement and trades of the page's session are inside the range of the runner's three. Its number of holds (222) is ten above the largest of the three (212) and its number of sells (463) is thirteen below the smallest (476); with one session this is reported and not interpreted.
+
+What the check does not cover: a second browser; a session with the value withheld or with the average of others shown, run with the provider's model from the page (those settings were compared with the runner only with the stand-in model); a session stopped by the cap halfway.
