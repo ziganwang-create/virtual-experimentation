@@ -143,8 +143,10 @@ One session with a provider's model was then run from the served page (4 Decembe
 in `BRIEF_DEEPSEEK.md`, Page check P1): the browser sent 800 requests to the provider with nothing
 intercepted and all were answered; the system prompt and the ten requests of the first period equal
 those of the runner's session of the same cell and seed; the page's token count equals the sum over
-the recorded answers; stated values, agreement and trades are inside the range of the runner's three
-sessions of the cell (`analysis/page_check.py`, `results/page_check_p1.csv`).
+the recorded answers; four of the session's 800 answers are off the value against one to three in the
+runner's three sessions of the cell (99.5 per cent at the value against 99.6 to 99.9), all ten traders
+agree in 96.2 per cent of the periods against 96.2 to 98.8, and there are 15 trades against 6 to 20
+(`analysis/page_check.py`, `results/page_check_p1.csv`).
 
 Not covered: with a provider's model, the settings other than the baseline of the falling market (value
 withheld, average of others, plain wording, the other two markets); browsers other than Chrome; a session

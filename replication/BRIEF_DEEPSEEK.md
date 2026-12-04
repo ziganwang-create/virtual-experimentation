@@ -201,6 +201,6 @@ Run on 4 December 2026 (15:24 UTC on the 3rd) from <https://ziganwang-create.git
 | Runner, seed 2 | 99.9 | 98.8 | 104 / 522 / 174 | 16 |
 | Runner, seed 3 | 99.7 | 98.8 | 94 / 494 / 212 | 6 |
 
-Shares are means over the four rounds. Stated values, agreement and trades of the page's session are inside the range of the runner's three. Its number of holds (222) is ten above the largest of the three (212) and its number of sells (463) is thirteen below the smallest (476); with one session this is reported and not interpreted.
+Shares are means over the four rounds. The page's session is at the edge of the runner's three or just outside it: four of its 800 answers are off the value, against one to three in the runner's sessions (99.5 per cent at the value against 99.6 to 99.9); all ten agree in 96.2 per cent of the periods, the lowest of the runner's three (96.2 to 98.8); its 15 trades are inside their range (6 to 20). (A first version of this paragraph said "inside the range" for all three; that was wrong for the first and was corrected on 4 December 2026.) Its number of holds (222) is ten above the largest of the three (212) and its number of sells (463) is thirteen below the smallest (476); with one session this is reported and not interpreted.
 
 What the check does not cover: a second browser; a session with the value withheld or with the average of others shown, run with the provider's model from the page (those settings were compared with the runner only with the stand-in model); a session stopped by the cap halfway.
