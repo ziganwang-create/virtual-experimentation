@@ -137,7 +137,7 @@ Both sessions ran in full (1,600 requests, all answered). By round, `analysis/pi
 
 So for this model withholding the numbers is a source of disagreement, trade and mispricing, with signs opposite to those of the formula traders (a falling value undervalued, a rising one overvalued). This is two sessions; it decides that a full design is worth an estimate, and nothing more.
 
-## Plan E2: experience as a source of disagreement (written on 3 December 2026; NOT RUN, waiting for the author's approval of the amount)
+## Plan E2: experience as a source of disagreement (written on 3 December 2026; approved by the author on 4 December 2026)
 
 Why. In the pilot the traders who are shown earlier rounds state the value less often than new ones, the reverse of what experience does to human traders. One session per market cannot separate that from chance. The platform's own design answers it: the share of new traders in round 4 is a setting (`srr`), and in round 4 experienced and new traders face the same market in the same periods.
 
@@ -154,6 +154,20 @@ Readings, fixed before the run. (a) "Experience lowers accuracy" if experienced 
 What may not change without the author. The model, the prompt, the markets, the compositions, the seeds, the outcomes and the margins above. Stop rules as for `d12_free_deepseek`.
 
 Cost. 12,800 requests; a cap at peak list prices is set with the author before the run and enforced by the driver.
+
+## Plan E2: what changed after the plan check (written on 4 December 2026, before the run)
+
+A reviewer who had not seen the purpose beyond the plan read the plan, the grid, the runner and the engine, and ran the grid with the mock model. The grid is as the plan says (0, 3, 7 and 10 new traders in round 4, none before; the composition setting changes nothing else; endowments and the draws of rounds 1 to 3 are the same in the four cells of a seed; a new trader takes the number and the endowment of the one it replaces). Seven findings; none changes the grid, the model, the prompt, the outcomes or the margins. What changes is how the readings are made and worded.
+
+1. *The yardstick of (b) leaves out a source of chance.* The step that replaces traders takes draws from the engine's one random stream, so in round 4 the four cells of a seed differ in the draws of dividends or costs and in the order of the traders, which they do not in rounds 1 to 3. On mock sessions, which have no effect of experience, reading (b) as planned returned "moves with composition" for trades in the falling market. Change: a second yardstick is added, the largest difference between the two sessions of one composition in round 4 (they differ in the same things), and "moves with composition" now needs the four means strictly ordered and the gap between all experienced and all new larger than both yardsticks. The reading as planned is reported beside it.
+2. *What "experienced" means here.* The two groups differ in one block of the request: for each earlier round, the last trade price of every period and a line with the trader's own earnings, endowment and final shares; a new trader reads "None. This is your first round." The block more than doubles the request. Reading (a) is therefore about being shown that block. It cannot tell its length from its content, and the earlier prices it shows were themselves off the value in the pilot.
+3. *Who is new is not drawn afresh in every session.* For a seed the traders replaced are nested across compositions, so the mixed sessions of a seed share most of their new seats. Added to the analysis: the same difference between the two groups of seats in rounds 1 to 3, when no trader of the session is new, and the count of reading (a) net of it.
+4. *The pilot motivated the test and is counted in it.* The count of (a) is reported with and without the pilot's session.
+5. *Inside a session both groups see the same prices of the round*, so "no difference shown" in (a) is not evidence that experience does nothing. The sessions with no new trader and with only new traders give a comparison between sessions, which is outside reading (a) and is reported as a description.
+6. *Reading (b) rarely fires.* Four means in order happen by chance one time in twelve, and the gap has to pass the largest of eighteen differences; "not shown" does not mean "does not move". The yardsticks compare means of two sessions.
+7. The analysis script read the name of the model served from the wrong field. Corrected.
+
+Analysis: `analysis/e2.py`, written and run on mock sessions before the first paid request.
 
 ## Page check P1: one session run from the served page (written on 4 December 2026, before the run)
 
