@@ -14,7 +14,7 @@ point. The outcomes, the yardstick and the readings are those written in the bri
       pairs, three rounds) is what chance gives. Reading: "moves with composition" if the four means
       are ordered and the gap between all experienced and all new is larger than the yardstick.
 
-Usage: python -s analysis/e2.py <dir with e2_experience_composition> <dir with e1_value_not_given_pilot> <out_dir> [<tex_dir>]
+Usage: python -s analysis/e2.py <dir with e2_experience_composition> <dir with e1_value_not_given_pilot> <out_dir> [<tex_dir> [<tex_dir of the Chinese version>]]
 """
 import glob
 import gzip
@@ -180,42 +180,70 @@ def num(v, nd=1):
     return s.replace("-", "$-$")
 
 
-def tex(a, b, path):
+TEXT = {
+    "en": dict(
+        caption=r"Experience with the value withheld: traders who are shown earlier rounds against new ones, and the last round by composition",
+        panel_a=r"Panel A. Round 4 of the sessions with both kinds of trader: share of stated values, per cent",
+        head_a1=r"Market & New traders, seed & \multicolumn{4}{c}{At the value} & \multicolumn{2}{c}{One period off} & \multicolumn{2}{c}{Far from the value} \\",
+        head_a2=r" & & experienced & new & difference & same seats, & experienced & new & experienced & new \\",
+        head_a3=r" & & & & & rounds 1--3 & & & & \\",
+        row_a="%d, seed %d",
+        panel_b=r"Panel B. Round 4 by the number of new traders: mean of two sessions (the two sessions)",
+        head_b1=r"Market & New traders & \multicolumn{2}{c}{Periods in which} & \multicolumn{2}{c}{Trades} & \multicolumn{2}{c}{Trade price less value,} & \multicolumn{2}{c}{At the value, \%} \\",
+        head_b2=r" & of ten & \multicolumn{2}{c}{all ten agree, \%} & \multicolumn{2}{c}{} & \multicolumn{2}{c}{\% of mean value} & \multicolumn{2}{c}{} \\",
+        yard1=r"\emph{largest gap, rounds 1--3}", yard2=r"\emph{largest gap between seeds}",
+        market=dict(falling="Falling", rising="Rising"), nt="n.t.",
+        note=r"\item Sessions of \texttt{deepseek-flash} in which the traders are given the rules of the asset and the definition of its fundamental value and not the numbers; ten traders, four rounds of twenty periods; 0, 3, 7 or 10 of the ten traders of round 4 are new and the others are shown their earlier rounds; seeds 1 and 2 (grid \texttt{e2\_experience\_composition}, 16 sessions, 12,800 requests). \tnote{a} The pilot session of Section~\ref{sec:hetero} (five new traders, seed 1). ``At the value'': within one per cent of the mean fundamental value of a round. ``Same seats, rounds 1--3'': the same difference between the two groups of seats in the rounds in which no trader of the session is new. ``One period off'': the stated value is the fundamental value of the next period, within a cent (the current period is left out of the count). ``Far'': more than 25 per cent of the mean value away. Panel B: ``n.t.'' is a session without a trade in round 4. The two rows in italics are yardsticks for chance. The first was written into the plan before the run: rounds 1 to 3 have the same design whatever the composition of round 4, so the largest difference between the means of two compositions in those rounds (six pairs, three rounds) is what two sessions per composition give when nothing differs but the model's draws. The second was added after a check of the plan and before the run: in round 4 the sessions of a seed differ also in the draws of dividends or costs, and the largest difference between the two sessions of one composition in round 4 covers that."),
+    "zh": dict(
+        caption=r"不给价值数字时的经验：能看到此前各轮的交易者与新交易者的比较，以及按构成划分的最后一轮",
+        panel_a=r"A栏：两类交易者同场的场次的第4轮，所报价值的比例（\%）",
+        head_a1=r"市场 & 新交易者人数，随机种子 & \multicolumn{4}{c}{等于基本价值} & \multicolumn{2}{c}{差一期} & \multicolumn{2}{c}{远离基本价值} \\",
+        head_a2=r" & & 有经验 & 新 & 差 & 同样席位， & 有经验 & 新 & 有经验 & 新 \\",
+        head_a3=r" & & & & & 第1至3轮 & & & & \\",
+        row_a="%d人，种子%d",
+        panel_b=r"B栏：按新交易者人数划分的第4轮，两场的均值（括号内为两场各自的数值）",
+        head_b1=r"市场 & 十人中的 & \multicolumn{2}{c}{十人全同的} & \multicolumn{2}{c}{成交笔数} & \multicolumn{2}{c}{成交价减基本价值，} & \multicolumn{2}{c}{等于基本价值，\%} \\",
+        head_b2=r" & 新交易者人数 & \multicolumn{2}{c}{期数占比，\%} & \multicolumn{2}{c}{} & \multicolumn{2}{c}{占平均价值的\%} & \multicolumn{2}{c}{} \\",
+        yard1=r"\emph{第1至3轮的最大差距}", yard2=r"\emph{两个随机种子之间的最大差距}",
+        market=dict(falling="下跌", rising="上涨"), nt="无成交",
+        note=r"\item \texttt{deepseek-flash}的场次，交易者得到资产的规则和基本价值的定义，没有得到基本价值的数字；十名交易者，四轮，每轮二十期；第4轮的十名交易者中有0、3、7或10名是新交易者，其余交易者能看到自己此前各轮的记录；随机种子为1和2（网格\texttt{e2\_experience\_composition}，16场，12,800个请求）。\tnote{a} 第~\ref{sec:hetero}~节的试点场次（五名新交易者，随机种子1）。“等于基本价值”：与基本价值相差不超过一轮平均基本价值的1\%。“同样席位，第1至3轮”：在场内没有新交易者的各轮中，同样两组席位之间的同一差值。“差一期”：所报价值在一美分以内等于下一期的基本价值（计算时漏掉了当期）。“远离”：与基本价值相差超过平均价值的25\%。B栏：“无成交”指第4轮没有成交的场次。两个斜体行是衡量偶然波动的标尺。第一个在运行之前写进了计划：不论第4轮的构成如何，第1至3轮的设计都相同，所以这几轮中两种构成的均值之间的最大差距（六对，三轮），就是除模型的抽样之外别无不同时每种构成两场所给出的差距。第二个是在计划经过审查之后、运行之前加上的：在第4轮，同一随机种子的各场在股息或成本的抽取上也不同，同一构成的两场在第4轮的最大差距涵盖了这一点。"),
+}
+
+
+def tex(a, b, path, lang="en"):
+    X = TEXT[lang]
+    fix = (lambda t: t.replace("n.t.", X["nt"]))
     L = [r"\begin{table}[H]", r"\centering",
-         r"\caption{Experience with the value withheld: traders who are shown earlier rounds against new ones, and the last round by composition}\label{tab:e2}",
+         r"\caption{" + X["caption"] + r"}\label{tab:e2}",
          r"\fitwidth{%", r"\begin{threeparttable}", r"\footnotesize",
          r"\begin{tabular}{@{}llrrrrrrrr@{}}", r"\toprule",
-         r"\multicolumn{10}{@{}l}{\emph{Panel A. Round 4 of the sessions with both kinds of trader: share of stated values, per cent}} \\",
-         r"Market & New traders, seed & \multicolumn{4}{c}{At the value} & \multicolumn{2}{c}{One period off} & \multicolumn{2}{c}{Far from the value} \\",
-         r" & & experienced & new & difference & same seats, & experienced & new & experienced & new \\",
-         r" & & & & & rounds 1--3 & & & & \\", r"\midrule"]
+         r"\multicolumn{10}{@{}l}{\emph{" + X["panel_a"] + r"}} \\",
+         X["head_a1"], X["head_a2"], X["head_a3"], r"\midrule"]
     for m in ("falling", "rising"):
         g = a[a["market"] == m]
         for i, (_, r) in enumerate(g.iterrows()):
-            L.append("%s & %d, seed %d%s & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
-                m.capitalize() if i == 0 else "", r["n_new"], r["seed"], r"\tnote{a}" if r["source"] == "e1" else "",
+            L.append("%s & %s%s & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
+                X["market"][m] if i == 0 else "", X["row_a"] % (r["n_new"], r["seed"]), r"\tnote{a}" if r["source"] == "e1" else "",
                 num(r["exact_exp"]), num(r["exact_new"]), num(r["gap"]), num(r["gap_same_seats_before"]), num(r["next_exp"]), num(r["next_new"]), num(r["far_exp"]), num(r["far_new"])))
         if m == "falling":
             L.append(r"\addlinespace")
     L += [r"\midrule",
-          r"\multicolumn{10}{@{}l}{\emph{Panel B. Round 4 by the number of new traders: mean of two sessions (the two sessions)}} \\",
-          r"Market & New traders & \multicolumn{2}{c}{Periods in which} & \multicolumn{2}{c}{Trades} & \multicolumn{2}{c}{Trade price less value,} & \multicolumn{2}{c}{At the value, \%} \\",
-          r" & of ten & \multicolumn{2}{c}{all ten agree, \%} & \multicolumn{2}{c}{} & \multicolumn{2}{c}{\% of mean value} & \multicolumn{2}{c}{} \\", r"\midrule"]
+          r"\multicolumn{10}{@{}l}{\emph{" + X["panel_b"] + r"}} \\",
+          X["head_b1"], X["head_b2"], r"\midrule"]
     for m in ("falling", "rising"):
         g = b[b["market"] == m]
         for i, (_, r) in enumerate(g.iterrows()):
             if r["row"] in ("yardstick", "yardstick_seeds"):
-                name = r"\emph{largest gap, rounds 1--3}" if r["row"] == "yardstick" else r"\emph{largest gap between seeds}"
-                L.append(r" & %s & %s & & %s & & %s & & %s & \\" % (name, num(r["all_ten_equal"]), num(r["trades"]), num(r["trade_price_rd"]), num(r["at_value"])))
+                name = X["yard1"] if r["row"] == "yardstick" else X["yard2"]
+                L.append(fix(r" & %s & %s & & %s & & %s & & %s & \\" % (name, num(r["all_ten_equal"]), num(r["trades"]), num(r["trade_price_rd"]), num(r["at_value"]))))
             else:
-                L.append("%s & %s & %s & (%s) & %s & (%s) & %s & (%s) & %s & (%s) \\\\" % (
-                    m.capitalize() if i == 0 else "", r["row"].split()[0], num(r["all_ten_equal"]), r["all_ten_equal_by_session"].replace("-", "$-$"),
+                L.append(fix("%s & %s & %s & (%s) & %s & (%s) & %s & (%s) & %s & (%s) \\\\" % (
+                    X["market"][m] if i == 0 else "", r["row"].split()[0], num(r["all_ten_equal"]), r["all_ten_equal_by_session"].replace("-", "$-$"),
                     num(r["trades"]), r["trades_by_session"].replace(".0", ""), num(r["trade_price_rd"]), r["trade_price_rd_by_session"].replace("-", "$-$"),
-                    num(r["at_value"]), r["at_value_by_session"]))
+                    num(r["at_value"]), r["at_value_by_session"])))
         if m == "falling":
             L.append(r"\addlinespace")
-    L += [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\footnotesize",
-          r"\item Sessions of \texttt{deepseek-flash} in which the traders are given the rules of the asset and the definition of its fundamental value and not the numbers; ten traders, four rounds of twenty periods; 0, 3, 7 or 10 of the ten traders of round 4 are new and the others are shown their earlier rounds; seeds 1 and 2 (grid \texttt{e2\_experience\_composition}, 16 sessions, 12,800 requests). \tnote{a} The pilot session of Section~\ref{sec:hetero} (five new traders, seed 1). ``At the value'': within one per cent of the mean fundamental value of a round. ``Same seats, rounds 1--3'': the same difference between the two groups of seats in the rounds in which no trader of the session is new. ``One period off'': the stated value is the fundamental value of the next period, within a cent (the current period is left out of the count). ``Far'': more than 25 per cent of the mean value away. Panel B: ``n.t.'' is a session without a trade in round 4. The two rows in italics are yardsticks for chance. The first was written into the plan before the run: rounds 1 to 3 have the same design whatever the composition of round 4, so the largest difference between the means of two compositions in those rounds (six pairs, three rounds) is what two sessions per composition give when nothing differs but the model's draws. The second was added after a check of the plan and before the run: in round 4 the sessions of a seed differ also in the draws of dividends or costs, and the largest difference between the two sessions of one composition in round 4 covers that.",
+    L += [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\footnotesize", X["note"],
           r"\end{tablenotes}", r"\end{threeparttable}%", "}", r"\end{table}"]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
@@ -275,6 +303,9 @@ def main():
     if tex_dir:
         tex(a, b, os.path.join(tex_dir, "tab_e2.tex"))
         print("\nwrote", os.path.join(tex_dir, "tab_e2.tex"))
+    if len(sys.argv) > 5:
+        tex(a, b, os.path.join(sys.argv[5], "tab_e2.tex"), lang="zh")
+        print("wrote", os.path.join(sys.argv[5], "tab_e2.tex"))
 
 
 if __name__ == "__main__":
