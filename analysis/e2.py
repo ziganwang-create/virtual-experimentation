@@ -249,6 +249,63 @@ def tex(a, b, path, lang="en"):
         f.write("\n".join(L) + "\n")
 
 
+BLOCKS = [(1, 1, "1"), (2, 5, "2--5"), (6, 10, "6--10"), (11, 15, "11--15"), (16, 20, "16--20")]
+
+PROFILE_TEXT = {
+    "en": dict(
+        caption=r"The value withheld: share of stated values at the fundamental value by round and period, per cent",
+        head1=r" & & \multicolumn{5}{c}{Seed 1 (five sessions), periods} & \multicolumn{5}{c}{Seed 2 (four sessions), periods} \\",
+        head2="Market & Round & " + " & ".join(b[2] for b in BLOCKS) + " & " + " & ".join(b[2] for b in BLOCKS) + r" \\",
+        market=dict(falling="Falling", rising="Rising"), exp="4, shown earlier rounds", new="4, new traders",
+        note=r"\item The 16 sessions of Table~\ref{tab:e2} and the two pilot sessions; 200 requests per round and session. Rounds 1 to 3 have the same design and the same draws in every session of a seed, and the two seeds have different draws. In round 1 no trader is shown earlier rounds, in rounds 2 and 3 every trader is, and round 4 is given in two rows, by whether the trader is, each over the sessions that have such traders. A description made after the sessions were run; it is not one of the readings fixed in the plan."),
+    "zh": dict(
+        caption=r"不给价值数字：按轮和期划分的等于基本价值的所报价值比例（\%）",
+        head1=r" & & \multicolumn{5}{c}{随机种子1（五场），期} & \multicolumn{5}{c}{随机种子2（四场），期} \\",
+        head2="市场 & 轮 & " + " & ".join(b[2] for b in BLOCKS) + " & " + " & ".join(b[2] for b in BLOCKS) + r" \\",
+        market=dict(falling="下跌", rising="上涨"), exp="4，能看到此前各轮", new="4，新交易者",
+        note=r"\item 表~\ref{tab:e2}的16场和两场试点；每场每轮200个请求。同一随机种子的各场在第1至3轮设计相同、抽取相同，两个随机种子的抽取不同。第1轮没有交易者能看到此前各轮，第2轮和第3轮所有交易者都能看到；第4轮按交易者能否看到此前各轮分成两行，各自对有这类交易者的场次计算。这是场次运行之后所做的描述，不属于计划中事先确定的解读。"),
+}
+
+
+def round_profile(d, R):
+    rows = []
+    for (m, seed), g in d[d["value"].notna()].groupby(["market", "seed"]):
+        def line(sub, label):
+            r = dict(market=m, seed=seed, row=label, answers=len(sub), sessions=sub["sid"].nunique())
+            for lo, hi, name in BLOCKS:
+                x = sub[(sub["period"] >= lo) & (sub["period"] <= hi)]
+                r[name] = 100 * x["exact"].mean() if len(x) else np.nan
+            r["all"] = 100 * sub["exact"].mean() if len(sub) else np.nan
+            return r
+        for rnd in range(1, R):
+            rows.append(line(g[g["round"] == rnd], str(rnd)))
+        last = g[g["round"] == R]
+        rows.append(line(last[last["exp"] > 0], "exp"))
+        rows.append(line(last[last["exp"] == 0], "new"))
+    return pd.DataFrame(rows)
+
+
+def tex_profile(prof, path, lang="en"):
+    X = PROFILE_TEXT[lang]
+    L = [r"\begin{table}[H]", r"\centering", r"\caption{" + X["caption"] + r"}\label{tab:e2round}",
+         r"\fitwidth{%", r"\begin{threeparttable}", r"\footnotesize", r"\begin{tabular}{@{}ll" + "r" * 10 + r"@{}}", r"\toprule",
+         X["head1"], r"\cmidrule(lr){3-7}\cmidrule(l){8-12}", X["head2"], r"\midrule"]
+    labels = [str(i) for i in range(1, 4)] + ["exp", "new"]
+    for m in ("falling", "rising"):
+        for i, lab in enumerate(labels):
+            cells = []
+            for seed in (1, 2):
+                r = prof[(prof["market"] == m) & (prof["seed"] == seed) & (prof["row"] == lab)].iloc[0]
+                cells += ["%.0f" % r[b[2]] for b in BLOCKS]
+            name = X["exp"] if lab == "exp" else (X["new"] if lab == "new" else lab)
+            L.append("%s & %s & %s \\\\" % (X["market"][m] if i == 0 else "", name, " & ".join(cells)))
+        if m == "falling":
+            L.append(r"\addlinespace")
+    L += [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\footnotesize", X["note"], r"\end{tablenotes}", r"\end{threeparttable}%", "}", r"\end{table}"]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(L) + "\n")
+
+
 def main():
     e2_dir, e1_dir, out_dir = sys.argv[1:4]
     tex_dir = sys.argv[4] if len(sys.argv) > 4 else None
@@ -300,6 +357,19 @@ def main():
     print("\nround %d of the mixed sessions pooled, by market and group" % R)
     print(pooled.groupby(["market", pooled["exp"] > 0]).agg(answers=("d", "size"), at_value=("exact", lambda x: 100 * x.mean()), one_period_off=("next", lambda x: 100 * x.mean()),
                                                          costs_added=("added", lambda x: 100 * x.mean()), far=("far", lambda x: 100 * x.mean()), request_length=("user_len", "mean")).round(1).to_string())
+    prof = round_profile(d, R)
+    prof.to_csv(os.path.join(out_dir, "e2_round_profile.csv"), index=False, float_format="%.4g")
+    print("\nshare at the value by seed, round and block of periods (a description added after the run)")
+    print(prof.round(1).to_string(index=False))
+    by_exp = d[d["value"].notna()].groupby(["market", "round", "exp"]).agg(answers=("exact", "size"), at_value=("exact", lambda x: 100 * x.mean()),
+                                                                          one_period_off=("next", lambda x: 100 * x.mean()), far=("far", lambda x: 100 * x.mean()))
+    by_exp.to_csv(os.path.join(out_dir, "e2_by_round_and_experience.csv"), float_format="%.4g")
+    print("\nby market, round and number of earlier rounds shown (all sessions pooled)")
+    print(by_exp.round(1).to_string())
+    if tex_dir:
+        tex_profile(prof, os.path.join(tex_dir, "tab_e2round.tex"))
+    if len(sys.argv) > 5:
+        tex_profile(prof, os.path.join(sys.argv[5], "tab_e2round.tex"), lang="zh")
     if tex_dir:
         tex(a, b, os.path.join(tex_dir, "tab_e2.tex"))
         print("\nwrote", os.path.join(tex_dir, "tab_e2.tex"))

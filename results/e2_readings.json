@@ -1,0 +1,186 @@
+{
+ "margin_points": 10.0,
+ "sessions_needed": 4,
+ "a": {
+  "falling": {
+   "sessions": 5,
+   "lower_by_margin": 2,
+   "higher_by_margin": 0,
+   "reading": "no difference shown",
+   "sessions_without_pilot": 4,
+   "lower_without_pilot": 1,
+   "higher_without_pilot": 0,
+   "lower_net_of_same_seats_before": 2,
+   "higher_net_of_same_seats_before": 0,
+   "largest_gap_same_seats_before": 3.0
+  },
+  "rising": {
+   "sessions": 5,
+   "lower_by_margin": 0,
+   "higher_by_margin": 0,
+   "reading": "no difference shown",
+   "sessions_without_pilot": 4,
+   "lower_without_pilot": 0,
+   "higher_without_pilot": 0,
+   "lower_net_of_same_seats_before": 0,
+   "higher_net_of_same_seats_before": 0,
+   "largest_gap_same_seats_before": 8.0
+  }
+ },
+ "b": {
+  "falling": {
+   "all_ten_equal": {
+    "means": [
+     20.0,
+     25.0,
+     10.0,
+     30.0
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 10.0,
+    "yardstick": 22.5,
+    "yardstick_seeds": 20.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "trades": {
+    "means": [
+     2.5,
+     6.0,
+     7.0,
+     5.0
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 2.5,
+    "yardstick": 5.0,
+    "yardstick_seeds": 4.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "trade_price_rd": {
+    "means": [
+     -4.29,
+     -3.21,
+     -4.64,
+     -4.76
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": -0.48,
+    "yardstick": 3.38,
+    "yardstick_seeds": 5.71,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "at_value": {
+    "means": [
+     61.0,
+     73.5,
+     67.0,
+     65.75
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 4.75,
+    "yardstick": 8.25,
+    "yardstick_seeds": 15.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "spread": {
+    "means": [
+     3.34,
+     2.83,
+     3.47,
+     2.8
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": -0.54,
+    "yardstick": 0.75,
+    "yardstick_seeds": 1.1,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   }
+  },
+  "rising": {
+   "all_ten_equal": {
+    "means": [
+     17.5,
+     5.0,
+     7.5,
+     5.0
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": -12.5,
+    "yardstick": 15.0,
+    "yardstick_seeds": 15.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "trades": {
+    "means": [
+     21.0,
+     25.5,
+     25.0,
+     26.0
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 5.0,
+    "yardstick": 11.5,
+    "yardstick_seeds": 10.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "trade_price_rd": {
+    "means": [
+     39.46,
+     55.57,
+     76.28,
+     63.84
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 24.38,
+    "yardstick": 60.28,
+    "yardstick_seeds": 38.75,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "at_value": {
+    "means": [
+     27.0,
+     25.25,
+     33.0,
+     28.25
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 1.25,
+    "yardstick": 10.25,
+    "yardstick_seeds": 13.0,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   },
+   "spread": {
+    "means": [
+     48.31,
+     58.14,
+     59.62,
+     59.58
+    ],
+    "ordered": false,
+    "strictly_ordered": false,
+    "gap_all_new_minus_all_experienced": 11.27,
+    "yardstick": 16.98,
+    "yardstick_seeds": 11.55,
+    "reading_as_planned": "not shown",
+    "reading": "not shown"
+   }
+  }
+ }
+}
